@@ -1,0 +1,1868 @@
+{
+ "plan": {
+  "seed": 20261125,
+  "issues": {
+   "BerriAI/litellm": {
+    "kind": "client",
+    "kept": 361,
+    "sampled": 56
+   },
+   "OpenHands/OpenHands": {
+    "kind": "client",
+    "kept": 14,
+    "sampled": 8
+   },
+   "anomalyco/opencode": {
+    "kind": "client",
+    "kept": 826,
+    "sampled": 129
+   },
+   "cline/cline": {
+    "kind": "client",
+    "kept": 133,
+    "sampled": 21
+   },
+   "crewAIInc/crewAI": {
+    "kind": "client",
+    "kept": 27,
+    "sampled": 8
+   },
+   "langchain-ai/langchain": {
+    "kind": "client",
+    "kept": 386,
+    "sampled": 60
+   },
+   "langchain-ai/langgraph": {
+    "kind": "client",
+    "kept": 9,
+    "sampled": 8
+   },
+   "microsoft/autogen": {
+    "kind": "client",
+    "kept": 8,
+    "sampled": 8
+   },
+   "openai/codex": {
+    "kind": "client",
+    "kept": 202,
+    "sampled": 32
+   },
+   "openai/openai-agents-python": {
+    "kind": "client",
+    "kept": 16,
+    "sampled": 8
+   },
+   "pydantic/pydantic-ai": {
+    "kind": "client",
+    "kept": 107,
+    "sampled": 17
+   },
+   "run-llama/llama_index": {
+    "kind": "client",
+    "kept": 20,
+    "sampled": 8
+   },
+   "ggml-org/llama.cpp": {
+    "kind": "serving",
+    "kept": 396,
+    "sampled": 218
+   },
+   "ml-explore/mlx-lm": {
+    "kind": "serving",
+    "kept": 43,
+    "sampled": 43
+   },
+   "ollama/ollama": {
+    "kind": "serving",
+    "kept": 292,
+    "sampled": 161
+   },
+   "sgl-project/sglang": {
+    "kind": "serving",
+    "kept": 248,
+    "sampled": 136
+   },
+   "vllm-project/vllm": {
+    "kind": "serving",
+    "kept": 606,
+    "sampled": 333
+   }
+  },
+  "issue_sample": 1254,
+  "issue_batches": 16,
+  "double_issues": 160,
+  "commits": {
+   "llama.cpp": {
+    "fix_titled": 195,
+    "sampled": 58
+   },
+   "mlx-lm": {
+    "fix_titled": 44,
+    "sampled": 20
+   },
+   "ollama": {
+    "fix_titled": 27,
+    "sampled": 20
+   },
+   "sglang": {
+    "fix_titled": 151,
+    "sampled": 45
+   },
+   "vllm": {
+    "fix_titled": 598,
+    "sampled": 177
+   }
+  },
+  "commit_sample": 320,
+  "commit_batches": 4,
+  "double_commits": 80
+ },
+ "coded_issues": 1254,
+ "coded_commits": 320,
+ "scope": {
+  "n": 1254,
+  "counts": {
+   "in": 823,
+   "out-other": 177,
+   "out-engine": 111,
+   "out-feature": 62,
+   "unclear": 54,
+   "out-notbug": 27
+  },
+  "pct": {
+   "in": 65.6,
+   "out-other": 14.1,
+   "out-engine": 8.9,
+   "out-feature": 4.9,
+   "unclear": 4.3,
+   "out-notbug": 2.2
+  }
+ },
+ "scope_by_kind": {
+  "serving": {
+   "n": 891,
+   "counts": {
+    "in": 620,
+    "out-engine": 106,
+    "out-other": 67,
+    "unclear": 40,
+    "out-feature": 38,
+    "out-notbug": 20
+   },
+   "pct": {
+    "in": 69.6,
+    "out-engine": 11.9,
+    "out-other": 7.5,
+    "unclear": 4.5,
+    "out-feature": 4.3,
+    "out-notbug": 2.2
+   }
+  },
+  "client": {
+   "n": 363,
+   "counts": {
+    "in": 203,
+    "out-other": 110,
+    "out-feature": 24,
+    "unclear": 14,
+    "out-notbug": 7,
+    "out-engine": 5
+   },
+   "pct": {
+    "in": 55.9,
+    "out-other": 30.3,
+    "out-feature": 6.6,
+    "unclear": 3.9,
+    "out-notbug": 1.9,
+    "out-engine": 1.4
+   }
+  }
+ },
+ "n_in": {
+  "all": 823,
+  "serving": 620,
+  "client": 203
+ },
+ "in_by_repo": {
+  "vllm-project/vllm": 259,
+  "ggml-org/llama.cpp": 130,
+  "sgl-project/sglang": 104,
+  "ollama/ollama": 95,
+  "anomalyco/opencode": 72,
+  "BerriAI/litellm": 40,
+  "langchain-ai/langchain": 35,
+  "ml-explore/mlx-lm": 32,
+  "openai/codex": 13,
+  "pydantic/pydantic-ai": 11,
+  "run-llama/llama_index": 7,
+  "openai/openai-agents-python": 7,
+  "crewAIInc/crewAI": 6,
+  "microsoft/autogen": 4,
+  "OpenHands/OpenHands": 4,
+  "cline/cline": 2,
+  "langchain-ai/langgraph": 2
+ },
+ "serving": {
+  "component": {
+   "n": 620,
+   "counts": {
+    "tool-parser": 229,
+    "reasoning-parser": 85,
+    "constrained-path": 75,
+    "unclear": 54,
+    "protocol-adapter": 54,
+    "chat-template": 46,
+    "request-normalisation": 37,
+    "stream-assembly": 26,
+    "model": 7,
+    "detokenisation": 6,
+    "client": 1
+   },
+   "pct": {
+    "tool-parser": 36.9,
+    "reasoning-parser": 13.7,
+    "constrained-path": 12.1,
+    "unclear": 8.7,
+    "protocol-adapter": 8.7,
+    "chat-template": 7.4,
+    "request-normalisation": 6.0,
+    "stream-assembly": 4.2,
+    "model": 1.1,
+    "detokenisation": 1.0,
+    "client": 0.2
+   }
+  },
+  "symptom": {
+   "n": 620,
+   "counts": {
+    "call-lost": 127,
+    "call-wrong": 92,
+    "reasoning-wrong": 87,
+    "crash": 76,
+    "content-wrong": 65,
+    "prompt-wrong": 52,
+    "reject": 47,
+    "other": 43,
+    "metadata-wrong": 24,
+    "hang": 7
+   },
+   "pct": {
+    "call-lost": 20.5,
+    "call-wrong": 14.8,
+    "reasoning-wrong": 14.0,
+    "crash": 12.3,
+    "content-wrong": 10.5,
+    "prompt-wrong": 8.4,
+    "reject": 7.6,
+    "other": 6.9,
+    "metadata-wrong": 3.9,
+    "hang": 1.1
+   }
+  },
+  "loud": {
+   "n": 620,
+   "counts": {
+    "silent": 480,
+    "loud": 140
+   },
+   "pct": {
+    "silent": 77.4,
+    "loud": 22.6
+   }
+  },
+  "trigger_output": {
+   "n": 620,
+   "counts": {
+    "none": 142,
+    "reasoning": 102,
+    "plain-call": 85,
+    "format-variant": 76,
+    "arg-shape": 46,
+    "unclear": 46,
+    "delimiter-in-data": 37,
+    "plain-text": 29,
+    "multi-call": 25,
+    "truncated-or-empty": 18,
+    "text+call": 14
+   },
+   "pct": {
+    "none": 22.9,
+    "reasoning": 16.5,
+    "plain-call": 13.7,
+    "format-variant": 12.3,
+    "arg-shape": 7.4,
+    "unclear": 7.4,
+    "delimiter-in-data": 6.0,
+    "plain-text": 4.7,
+    "multi-call": 4.0,
+    "truncated-or-empty": 2.9,
+    "text+call": 2.3
+   }
+  },
+  "trigger_request": {
+   "n": 620,
+   "counts": {
+    "plain": 319,
+    "constraint": 70,
+    "thinking-flag": 65,
+    "history": 55,
+    "tool-schema": 48,
+    "other-flag": 25,
+    "unclear": 20,
+    "content-shape": 18
+   },
+   "pct": {
+    "plain": 51.5,
+    "constraint": 11.3,
+    "thinking-flag": 10.5,
+    "history": 8.9,
+    "tool-schema": 7.7,
+    "other-flag": 4.0,
+    "unclear": 3.2,
+    "content-shape": 2.9
+   }
+  },
+  "delivery": {
+   "n": 620,
+   "counts": {
+    "unclear": 258,
+    "both": 203,
+    "stream-only": 118,
+    "nonstream-only": 41
+   },
+   "pct": {
+    "unclear": 41.6,
+    "both": 32.7,
+    "stream-only": 19.0,
+    "nonstream-only": 6.6
+   }
+  },
+  "chunk_dependent": {
+   "n": 620,
+   "counts": {
+    "False": 579,
+    "True": 41
+   },
+   "pct": {
+    "False": 93.4,
+    "True": 6.6
+   }
+  },
+  "root_pattern": {
+   "n": 620,
+   "counts": {
+    "unclear": 128,
+    "path-divergence": 117,
+    "format-drift": 69,
+    "composition": 63,
+    "incremental-state": 46,
+    "lossy-conversion": 42,
+    "end-of-stream": 38,
+    "in-band": 38,
+    "validation": 30,
+    "other": 28,
+    "template-logic": 20,
+    "client-assumption": 1
+   },
+   "pct": {
+    "unclear": 20.6,
+    "path-divergence": 18.9,
+    "format-drift": 11.1,
+    "composition": 10.2,
+    "incremental-state": 7.4,
+    "lossy-conversion": 6.8,
+    "end-of-stream": 6.1,
+    "in-band": 6.1,
+    "validation": 4.8,
+    "other": 4.5,
+    "template-logic": 3.2,
+    "client-assumption": 0.2
+   }
+  },
+  "scripted": {
+   "n": 620,
+   "counts": {
+    "yes": 465,
+    "unclear": 131,
+    "no": 24
+   },
+   "pct": {
+    "yes": 75.0,
+    "unclear": 21.1,
+    "no": 3.9
+   }
+  },
+  "needs_history": {
+   "n": 620,
+   "counts": {
+    "False": 557,
+    "True": 63
+   },
+   "pct": {
+    "False": 89.8,
+    "True": 10.2
+   }
+  },
+  "sibling": {
+   "n": 620,
+   "counts": {
+    "False": 440,
+    "True": 180
+   },
+   "pct": {
+    "False": 71.0,
+    "True": 29.0
+   }
+  }
+ },
+ "client": {
+  "component": {
+   "n": 203,
+   "counts": {
+    "client": 181,
+    "unclear": 17,
+    "model": 2,
+    "reasoning-parser": 1,
+    "stream-assembly": 1,
+    "tool-parser": 1
+   },
+   "pct": {
+    "client": 89.2,
+    "unclear": 8.4,
+    "model": 1.0,
+    "reasoning-parser": 0.5,
+    "stream-assembly": 0.5,
+    "tool-parser": 0.5
+   }
+  },
+  "symptom": {
+   "n": 203,
+   "counts": {
+    "reject": 57,
+    "other": 30,
+    "crash": 21,
+    "call-wrong": 18,
+    "reasoning-wrong": 18,
+    "metadata-wrong": 16,
+    "call-lost": 16,
+    "content-wrong": 13,
+    "prompt-wrong": 8,
+    "hang": 6
+   },
+   "pct": {
+    "reject": 28.1,
+    "other": 14.8,
+    "crash": 10.3,
+    "call-wrong": 8.9,
+    "reasoning-wrong": 8.9,
+    "metadata-wrong": 7.9,
+    "call-lost": 7.9,
+    "content-wrong": 6.4,
+    "prompt-wrong": 3.9,
+    "hang": 3.0
+   }
+  },
+  "loud": {
+   "n": 203,
+   "counts": {
+    "silent": 102,
+    "loud": 101
+   },
+   "pct": {
+    "silent": 50.2,
+    "loud": 49.8
+   }
+  },
+  "trigger_output": {
+   "n": 203,
+   "counts": {
+    "none": 67,
+    "plain-call": 37,
+    "reasoning": 32,
+    "plain-text": 23,
+    "truncated-or-empty": 11,
+    "multi-call": 9,
+    "unclear": 9,
+    "format-variant": 6,
+    "arg-shape": 5,
+    "delimiter-in-data": 2,
+    "text+call": 2
+   },
+   "pct": {
+    "none": 33.0,
+    "plain-call": 18.2,
+    "reasoning": 15.8,
+    "plain-text": 11.3,
+    "truncated-or-empty": 5.4,
+    "multi-call": 4.4,
+    "unclear": 4.4,
+    "format-variant": 3.0,
+    "arg-shape": 2.5,
+    "delimiter-in-data": 1.0,
+    "text+call": 1.0
+   }
+  },
+  "trigger_request": {
+   "n": 203,
+   "counts": {
+    "plain": 102,
+    "history": 49,
+    "constraint": 15,
+    "thinking-flag": 13,
+    "tool-schema": 8,
+    "content-shape": 7,
+    "other-flag": 6,
+    "unclear": 3
+   },
+   "pct": {
+    "plain": 50.2,
+    "history": 24.1,
+    "constraint": 7.4,
+    "thinking-flag": 6.4,
+    "tool-schema": 3.9,
+    "content-shape": 3.4,
+    "other-flag": 3.0,
+    "unclear": 1.5
+   }
+  },
+  "delivery": {
+   "n": 203,
+   "counts": {
+    "both": 82,
+    "stream-only": 68,
+    "unclear": 48,
+    "nonstream-only": 5
+   },
+   "pct": {
+    "both": 40.4,
+    "stream-only": 33.5,
+    "unclear": 23.6,
+    "nonstream-only": 2.5
+   }
+  },
+  "chunk_dependent": {
+   "n": 203,
+   "counts": {
+    "False": 193,
+    "True": 10
+   },
+   "pct": {
+    "False": 95.1,
+    "True": 4.9
+   }
+  },
+  "root_pattern": {
+   "n": 203,
+   "counts": {
+    "client-assumption": 53,
+    "path-divergence": 43,
+    "unclear": 34,
+    "incremental-state": 16,
+    "end-of-stream": 13,
+    "composition": 11,
+    "other": 10,
+    "validation": 10,
+    "lossy-conversion": 9,
+    "format-drift": 2,
+    "in-band": 1,
+    "template-logic": 1
+   },
+   "pct": {
+    "client-assumption": 26.1,
+    "path-divergence": 21.2,
+    "unclear": 16.7,
+    "incremental-state": 7.9,
+    "end-of-stream": 6.4,
+    "composition": 5.4,
+    "other": 4.9,
+    "validation": 4.9,
+    "lossy-conversion": 4.4,
+    "format-drift": 1.0,
+    "in-band": 0.5,
+    "template-logic": 0.5
+   }
+  },
+  "scripted": {
+   "n": 203,
+   "counts": {
+    "yes": 160,
+    "unclear": 40,
+    "no": 3
+   },
+   "pct": {
+    "yes": 78.8,
+    "unclear": 19.7,
+    "no": 1.5
+   }
+  },
+  "needs_history": {
+   "n": 203,
+   "counts": {
+    "False": 151,
+    "True": 52
+   },
+   "pct": {
+    "False": 74.4,
+    "True": 25.6
+   }
+  },
+  "sibling": {
+   "n": 203,
+   "counts": {
+    "False": 158,
+    "True": 45
+   },
+   "pct": {
+    "False": 77.8,
+    "True": 22.2
+   }
+  },
+  "blame": {
+   "n": 203,
+   "counts": {
+    "client": 174,
+    "unclear": 23,
+    "contract": 2,
+    "model": 2,
+    "serving": 2
+   },
+   "pct": {
+    "client": 85.7,
+    "unclear": 11.3,
+    "contract": 1.0,
+    "model": 1.0,
+    "serving": 1.0
+   }
+  }
+ },
+ "all": {
+  "component": {
+   "n": 823,
+   "counts": {
+    "tool-parser": 230,
+    "client": 182,
+    "reasoning-parser": 86,
+    "constrained-path": 75,
+    "unclear": 71,
+    "protocol-adapter": 54,
+    "chat-template": 46,
+    "request-normalisation": 37,
+    "stream-assembly": 27,
+    "model": 9,
+    "detokenisation": 6
+   },
+   "pct": {
+    "tool-parser": 27.9,
+    "client": 22.1,
+    "reasoning-parser": 10.4,
+    "constrained-path": 9.1,
+    "unclear": 8.6,
+    "protocol-adapter": 6.6,
+    "chat-template": 5.6,
+    "request-normalisation": 4.5,
+    "stream-assembly": 3.3,
+    "model": 1.1,
+    "detokenisation": 0.7
+   }
+  },
+  "symptom": {
+   "n": 823,
+   "counts": {
+    "call-lost": 143,
+    "call-wrong": 110,
+    "reasoning-wrong": 105,
+    "reject": 104,
+    "crash": 97,
+    "content-wrong": 78,
+    "other": 73,
+    "prompt-wrong": 60,
+    "metadata-wrong": 40,
+    "hang": 13
+   },
+   "pct": {
+    "call-lost": 17.4,
+    "call-wrong": 13.4,
+    "reasoning-wrong": 12.8,
+    "reject": 12.6,
+    "crash": 11.8,
+    "content-wrong": 9.5,
+    "other": 8.9,
+    "prompt-wrong": 7.3,
+    "metadata-wrong": 4.9,
+    "hang": 1.6
+   }
+  },
+  "loud": {
+   "n": 823,
+   "counts": {
+    "silent": 582,
+    "loud": 241
+   },
+   "pct": {
+    "silent": 70.7,
+    "loud": 29.3
+   }
+  },
+  "trigger_output": {
+   "n": 823,
+   "counts": {
+    "none": 209,
+    "reasoning": 134,
+    "plain-call": 122,
+    "format-variant": 82,
+    "unclear": 55,
+    "plain-text": 52,
+    "arg-shape": 51,
+    "delimiter-in-data": 39,
+    "multi-call": 34,
+    "truncated-or-empty": 29,
+    "text+call": 16
+   },
+   "pct": {
+    "none": 25.4,
+    "reasoning": 16.3,
+    "plain-call": 14.8,
+    "format-variant": 10.0,
+    "unclear": 6.7,
+    "plain-text": 6.3,
+    "arg-shape": 6.2,
+    "delimiter-in-data": 4.7,
+    "multi-call": 4.1,
+    "truncated-or-empty": 3.5,
+    "text+call": 1.9
+   }
+  },
+  "trigger_request": {
+   "n": 823,
+   "counts": {
+    "plain": 421,
+    "history": 104,
+    "constraint": 85,
+    "thinking-flag": 78,
+    "tool-schema": 56,
+    "other-flag": 31,
+    "content-shape": 25,
+    "unclear": 23
+   },
+   "pct": {
+    "plain": 51.2,
+    "history": 12.6,
+    "constraint": 10.3,
+    "thinking-flag": 9.5,
+    "tool-schema": 6.8,
+    "other-flag": 3.8,
+    "content-shape": 3.0,
+    "unclear": 2.8
+   }
+  },
+  "delivery": {
+   "n": 823,
+   "counts": {
+    "unclear": 306,
+    "both": 285,
+    "stream-only": 186,
+    "nonstream-only": 46
+   },
+   "pct": {
+    "unclear": 37.2,
+    "both": 34.6,
+    "stream-only": 22.6,
+    "nonstream-only": 5.6
+   }
+  },
+  "chunk_dependent": {
+   "n": 823,
+   "counts": {
+    "False": 772,
+    "True": 51
+   },
+   "pct": {
+    "False": 93.8,
+    "True": 6.2
+   }
+  },
+  "root_pattern": {
+   "n": 823,
+   "counts": {
+    "unclear": 162,
+    "path-divergence": 160,
+    "composition": 74,
+    "format-drift": 71,
+    "incremental-state": 62,
+    "client-assumption": 54,
+    "end-of-stream": 51,
+    "lossy-conversion": 51,
+    "validation": 40,
+    "in-band": 39,
+    "other": 38,
+    "template-logic": 21
+   },
+   "pct": {
+    "unclear": 19.7,
+    "path-divergence": 19.4,
+    "composition": 9.0,
+    "format-drift": 8.6,
+    "incremental-state": 7.5,
+    "client-assumption": 6.6,
+    "end-of-stream": 6.2,
+    "lossy-conversion": 6.2,
+    "validation": 4.9,
+    "in-band": 4.7,
+    "other": 4.6,
+    "template-logic": 2.6
+   }
+  },
+  "scripted": {
+   "n": 823,
+   "counts": {
+    "yes": 625,
+    "unclear": 171,
+    "no": 27
+   },
+   "pct": {
+    "yes": 75.9,
+    "unclear": 20.8,
+    "no": 3.3
+   }
+  },
+  "needs_history": {
+   "n": 823,
+   "counts": {
+    "False": 708,
+    "True": 115
+   },
+   "pct": {
+    "False": 86.0,
+    "True": 14.0
+   }
+  },
+  "sibling": {
+   "n": 823,
+   "counts": {
+    "False": 598,
+    "True": 225
+   },
+   "pct": {
+    "False": 72.7,
+    "True": 27.3
+   }
+  }
+ },
+ "derived": {
+  "serving_parser_components": {
+   "n": 620,
+   "counts": {
+    "tool-parser": 229,
+    "reasoning-parser": 85,
+    "constrained-path": 75,
+    "unclear": 54,
+    "protocol-adapter": 54,
+    "chat-template": 46,
+    "request-normalisation": 37,
+    "stream-assembly": 26,
+    "model": 7,
+    "detokenisation": 6,
+    "client": 1
+   },
+   "pct": {
+    "tool-parser": 36.9,
+    "reasoning-parser": 13.7,
+    "constrained-path": 12.1,
+    "unclear": 8.7,
+    "protocol-adapter": 8.7,
+    "chat-template": 7.4,
+    "request-normalisation": 6.0,
+    "stream-assembly": 4.2,
+    "model": 1.1,
+    "detokenisation": 1.0,
+    "client": 0.2
+   }
+  },
+  "serving_silent_pct": 77.4,
+  "serving_scripted": {
+   "n": 620,
+   "counts": {
+    "yes": 465,
+    "unclear": 131,
+    "no": 24
+   },
+   "pct": {
+    "yes": 75.0,
+    "unclear": 21.1,
+    "no": 3.9
+   }
+  },
+  "serving_scripted_known": {
+   "n": 489,
+   "counts": {
+    "yes": 465,
+    "no": 24
+   },
+   "pct": {
+    "yes": 95.1,
+    "no": 4.9
+   }
+  },
+  "serving_needs_specific_output": 51.3,
+  "serving_response_side": 77.1,
+  "serving_stream_only": 19.0,
+  "serving_stream_only_known": {
+   "n": 362,
+   "counts": {
+    "both": 203,
+    "stream-only": 118,
+    "nonstream-only": 41
+   },
+   "pct": {
+    "both": 56.1,
+    "stream-only": 32.6,
+    "nonstream-only": 11.3
+   }
+  },
+  "serving_needs_history": 10.2,
+  "client_needs_history": 25.6,
+  "distinct_parsers": 96,
+  "distinct_families": 55,
+  "top_parser_share": 11.0,
+  "parser_counts_top": [
+   [
+    "gemma4",
+    42
+   ],
+   [
+    "qwen3_coder",
+    41
+   ],
+   [
+    "qwen3",
+    25
+   ],
+   [
+    "kimi_k2",
+    19
+   ],
+   [
+    "harmony",
+    18
+   ],
+   [
+    "glm47",
+    16
+   ],
+   [
+    "kimi_k3",
+    12
+   ],
+   [
+    "hermes",
+    11
+   ],
+   [
+    "mistral",
+    10
+   ],
+   [
+    "peg-native",
+    6
+   ],
+   [
+    "pythonic",
+    6
+   ],
+   [
+    "peg",
+    6
+   ]
+  ],
+  "parsers_with_le3": 71,
+  "family_counts_top": [
+   [
+    "qwen3",
+    169
+   ],
+   [
+    "gemma4",
+    73
+   ],
+   [
+    "glm",
+    50
+   ],
+   [
+    "deepseek",
+    49
+   ],
+   [
+    "kimi",
+    39
+   ],
+   [
+    "gpt-oss",
+    29
+   ],
+   [
+    "minimax",
+    19
+   ],
+   [
+    "mistral",
+    18
+   ],
+   [
+    "llama",
+    8
+   ],
+   [
+    "qwen2.5",
+    8
+   ],
+   [
+    "nemotron",
+    6
+   ],
+   [
+    "inkling",
+    6
+   ]
+  ],
+  "root_pattern_parser_spread": {
+   "path-divergence": 37,
+   "format-drift": 29,
+   "unclear": 29,
+   "end-of-stream": 22,
+   "composition": 21,
+   "lossy-conversion": 21,
+   "incremental-state": 19,
+   "in-band": 18,
+   "other": 12,
+   "template-logic": 9,
+   "validation": 6
+  }
+ },
+ "x": {
+  "serving_root_x_loud": {
+   "incremental-state": {
+    "silent": 40,
+    "loud": 6
+   },
+   "path-divergence": {
+    "silent": 91,
+    "loud": 26
+   },
+   "end-of-stream": {
+    "silent": 34,
+    "loud": 4
+   },
+   "format-drift": {
+    "loud": 13,
+    "silent": 56
+   },
+   "in-band": {
+    "silent": 33,
+    "loud": 5
+   },
+   "validation": {
+    "loud": 18,
+    "silent": 12
+   },
+   "unclear": {
+    "silent": 103,
+    "loud": 25
+   },
+   "lossy-conversion": {
+    "silent": 37,
+    "loud": 5
+   },
+   "composition": {
+    "silent": 51,
+    "loud": 12
+   },
+   "template-logic": {
+    "loud": 13,
+    "silent": 7
+   },
+   "other": {
+    "silent": 15,
+    "loud": 13
+   },
+   "client-assumption": {
+    "silent": 1
+   }
+  },
+  "serving_component_x_loud": {
+   "reasoning-parser": {
+    "silent": 79,
+    "loud": 6
+   },
+   "constrained-path": {
+    "silent": 53,
+    "loud": 22
+   },
+   "tool-parser": {
+    "loud": 44,
+    "silent": 185
+   },
+   "stream-assembly": {
+    "silent": 22,
+    "loud": 4
+   },
+   "unclear": {
+    "silent": 45,
+    "loud": 9
+   },
+   "protocol-adapter": {
+    "silent": 33,
+    "loud": 21
+   },
+   "chat-template": {
+    "loud": 20,
+    "silent": 26
+   },
+   "detokenisation": {
+    "silent": 6
+   },
+   "request-normalisation": {
+    "silent": 25,
+    "loud": 12
+   },
+   "model": {
+    "silent": 6,
+    "loud": 1
+   },
+   "client": {
+    "loud": 1
+   }
+  },
+  "serving_root_x_delivery": {
+   "incremental-state": {
+    "stream-only": 42,
+    "unclear": 3,
+    "both": 1
+   },
+   "path-divergence": {
+    "both": 52,
+    "stream-only": 26,
+    "unclear": 21,
+    "nonstream-only": 18
+   },
+   "end-of-stream": {
+    "nonstream-only": 6,
+    "unclear": 10,
+    "stream-only": 19,
+    "both": 3
+   },
+   "format-drift": {
+    "unclear": 43,
+    "both": 17,
+    "stream-only": 4,
+    "nonstream-only": 5
+   },
+   "in-band": {
+    "unclear": 23,
+    "stream-only": 2,
+    "both": 11,
+    "nonstream-only": 2
+   },
+   "validation": {
+    "both": 22,
+    "unclear": 5,
+    "stream-only": 2,
+    "nonstream-only": 1
+   },
+   "unclear": {
+    "unclear": 87,
+    "stream-only": 18,
+    "both": 16,
+    "nonstream-only": 7
+   },
+   "lossy-conversion": {
+    "unclear": 22,
+    "both": 19,
+    "nonstream-only": 1
+   },
+   "composition": {
+    "both": 24,
+    "unclear": 35,
+    "stream-only": 3,
+    "nonstream-only": 1
+   },
+   "template-logic": {
+    "both": 20
+   },
+   "other": {
+    "unclear": 9,
+    "both": 17,
+    "stream-only": 2
+   },
+   "client-assumption": {
+    "both": 1
+   }
+  },
+  "serving_symptom_x_loud": {
+   "call-wrong": {
+    "silent": 91,
+    "loud": 1
+   },
+   "other": {
+    "silent": 38,
+    "loud": 5
+   },
+   "metadata-wrong": {
+    "silent": 22,
+    "loud": 2
+   },
+   "crash": {
+    "loud": 76
+   },
+   "reasoning-wrong": {
+    "silent": 87
+   },
+   "reject": {
+    "loud": 47
+   },
+   "content-wrong": {
+    "silent": 65
+   },
+   "call-lost": {
+    "silent": 125,
+    "loud": 2
+   },
+   "prompt-wrong": {
+    "silent": 52
+   },
+   "hang": {
+    "loud": 7
+   }
+  },
+  "serving_output_x_root": {
+   "plain-call": {
+    "incremental-state": 15,
+    "path-divergence": 16,
+    "lossy-conversion": 5,
+    "composition": 5,
+    "unclear": 20,
+    "format-drift": 8,
+    "end-of-stream": 8,
+    "validation": 4,
+    "other": 4
+   },
+   "plain-text": {
+    "end-of-stream": 1,
+    "validation": 3,
+    "path-divergence": 11,
+    "unclear": 1,
+    "format-drift": 2,
+    "composition": 8,
+    "other": 2,
+    "lossy-conversion": 1
+   },
+   "format-variant": {
+    "path-divergence": 12,
+    "format-drift": 39,
+    "end-of-stream": 5,
+    "unclear": 8,
+    "incremental-state": 1,
+    "other": 4,
+    "composition": 5,
+    "in-band": 2
+   },
+   "none": {
+    "path-divergence": 38,
+    "validation": 20,
+    "template-logic": 20,
+    "composition": 14,
+    "format-drift": 7,
+    "other": 15,
+    "lossy-conversion": 12,
+    "in-band": 3,
+    "unclear": 12,
+    "client-assumption": 1
+   },
+   "text+call": {
+    "format-drift": 2,
+    "unclear": 5,
+    "end-of-stream": 1,
+    "path-divergence": 4,
+    "incremental-state": 2
+   },
+   "delimiter-in-data": {
+    "in-band": 31,
+    "end-of-stream": 2,
+    "unclear": 1,
+    "incremental-state": 2,
+    "path-divergence": 1
+   },
+   "reasoning": {
+    "path-divergence": 27,
+    "unclear": 30,
+    "composition": 27,
+    "incremental-state": 10,
+    "format-drift": 6,
+    "lossy-conversion": 1,
+    "end-of-stream": 1
+   },
+   "arg-shape": {
+    "incremental-state": 4,
+    "end-of-stream": 1,
+    "lossy-conversion": 23,
+    "unclear": 6,
+    "validation": 1,
+    "format-drift": 4,
+    "path-divergence": 4,
+    "in-band": 2,
+    "other": 1
+   },
+   "unclear": {
+    "unclear": 41,
+    "incremental-state": 3,
+    "path-divergence": 1,
+    "end-of-stream": 1
+   },
+   "multi-call": {
+    "end-of-stream": 3,
+    "unclear": 4,
+    "incremental-state": 9,
+    "other": 1,
+    "composition": 4,
+    "validation": 1,
+    "path-divergence": 2,
+    "format-drift": 1
+   },
+   "truncated-or-empty": {
+    "end-of-stream": 15,
+    "other": 1,
+    "validation": 1,
+    "path-divergence": 1
+   }
+  },
+  "serving_request_x_root": {
+   "plain": {
+    "incremental-state": 43,
+    "path-divergence": 47,
+    "format-drift": 55,
+    "in-band": 32,
+    "end-of-stream": 22,
+    "unclear": 66,
+    "composition": 13,
+    "lossy-conversion": 17,
+    "template-logic": 5,
+    "validation": 7,
+    "other": 11,
+    "client-assumption": 1
+   },
+   "constraint": {
+    "end-of-stream": 2,
+    "path-divergence": 25,
+    "composition": 27,
+    "other": 6,
+    "unclear": 5,
+    "validation": 2,
+    "incremental-state": 1,
+    "in-band": 2
+   },
+   "tool-schema": {
+    "validation": 3,
+    "lossy-conversion": 17,
+    "template-logic": 1,
+    "path-divergence": 8,
+    "unclear": 5,
+    "other": 5,
+    "format-drift": 5,
+    "in-band": 1,
+    "end-of-stream": 1,
+    "composition": 2
+   },
+   "thinking-flag": {
+    "unclear": 21,
+    "path-divergence": 21,
+    "in-band": 1,
+    "composition": 15,
+    "validation": 2,
+    "format-drift": 3,
+    "end-of-stream": 1,
+    "lossy-conversion": 1
+   },
+   "content-shape": {
+    "unclear": 1,
+    "validation": 8,
+    "path-divergence": 3,
+    "template-logic": 2,
+    "lossy-conversion": 1,
+    "format-drift": 1,
+    "in-band": 1,
+    "other": 1
+   },
+   "history": {
+    "validation": 3,
+    "composition": 4,
+    "format-drift": 5,
+    "template-logic": 10,
+    "lossy-conversion": 6,
+    "unclear": 14,
+    "other": 3,
+    "incremental-state": 1,
+    "path-divergence": 8,
+    "in-band": 1
+   },
+   "other-flag": {
+    "unclear": 2,
+    "end-of-stream": 11,
+    "composition": 2,
+    "validation": 5,
+    "incremental-state": 1,
+    "path-divergence": 4
+   },
+   "unclear": {
+    "path-divergence": 1,
+    "template-logic": 2,
+    "unclear": 14,
+    "other": 2,
+    "end-of-stream": 1
+   }
+  },
+  "client_root_x_loud": {
+   "path-divergence": {
+    "loud": 15,
+    "silent": 28
+   },
+   "client-assumption": {
+    "loud": 36,
+    "silent": 17
+   },
+   "other": {
+    "silent": 3,
+    "loud": 7
+   },
+   "unclear": {
+    "silent": 19,
+    "loud": 15
+   },
+   "composition": {
+    "silent": 6,
+    "loud": 5
+   },
+   "validation": {
+    "loud": 9,
+    "silent": 1
+   },
+   "incremental-state": {
+    "silent": 9,
+    "loud": 7
+   },
+   "end-of-stream": {
+    "silent": 11,
+    "loud": 2
+   },
+   "lossy-conversion": {
+    "silent": 6,
+    "loud": 3
+   },
+   "in-band": {
+    "silent": 1
+   },
+   "format-drift": {
+    "silent": 1,
+    "loud": 1
+   },
+   "template-logic": {
+    "loud": 1
+   }
+  },
+  "client_blame_x_history": {
+   "client": {
+    "True": 47,
+    "False": 127
+   },
+   "unclear": {
+    "False": 19,
+    "True": 4
+   },
+   "contract": {
+    "False": 1,
+    "True": 1
+   },
+   "model": {
+    "False": 2
+   },
+   "serving": {
+    "False": 2
+   }
+  },
+  "serving_repo_x_root": {
+   "sgl-project/sglang": {
+    "incremental-state": 11,
+    "validation": 1,
+    "end-of-stream": 8,
+    "unclear": 20,
+    "composition": 9,
+    "other": 5,
+    "lossy-conversion": 9,
+    "path-divergence": 20,
+    "format-drift": 11,
+    "in-band": 8,
+    "template-logic": 2
+   },
+   "ggml-org/llama.cpp": {
+    "path-divergence": 9,
+    "format-drift": 19,
+    "unclear": 32,
+    "lossy-conversion": 6,
+    "template-logic": 11,
+    "in-band": 9,
+    "validation": 13,
+    "other": 16,
+    "composition": 13,
+    "incremental-state": 2
+   },
+   "vllm-project/vllm": {
+    "end-of-stream": 22,
+    "path-divergence": 69,
+    "in-band": 13,
+    "incremental-state": 29,
+    "unclear": 36,
+    "validation": 11,
+    "composition": 30,
+    "format-drift": 22,
+    "lossy-conversion": 16,
+    "template-logic": 6,
+    "other": 4,
+    "client-assumption": 1
+   },
+   "ollama/ollama": {
+    "end-of-stream": 8,
+    "unclear": 32,
+    "lossy-conversion": 4,
+    "path-divergence": 18,
+    "validation": 4,
+    "composition": 9,
+    "in-band": 5,
+    "format-drift": 10,
+    "incremental-state": 4,
+    "template-logic": 1
+   },
+   "ml-explore/mlx-lm": {
+    "unclear": 8,
+    "format-drift": 7,
+    "lossy-conversion": 7,
+    "composition": 2,
+    "in-band": 3,
+    "other": 3,
+    "validation": 1,
+    "path-divergence": 1
+   }
+  }
+ },
+ "commits": {
+  "coded": 320,
+  "kind": {
+   "n": 320,
+   "counts": {
+    "fix": 279,
+    "not-fix": 41
+   },
+   "pct": {
+    "fix": 87.2,
+    "not-fix": 12.8
+   }
+  },
+  "fix_in_scope": 216,
+  "by_sys": {
+   "vllm": 127,
+   "llama.cpp": 20,
+   "sglang": 39,
+   "mlx-lm": 11,
+   "ollama": 19
+  },
+  "locality": {
+   "n": 216,
+   "counts": {
+    "shared": 139,
+    "one-parser": 62,
+    "several-parsers": 13,
+    "unclear": 2
+   },
+   "pct": {
+    "shared": 64.4,
+    "one-parser": 28.7,
+    "several-parsers": 6.0,
+    "unclear": 0.9
+   }
+  },
+  "root_pattern": {
+   "n": 216,
+   "counts": {
+    "unclear": 36,
+    "path-divergence": 30,
+    "validation": 29,
+    "format-drift": 25,
+    "other": 20,
+    "lossy-conversion": 19,
+    "incremental-state": 17,
+    "composition": 13,
+    "template-logic": 11,
+    "in-band": 9,
+    "end-of-stream": 7
+   },
+   "pct": {
+    "unclear": 16.7,
+    "path-divergence": 13.9,
+    "validation": 13.4,
+    "format-drift": 11.6,
+    "other": 9.3,
+    "lossy-conversion": 8.8,
+    "incremental-state": 7.9,
+    "composition": 6.0,
+    "template-logic": 5.1,
+    "in-band": 4.2,
+    "end-of-stream": 3.2
+   }
+  },
+  "component": {
+   "n": 216,
+   "counts": {
+    "tool-parser": 60,
+    "protocol-adapter": 37,
+    "request-normalisation": 30,
+    "chat-template": 25,
+    "constrained-path": 22,
+    "reasoning-parser": 18,
+    "stream-assembly": 10,
+    "unclear": 10,
+    "detokenisation": 4
+   },
+   "pct": {
+    "tool-parser": 27.8,
+    "protocol-adapter": 17.1,
+    "request-normalisation": 13.9,
+    "chat-template": 11.6,
+    "constrained-path": 10.2,
+    "reasoning-parser": 8.3,
+    "stream-assembly": 4.6,
+    "unclear": 4.6,
+    "detokenisation": 1.9
+   }
+  },
+  "delivery": {
+   "n": 216,
+   "counts": {
+    "unclear": 101,
+    "both": 79,
+    "stream-only": 31,
+    "nonstream-only": 5
+   },
+   "pct": {
+    "unclear": 46.8,
+    "both": 36.6,
+    "stream-only": 14.4,
+    "nonstream-only": 2.3
+   }
+  },
+  "trigger_output": {
+   "n": 216,
+   "counts": {
+    "none": 80,
+    "unclear": 56,
+    "arg-shape": 16,
+    "format-variant": 15,
+    "plain-call": 14,
+    "reasoning": 14,
+    "plain-text": 6,
+    "delimiter-in-data": 5,
+    "truncated-or-empty": 4,
+    "text+call": 3,
+    "multi-call": 3
+   },
+   "pct": {
+    "none": 37.0,
+    "unclear": 25.9,
+    "arg-shape": 7.4,
+    "format-variant": 6.9,
+    "plain-call": 6.5,
+    "reasoning": 6.5,
+    "plain-text": 2.8,
+    "delimiter-in-data": 2.3,
+    "truncated-or-empty": 1.9,
+    "text+call": 1.4,
+    "multi-call": 1.4
+   }
+  },
+  "sibling": {
+   "n": 216,
+   "counts": {
+    "False": 194,
+    "True": 22
+   },
+   "pct": {
+    "False": 89.8,
+    "True": 10.2
+   }
+  },
+  "touches_test": {
+   "n": 216,
+   "counts": {
+    "True": 173,
+    "False": 43
+   },
+   "pct": {
+    "True": 80.1,
+    "False": 19.9
+   }
+  },
+  "needs_history": {
+   "n": 216,
+   "counts": {
+    "False": 198,
+    "True": 18
+   },
+   "pct": {
+    "False": 91.7,
+    "True": 8.3
+   }
+  },
+  "locality_x_root": {
+   "shared": {
+    "unclear": 21,
+    "end-of-stream": 4,
+    "template-logic": 5,
+    "incremental-state": 9,
+    "path-divergence": 23,
+    "composition": 9,
+    "lossy-conversion": 11,
+    "validation": 29,
+    "format-drift": 6,
+    "other": 18,
+    "in-band": 4
+   },
+   "one-parser": {
+    "template-logic": 6,
+    "format-drift": 16,
+    "path-divergence": 5,
+    "composition": 3,
+    "unclear": 12,
+    "in-band": 5,
+    "incremental-state": 5,
+    "lossy-conversion": 6,
+    "end-of-stream": 3,
+    "other": 1
+   },
+   "several-parsers": {
+    "composition": 1,
+    "lossy-conversion": 2,
+    "incremental-state": 2,
+    "format-drift": 3,
+    "other": 1,
+    "path-divergence": 2,
+    "unclear": 2
+   },
+   "unclear": {
+    "unclear": 1,
+    "incremental-state": 1
+   }
+  },
+  "distinct_parsers": 63
+ },
+ "agreement_issues": {
+  "n": 160,
+  "scope(in/out)": [
+   0.969,
+   0.928
+  ],
+  "n_both_in": 106,
+  "component": [
+   0.934,
+   0.921
+  ],
+  "symptom": [
+   0.925,
+   0.914
+  ],
+  "loud": [
+   0.991,
+   0.976
+  ],
+  "trigger_output": [
+   0.962,
+   0.955
+  ],
+  "trigger_request": [
+   0.972,
+   0.958
+  ],
+  "delivery": [
+   0.953,
+   0.931
+  ],
+  "chunk_dependent": [
+   1.0,
+   1.0
+  ],
+  "root_pattern": [
+   0.868,
+   0.851
+  ],
+  "scripted": [
+   0.906,
+   0.715
+  ],
+  "needs_history": [
+   0.991,
+   0.964
+  ],
+  "sibling": [
+   0.849,
+   0.639
+  ]
+ },
+ "agreement_commits": {
+  "n": 80,
+  "scope(in/out)": [
+   0.975,
+   0.946
+  ],
+  "n_both_in": 50,
+  "component": [
+   0.92,
+   0.903
+  ],
+  "symptom": [
+   0.9,
+   0.883
+  ],
+  "trigger_output": [
+   0.94,
+   0.923
+  ],
+  "trigger_request": [
+   0.86,
+   0.822
+  ],
+  "delivery": [
+   0.98,
+   0.969
+  ],
+  "chunk_dependent": [
+   1.0,
+   1.0
+  ],
+  "root_pattern": [
+   0.88,
+   0.861
+  ],
+  "scripted": [
+   0.96,
+   0.864
+  ],
+  "needs_history": [
+   1.0,
+   1.0
+  ],
+  "sibling": [
+   0.98,
+   0.898
+  ],
+  "locality": [
+   0.98,
+   0.961
+  ]
+ }
+}

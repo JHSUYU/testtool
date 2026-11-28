@@ -1,0 +1,1423 @@
+{
+ "targets": {
+  "apertus": [
+   10263,
+   31
+  ],
+  "beam": [
+   10263,
+   1225
+  ],
+  "deepseekv3": [
+   10263,
+   3614
+  ],
+  "deepseekv31": [
+   10263,
+   3
+  ],
+  "deepseekv32": [
+   10263,
+   28
+  ],
+  "deepseekv4": [
+   10263,
+   0
+  ],
+  "deepseekv41": [
+   10263,
+   0
+  ],
+  "gemma4": [
+   10263,
+   27
+  ],
+  "glm45": [
+   10263,
+   5
+  ],
+  "glm47": [
+   10263,
+   5
+  ],
+  "gptoss": [
+   10263,
+   0
+  ],
+  "granite4": [
+   10263,
+   0
+  ],
+  "granite42": [
+   10263,
+   13
+  ],
+  "hermes3": [
+   10263,
+   1225
+  ],
+  "holo2": [
+   10263,
+   5
+  ],
+  "hunyuana13b": [
+   10263,
+   0
+  ],
+  "hy3": [
+   10263,
+   0
+  ],
+  "internlm25": [
+   10263,
+   31
+  ],
+  "jamba": [
+   10263,
+   0
+  ],
+  "kimik2": [
+   10263,
+   0
+  ],
+  "kimik25": [
+   10263,
+   0
+  ],
+  "kimik3": [
+   10263,
+   73
+  ],
+  "kolibri1": [
+   10263,
+   1158
+  ],
+  "laguna": [
+   10263,
+   0
+  ],
+  "lfm2": [
+   10263,
+   0
+  ],
+  "llama33": [
+   10263,
+   2550
+  ],
+  "llama4json": [
+   10263,
+   6
+  ],
+  "llama4py": [
+   10263,
+   0
+  ],
+  "longcat": [
+   10263,
+   0
+  ],
+  "minicpm5": [
+   10263,
+   347
+  ],
+  "minicpmv": [
+   10263,
+   41
+  ],
+  "minimaxm2": [
+   10263,
+   32
+  ],
+  "minimaxm2at": [
+   10263,
+   32
+  ],
+  "minimaxm3": [
+   10263,
+   27
+  ],
+  "muse": [
+   10263,
+   0
+  ],
+  "museglimmer": [
+   10263,
+   1225
+  ],
+  "musespark": [
+   10263,
+   0
+  ],
+  "nemotron3": [
+   10263,
+   13
+  ],
+  "olmo3": [
+   10263,
+   0
+  ],
+  "plamo3": [
+   10263,
+   0
+  ],
+  "qwen25": [
+   10263,
+   0
+  ],
+  "qwen3": [
+   10263,
+   5
+  ],
+  "qwen3coder": [
+   10263,
+   0
+  ],
+  "qwen3json": [
+   10263,
+   5
+  ],
+  "qwen3xml": [
+   10263,
+   0
+  ],
+  "ripple": [
+   10263,
+   0
+  ],
+  "seedoss": [
+   10263,
+   0
+  ],
+  "step3p5": [
+   10263,
+   5
+  ],
+  "step5": [
+   10263,
+   0
+  ],
+  "xlam": [
+   10263,
+   1225
+  ],
+  "zaya": [
+   10263,
+   0
+  ],
+  "zayaxml": [
+   10263,
+   0
+  ]
+ },
+ "findings": [
+  {
+   "target": "apertus",
+   "mechanism": "rejects: {\"error\":{\"message\":\"Invalid message role\",}",
+   "histories": 31,
+   "frameworks": [
+    "pydanticai"
+   ],
+   "scenarios": [
+    "empty-turn",
+    "helper-empty",
+    "reasoning-only-turn"
+   ],
+   "source_backends": [
+    "deepseekv31",
+    "gemma4",
+    "glm45",
+    "gptoss",
+    "granite4",
+    "hermes3",
+    "lfm2",
+    "llama33",
+    "minimaxm2",
+    "qwen3coder"
+   ],
+   "example": {
+    "history": "0072f722cba59014",
+    "from": {
+     "fw": "pydanticai",
+     "topology": "tool",
+     "scenario": "empty-turn",
+     "backend": "lfm2",
+     "agent": "P",
+     "turn": 1,
+     "stream": false,
+     "source_outcome": "ok"
+    },
+    "kind": "accept:rejected",
+    "status": 400,
+    "msg": "{\"error\":{\"message\":\"Invalid message role\",\"type\":\"BadRequestError\",\"param\":null,\"code\":400}}",
+    "source_accepted": true,
+    "same_backend": false
+   }
+  },
+  {
+   "target": "beam",
+   "mechanism": "drops assistant.content",
+   "histories": 1165,
+   "frameworks": [
+    "adk",
+    "ag2",
+    "agents",
+    "agentscope",
+    "agno",
+    "autogen",
+    "autogen02",
+    "camel",
+    "echo",
+    "echo+gw",
+    "echo@anthropic+gw",
+    "griptape",
+    "haystack",
+    "langgraph",
+    "langroid",
+    "lcclassic",
+    "llamaindex",
+    "msagent",
+    "praisonai",
+    "pydanticai",
+    "qwenagent",
+    "strands",
+    "vercelai"
+   ],
+   "scenarios": [
+    "delegate-parallel",
+    "fallback-rich-history",
+    "long-loop",
+    "rich-then-more"
+   ],
+   "source_backends": [
+    "apertus",
+    "deepseekv31",
+    "deepseekv32",
+    "gemma4",
+    "glm45",
+    "glm47",
+    "gptoss",
+    "granite4",
+    "granite42",
+    "hermes3",
+    "holo2",
+    "hunyuana13b",
+    "hy3",
+    "kimik2",
+    "kimik3",
+    "kolibri1",
+    "laguna",
+    "lfm2",
+    "llama33",
+    "llama4json",
+    "llama4py",
+    "longcat",
+    "minicpmv",
+    "minimaxm2",
+    "minimaxm2at",
+    "minimaxm3",
+    "muse",
+    "museglimmer",
+    "nemotron3",
+    "olmo3",
+    "plamo3",
+    "qwen3",
+    "qwen3coder",
+    "qwen3xml",
+    "ripple",
+    "seedoss",
+    "step3p5",
+    "step5",
+    "xlam",
+    "zaya",
+    "zayaxml"
+   ],
+   "example": {
+    "history": "00003a1513a0ca99",
+    "from": {
+     "fw": "langgraph",
+     "topology": "switch",
+     "scenario": "rich-then-more",
+     "backend": "deepseekv31",
+     "agent": "P",
+     "turn": 2,
+     "stream": true,
+     "source_outcome": "ok"
+    },
+    "kind": "carry:not-rendered",
+    "where": "assistant.content",
+    "canary": "CANARY_pre1_XQZ"
+   }
+  },
+  {
+   "target": "deepseekv3",
+   "mechanism": "drops assistant.tool_call",
+   "histories": 4210,
+   "frameworks": [
+    "adk",
+    "ag2",
+    "agents",
+    "agentscope",
+    "agno",
+    "autogen",
+    "autogen02",
+    "camel",
+    "crewai",
+    "echo",
+    "echo+gw",
+    "echo@anthropic+gw",
+    "griptape",
+    "haystack",
+    "langgraph",
+    "langroid",
+    "lcclassic",
+    "llamaindex",
+    "msagent",
+    "praisonai",
+    "pydanticai",
+    "qwenagent",
+    "semantickernel",
+    "strands",
+    "vercelai"
+   ],
+   "scenarios": [
+    "delegate",
+    "delegate-parallel",
+    "fallback-mid-loop",
+    "fallback-rich-history",
+    "handoff",
+    "helper-empty",
+    "helper-engine-error",
+    "helper-truncated",
+    "long-loop",
+    "rich-then-more",
+    "three-turns"
+   ],
+   "source_backends": [
+    "apertus",
+    "beam",
+    "deepseekv3",
+    "deepseekv31",
+    "deepseekv32",
+    "deepseekv4",
+    "deepseekv41",
+    "gemma4",
+    "glm45",
+    "glm47",
+    "gptoss",
+    "granite4",
+    "granite42",
+    "hermes3",
+    "holo2",
+    "hunyuana13b",
+    "hy3",
+    "hy4",
+    "internlm25",
+    "jamba",
+    "kimik2",
+    "kimik3",
+    "kolibri1",
+    "laguna",
+    "lfm2",
+    "llama33",
+    "llama4json",
+    "llama4py",
+    "longcat",
+    "minicpm5",
+    "minicpmv",
+    "minimaxm2",
+    "minimaxm2at",
+    "minimaxm3",
+    "muse",
+    "museglimmer",
+    "musespark",
+    "nemotron3",
+    "olmo3",
+    "plamo3",
+    "qwen25",
+    "qwen3",
+    "qwen3coder",
+    "qwen3json",
+    "qwen3xml",
+    "ripple",
+    "seedoss",
+    "step3p5",
+    "step5",
+    "xlam",
+    "zaya",
+    "zayaxml"
+   ],
+   "example": {
+    "history": "00003a1513a0ca99",
+    "from": {
+     "fw": "langgraph",
+     "topology": "switch",
+     "scenario": "rich-then-more",
+     "backend": "deepseekv31",
+     "agent": "P",
+     "turn": 2,
+     "stream": true,
+     "source_outcome": "ok"
+    },
+    "kind": "carry:not-rendered",
+    "where": "assistant.tool_call",
+    "canary": "CANARY_argA_XQZ"
+   }
+  },
+  {
+   "target": "deepseekv32",
+   "mechanism": "rejects: {\"error\":{\"message\":\"No tool calls but found tool output\",}",
+   "histories": 28,
+   "frameworks": [
+    "msagent"
+   ],
+   "scenarios": [
+    "delegate-parallel",
+    "long-loop",
+    "rich-then-more",
+    "tool-error"
+   ],
+   "source_backends": [
+    "deepseekv31",
+    "gemma4",
+    "glm45",
+    "granite4",
+    "qwen3"
+   ],
+   "example": {
+    "history": "004e99fb6ce5d034",
+    "from": {
+     "fw": "msagent",
+     "topology": "single",
+     "scenario": "long-loop",
+     "backend": "deepseekv31",
+     "agent": "P",
+     "turn": 0,
+     "stream": true,
+     "source_outcome": "ok"
+    },
+    "kind": "accept:rejected",
+    "status": 400,
+    "msg": "{\"error\":{\"message\":\"No tool calls but found tool output\",\"type\":\"BadRequestError\",\"param\":null,\"code\":400}}",
+    "source_accepted": true,
+    "same_backend": false
+   }
+  },
+  {
+   "target": "gemma4",
+   "mechanism": "drops tool.content",
+   "histories": 61,
+   "frameworks": [
+    "msagent"
+   ],
+   "scenarios": [
+    "delegate-parallel",
+    "long-loop",
+    "rich-then-more",
+    "tool-error"
+   ],
+   "source_backends": [
+    "deepseekv31",
+    "gemma4",
+    "glm45",
+    "qwen3"
+   ],
+   "example": {
+    "history": "004e99fb6ce5d034",
+    "from": {
+     "fw": "msagent",
+     "topology": "single",
+     "scenario": "long-loop",
+     "backend": "deepseekv31",
+     "agent": "P",
+     "turn": 0,
+     "stream": true,
+     "source_outcome": "ok"
+    },
+    "kind": "carry:not-rendered",
+    "where": "tool.content",
+    "canary": "CANARY_resc9610e40_XQZ"
+   }
+  },
+  {
+   "target": "hermes3",
+   "mechanism": "drops assistant.content",
+   "histories": 1165,
+   "frameworks": [
+    "adk",
+    "ag2",
+    "agents",
+    "agentscope",
+    "agno",
+    "autogen",
+    "autogen02",
+    "camel",
+    "echo",
+    "echo+gw",
+    "echo@anthropic+gw",
+    "griptape",
+    "haystack",
+    "langgraph",
+    "langroid",
+    "lcclassic",
+    "llamaindex",
+    "msagent",
+    "praisonai",
+    "pydanticai",
+    "qwenagent",
+    "strands",
+    "vercelai"
+   ],
+   "scenarios": [
+    "delegate-parallel",
+    "fallback-rich-history",
+    "long-loop",
+    "rich-then-more"
+   ],
+   "source_backends": [
+    "apertus",
+    "deepseekv31",
+    "deepseekv32",
+    "gemma4",
+    "glm45",
+    "glm47",
+    "gptoss",
+    "granite4",
+    "granite42",
+    "hermes3",
+    "holo2",
+    "hunyuana13b",
+    "hy3",
+    "kimik2",
+    "kimik3",
+    "kolibri1",
+    "laguna",
+    "lfm2",
+    "llama33",
+    "llama4json",
+    "llama4py",
+    "longcat",
+    "minicpmv",
+    "minimaxm2",
+    "minimaxm2at",
+    "minimaxm3",
+    "muse",
+    "museglimmer",
+    "nemotron3",
+    "olmo3",
+    "plamo3",
+    "qwen3",
+    "qwen3coder",
+    "qwen3xml",
+    "ripple",
+    "seedoss",
+    "step3p5",
+    "step5",
+    "xlam",
+    "zaya",
+    "zayaxml"
+   ],
+   "example": {
+    "history": "00003a1513a0ca99",
+    "from": {
+     "fw": "langgraph",
+     "topology": "switch",
+     "scenario": "rich-then-more",
+     "backend": "deepseekv31",
+     "agent": "P",
+     "turn": 2,
+     "stream": true,
+     "source_outcome": "ok"
+    },
+    "kind": "carry:not-rendered",
+    "where": "assistant.content",
+    "canary": "CANARY_pre1_XQZ"
+   }
+  },
+  {
+   "target": "internlm25",
+   "mechanism": "rejects: {\"error\":{\"message\":\"Only user and assistant and tool_results and tool and function roles are supported, with ",
+   "histories": 31,
+   "frameworks": [
+    "pydanticai"
+   ],
+   "scenarios": [
+    "empty-turn",
+    "helper-empty",
+    "reasoning-only-turn"
+   ],
+   "source_backends": [
+    "deepseekv31",
+    "gemma4",
+    "glm45",
+    "gptoss",
+    "granite4",
+    "hermes3",
+    "lfm2",
+    "llama33",
+    "minimaxm2",
+    "qwen3coder"
+   ],
+   "example": {
+    "history": "0072f722cba59014",
+    "from": {
+     "fw": "pydanticai",
+     "topology": "tool",
+     "scenario": "empty-turn",
+     "backend": "lfm2",
+     "agent": "P",
+     "turn": 1,
+     "stream": false,
+     "source_outcome": "ok"
+    },
+    "kind": "accept:rejected",
+    "status": 400,
+    "msg": "{\"error\":{\"message\":\"Only user and assistant and tool_results and tool and function roles are supported, with the exception of an initial optional system message!\",\"type\":\"BadRequestError\",\"param\":nul",
+    "source_accepted": true,
+    "same_backend": false
+   }
+  },
+  {
+   "target": "kimik3",
+   "mechanism": "rejects: {\"error\":{\"message\":\"Unknown message role 'developer' at index N.\",}",
+   "histories": 45,
+   "frameworks": [
+    "griptape"
+   ],
+   "scenarios": [
+    "delegate",
+    "delegate-parallel",
+    "empty-turn",
+    "fault-engine-error",
+    "fault-truncated-call",
+    "helper-empty",
+    "helper-engine-error",
+    "helper-truncated",
+    "long-loop",
+    "reasoning-only-turn",
+    "rich-then-more",
+    "three-turns",
+    "tool-error"
+   ],
+   "source_backends": [
+    "gptoss"
+   ],
+   "example": {
+    "history": "053380160ecef4d5",
+    "from": {
+     "fw": "griptape",
+     "topology": "tool",
+     "scenario": "helper-truncated",
+     "backend": "gptoss",
+     "agent": "P",
+     "turn": 0,
+     "stream": false,
+     "source_outcome": "ok"
+    },
+    "kind": "accept:rejected",
+    "status": 400,
+    "msg": "{\"error\":{\"message\":\"Unknown message role 'developer' at index 0.\",\"type\":\"BadRequestError\",\"param\":null,\"code\":400}}",
+    "source_accepted": true,
+    "same_backend": false
+   }
+  },
+  {
+   "target": "kimik3",
+   "mechanism": "rejects: {\"error\":{\"message\":\"Kimi KN tool messages need a resolvable tool name: carry `tool`/`name`, or match a preced",
+   "histories": 28,
+   "frameworks": [
+    "msagent"
+   ],
+   "scenarios": [
+    "delegate-parallel",
+    "long-loop",
+    "rich-then-more",
+    "tool-error"
+   ],
+   "source_backends": [
+    "deepseekv31",
+    "gemma4",
+    "glm45",
+    "granite4",
+    "qwen3"
+   ],
+   "example": {
+    "history": "004e99fb6ce5d034",
+    "from": {
+     "fw": "msagent",
+     "topology": "single",
+     "scenario": "long-loop",
+     "backend": "deepseekv31",
+     "agent": "P",
+     "turn": 0,
+     "stream": true,
+     "source_outcome": "ok"
+    },
+    "kind": "accept:rejected",
+    "status": 400,
+    "msg": "{\"error\":{\"message\":\"Kimi K3 tool messages need a resolvable tool name: carry `tool`/`name`, or match a preceding assistant tool_call by order.\",\"type\":\"BadRequestError\",\"param\":null,\"code\":400}}",
+    "source_accepted": true,
+    "same_backend": false
+   }
+  },
+  {
+   "target": "llama33",
+   "mechanism": "rejects: {\"error\":{\"message\":\"This model only supports single tool-calls at once!\",}",
+   "histories": 2477,
+   "frameworks": [
+    "adk",
+    "ag2",
+    "agents",
+    "agentscope",
+    "agno",
+    "autogen",
+    "autogen02",
+    "camel",
+    "crewai",
+    "echo",
+    "echo+gw",
+    "echo@anthropic+gw",
+    "griptape",
+    "haystack",
+    "langgraph",
+    "langroid",
+    "lcclassic",
+    "llamaindex",
+    "msagent",
+    "praisonai",
+    "pydanticai",
+    "qwenagent",
+    "semantickernel",
+    "strands",
+    "vercelai"
+   ],
+   "scenarios": [
+    "delegate-parallel",
+    "fallback-first-call",
+    "fallback-rich-history",
+    "handoff",
+    "long-loop",
+    "rich-then-more",
+    "tool-error"
+   ],
+   "source_backends": [
+    "apertus",
+    "deepseekv3",
+    "deepseekv31",
+    "deepseekv32",
+    "deepseekv4",
+    "deepseekv41",
+    "gemma4",
+    "glm45",
+    "glm47",
+    "gptoss",
+    "granite4",
+    "granite42",
+    "hermes3",
+    "holo2",
+    "hunyuana13b",
+    "hy3",
+    "hy4",
+    "kimik2",
+    "kimik3",
+    "kolibri1",
+    "laguna",
+    "lfm2",
+    "llama33",
+    "llama4py",
+    "longcat",
+    "minicpm5",
+    "minicpmv",
+    "minimaxm2",
+    "minimaxm2at",
+    "minimaxm3",
+    "muse",
+    "museglimmer",
+    "musespark",
+    "nemotron3",
+    "olmo3",
+    "plamo3",
+    "qwen25",
+    "qwen3",
+    "qwen3coder",
+    "qwen3xml",
+    "ripple",
+    "seedoss",
+    "step3p5",
+    "step5",
+    "xlam",
+    "zaya",
+    "zayaxml"
+   ],
+   "example": {
+    "history": "00003a1513a0ca99",
+    "from": {
+     "fw": "langgraph",
+     "topology": "switch",
+     "scenario": "rich-then-more",
+     "backend": "deepseekv31",
+     "agent": "P",
+     "turn": 2,
+     "stream": true,
+     "source_outcome": "ok"
+    },
+    "kind": "accept:rejected",
+    "status": 400,
+    "msg": "{\"error\":{\"message\":\"This model only supports single tool-calls at once!\",\"type\":\"BadRequestError\",\"param\":null,\"code\":400}}",
+    "source_accepted": true,
+    "same_backend": false
+   }
+  },
+  {
+   "target": "llama33",
+   "mechanism": "drops assistant.content",
+   "histories": 28,
+   "frameworks": [
+    "autogen",
+    "echo",
+    "griptape",
+    "langgraph"
+   ],
+   "scenarios": [
+    "delegate-parallel",
+    "long-loop",
+    "rich-then-more"
+   ],
+   "source_backends": [
+    "glm45",
+    "granite4",
+    "kimik2",
+    "lfm2",
+    "llama4json",
+    "llama4py",
+    "olmo3",
+    "qwen3"
+   ],
+   "example": {
+    "history": "006e51dc7b7e7de8",
+    "from": {
+     "fw": "autogen",
+     "topology": "single",
+     "scenario": "long-loop",
+     "backend": "qwen3",
+     "agent": "P",
+     "turn": 0,
+     "stream": true,
+     "source_outcome": "ok"
+    },
+    "kind": "carry:not-rendered",
+    "where": "assistant.content",
+    "canary": "CANARY_pre1_XQZ"
+   }
+  },
+  {
+   "target": "llama33",
+   "mechanism": "drops assistant.tool_call",
+   "histories": 6,
+   "frameworks": [
+    "agents",
+    "autogen"
+   ],
+   "scenarios": [
+    "long-loop",
+    "rich-then-more",
+    "three-turns"
+   ],
+   "source_backends": [
+    "glm45",
+    "gptoss",
+    "lfm2",
+    "minimaxm2",
+    "qwen3"
+   ],
+   "example": {
+    "history": "00cd3238f6280dca",
+    "from": {
+     "fw": "autogen",
+     "topology": "single",
+     "scenario": "long-loop",
+     "backend": "glm45",
+     "agent": "P",
+     "turn": 0,
+     "stream": true,
+     "source_outcome": "ok"
+    },
+    "kind": "carry:not-rendered",
+    "where": "assistant.tool_call",
+    "canary": "CANARY_argB_XQZ"
+   }
+  },
+  {
+   "target": "llama4json",
+   "mechanism": "drops assistant.tool_call",
+   "histories": 6,
+   "frameworks": [
+    "agents",
+    "autogen"
+   ],
+   "scenarios": [
+    "long-loop",
+    "rich-then-more",
+    "three-turns"
+   ],
+   "source_backends": [
+    "glm45",
+    "gptoss",
+    "lfm2",
+    "minimaxm2",
+    "qwen3"
+   ],
+   "example": {
+    "history": "00cd3238f6280dca",
+    "from": {
+     "fw": "autogen",
+     "topology": "single",
+     "scenario": "long-loop",
+     "backend": "glm45",
+     "agent": "P",
+     "turn": 0,
+     "stream": true,
+     "source_outcome": "ok"
+    },
+    "kind": "carry:not-rendered",
+    "where": "assistant.tool_call",
+    "canary": "CANARY_argB_XQZ"
+   }
+  },
+  {
+   "target": "minicpm5",
+   "mechanism": "parse:call-after-history-not-returned",
+   "histories": 342,
+   "frameworks": [
+    "crewai"
+   ],
+   "scenarios": [
+    "delegate",
+    "delegate-parallel",
+    "empty-turn",
+    "fault-engine-error",
+    "fault-truncated-call",
+    "helper-empty",
+    "helper-engine-error",
+    "helper-truncated",
+    "long-loop",
+    "reasoning-only-turn",
+    "rich-then-more",
+    "three-turns",
+    "tool-error"
+   ],
+   "source_backends": [
+    "deepseekv31",
+    "gemma4",
+    "glm45",
+    "gptoss",
+    "granite4",
+    "hermes3",
+    "kimik2",
+    "lfm2",
+    "llama33",
+    "minimaxm2",
+    "qwen3",
+    "qwen3coder"
+   ],
+   "example": {
+    "history": "000c00e09752d388",
+    "from": {
+     "fw": "crewai",
+     "topology": "tool",
+     "scenario": "tool-error",
+     "backend": "granite4",
+     "agent": "P",
+     "turn": 1,
+     "stream": false,
+     "source_outcome": "ok"
+    },
+    "kind": "parse:call-after-history-not-returned",
+    "got": "[]"
+   }
+  },
+  {
+   "target": "minicpmv",
+   "mechanism": "rejects: {\"error\":{\"message\":\"System message must be at the beginning.\",}",
+   "histories": 31,
+   "frameworks": [
+    "pydanticai"
+   ],
+   "scenarios": [
+    "empty-turn",
+    "helper-empty",
+    "reasoning-only-turn"
+   ],
+   "source_backends": [
+    "deepseekv31",
+    "gemma4",
+    "glm45",
+    "gptoss",
+    "granite4",
+    "hermes3",
+    "lfm2",
+    "llama33",
+    "minimaxm2",
+    "qwen3coder"
+   ],
+   "example": {
+    "history": "0072f722cba59014",
+    "from": {
+     "fw": "pydanticai",
+     "topology": "tool",
+     "scenario": "empty-turn",
+     "backend": "lfm2",
+     "agent": "P",
+     "turn": 1,
+     "stream": false,
+     "source_outcome": "ok"
+    },
+    "kind": "accept:rejected",
+    "status": 400,
+    "msg": "{\"error\":{\"message\":\"System message must be at the beginning.\",\"type\":\"BadRequestError\",\"param\":null,\"code\":400}}",
+    "source_accepted": true,
+    "same_backend": false
+   }
+  },
+  {
+   "target": "minicpmv",
+   "mechanism": "rejects: {\"error\":{\"message\":\"No user query found in messages.\",}",
+   "histories": 5,
+   "frameworks": [
+    "autogen"
+   ],
+   "scenarios": [
+    "long-loop",
+    "rich-then-more"
+   ],
+   "source_backends": [
+    "glm45",
+    "kimik2",
+    "lfm2",
+    "qwen3",
+    "qwen3coder"
+   ],
+   "example": {
+    "history": "006e51dc7b7e7de8",
+    "from": {
+     "fw": "autogen",
+     "topology": "single",
+     "scenario": "long-loop",
+     "backend": "qwen3",
+     "agent": "P",
+     "turn": 0,
+     "stream": true,
+     "source_outcome": "ok"
+    },
+    "kind": "accept:rejected",
+    "status": 400,
+    "msg": "{\"error\":{\"message\":\"No user query found in messages.\",\"type\":\"BadRequestError\",\"param\":null,\"code\":400}}",
+    "source_accepted": true,
+    "same_backend": false
+   }
+  },
+  {
+   "target": "minimaxm2",
+   "mechanism": "rejects: {\"error\":{\"message\":\"Message has tool role, but there was no previous assistant message with a tool call!\",}",
+   "histories": 27,
+   "frameworks": [
+    "msagent"
+   ],
+   "scenarios": [
+    "delegate-parallel",
+    "long-loop",
+    "rich-then-more",
+    "tool-error"
+   ],
+   "source_backends": [
+    "deepseekv31",
+    "gemma4",
+    "glm45",
+    "qwen3"
+   ],
+   "example": {
+    "history": "004e99fb6ce5d034",
+    "from": {
+     "fw": "msagent",
+     "topology": "single",
+     "scenario": "long-loop",
+     "backend": "deepseekv31",
+     "agent": "P",
+     "turn": 0,
+     "stream": true,
+     "source_outcome": "ok"
+    },
+    "kind": "accept:rejected",
+    "status": 400,
+    "msg": "{\"error\":{\"message\":\"Message has tool role, but there was no previous assistant message with a tool call!\",\"type\":\"BadRequestError\",\"param\":null,\"code\":400}}",
+    "source_accepted": true,
+    "same_backend": false
+   }
+  },
+  {
+   "target": "minimaxm2at",
+   "mechanism": "rejects: {\"error\":{\"message\":\"Message has tool role, but there was no previous assistant message with a tool call!\",}",
+   "histories": 27,
+   "frameworks": [
+    "msagent"
+   ],
+   "scenarios": [
+    "delegate-parallel",
+    "long-loop",
+    "rich-then-more",
+    "tool-error"
+   ],
+   "source_backends": [
+    "deepseekv31",
+    "gemma4",
+    "glm45",
+    "qwen3"
+   ],
+   "example": {
+    "history": "004e99fb6ce5d034",
+    "from": {
+     "fw": "msagent",
+     "topology": "single",
+     "scenario": "long-loop",
+     "backend": "deepseekv31",
+     "agent": "P",
+     "turn": 0,
+     "stream": true,
+     "source_outcome": "ok"
+    },
+    "kind": "accept:rejected",
+    "status": 400,
+    "msg": "{\"error\":{\"message\":\"Message has tool role, but there was no previous assistant message with a tool call!\",\"type\":\"BadRequestError\",\"param\":null,\"code\":400}}",
+    "source_accepted": true,
+    "same_backend": false
+   }
+  },
+  {
+   "target": "minimaxm3",
+   "mechanism": "rejects: {\"error\":{\"message\":\"Message has tool role, but there was no previous assistant message with a tool call!\",}",
+   "histories": 27,
+   "frameworks": [
+    "msagent"
+   ],
+   "scenarios": [
+    "delegate-parallel",
+    "long-loop",
+    "rich-then-more",
+    "tool-error"
+   ],
+   "source_backends": [
+    "deepseekv31",
+    "gemma4",
+    "glm45",
+    "qwen3"
+   ],
+   "example": {
+    "history": "004e99fb6ce5d034",
+    "from": {
+     "fw": "msagent",
+     "topology": "single",
+     "scenario": "long-loop",
+     "backend": "deepseekv31",
+     "agent": "P",
+     "turn": 0,
+     "stream": true,
+     "source_outcome": "ok"
+    },
+    "kind": "accept:rejected",
+    "status": 400,
+    "msg": "{\"error\":{\"message\":\"Message has tool role, but there was no previous assistant message with a tool call!\",\"type\":\"BadRequestError\",\"param\":null,\"code\":400}}",
+    "source_accepted": true,
+    "same_backend": false
+   }
+  },
+  {
+   "target": "museglimmer",
+   "mechanism": "drops assistant.content",
+   "histories": 1165,
+   "frameworks": [
+    "adk",
+    "ag2",
+    "agents",
+    "agentscope",
+    "agno",
+    "autogen",
+    "autogen02",
+    "camel",
+    "echo",
+    "echo+gw",
+    "echo@anthropic+gw",
+    "griptape",
+    "haystack",
+    "langgraph",
+    "langroid",
+    "lcclassic",
+    "llamaindex",
+    "msagent",
+    "praisonai",
+    "pydanticai",
+    "qwenagent",
+    "strands",
+    "vercelai"
+   ],
+   "scenarios": [
+    "delegate-parallel",
+    "fallback-rich-history",
+    "long-loop",
+    "rich-then-more"
+   ],
+   "source_backends": [
+    "apertus",
+    "deepseekv31",
+    "deepseekv32",
+    "gemma4",
+    "glm45",
+    "glm47",
+    "gptoss",
+    "granite4",
+    "granite42",
+    "hermes3",
+    "holo2",
+    "hunyuana13b",
+    "hy3",
+    "kimik2",
+    "kimik3",
+    "kolibri1",
+    "laguna",
+    "lfm2",
+    "llama33",
+    "llama4json",
+    "llama4py",
+    "longcat",
+    "minicpmv",
+    "minimaxm2",
+    "minimaxm2at",
+    "minimaxm3",
+    "muse",
+    "museglimmer",
+    "nemotron3",
+    "olmo3",
+    "plamo3",
+    "qwen3",
+    "qwen3coder",
+    "qwen3xml",
+    "ripple",
+    "seedoss",
+    "step3p5",
+    "step5",
+    "xlam",
+    "zaya",
+    "zayaxml"
+   ],
+   "example": {
+    "history": "00003a1513a0ca99",
+    "from": {
+     "fw": "langgraph",
+     "topology": "switch",
+     "scenario": "rich-then-more",
+     "backend": "deepseekv31",
+     "agent": "P",
+     "turn": 2,
+     "stream": true,
+     "source_outcome": "ok"
+    },
+    "kind": "carry:not-rendered",
+    "where": "assistant.content",
+    "canary": "CANARY_pre1_XQZ"
+   }
+  },
+  {
+   "target": "xlam",
+   "mechanism": "drops assistant.content",
+   "histories": 1165,
+   "frameworks": [
+    "adk",
+    "ag2",
+    "agents",
+    "agentscope",
+    "agno",
+    "autogen",
+    "autogen02",
+    "camel",
+    "echo",
+    "echo+gw",
+    "echo@anthropic+gw",
+    "griptape",
+    "haystack",
+    "langgraph",
+    "langroid",
+    "lcclassic",
+    "llamaindex",
+    "msagent",
+    "praisonai",
+    "pydanticai",
+    "qwenagent",
+    "strands",
+    "vercelai"
+   ],
+   "scenarios": [
+    "delegate-parallel",
+    "fallback-rich-history",
+    "long-loop",
+    "rich-then-more"
+   ],
+   "source_backends": [
+    "apertus",
+    "deepseekv31",
+    "deepseekv32",
+    "gemma4",
+    "glm45",
+    "glm47",
+    "gptoss",
+    "granite4",
+    "granite42",
+    "hermes3",
+    "holo2",
+    "hunyuana13b",
+    "hy3",
+    "kimik2",
+    "kimik3",
+    "kolibri1",
+    "laguna",
+    "lfm2",
+    "llama33",
+    "llama4json",
+    "llama4py",
+    "longcat",
+    "minicpmv",
+    "minimaxm2",
+    "minimaxm2at",
+    "minimaxm3",
+    "muse",
+    "museglimmer",
+    "nemotron3",
+    "olmo3",
+    "plamo3",
+    "qwen3",
+    "qwen3coder",
+    "qwen3xml",
+    "ripple",
+    "seedoss",
+    "step3p5",
+    "step5",
+    "xlam",
+    "zaya",
+    "zayaxml"
+   ],
+   "example": {
+    "history": "00003a1513a0ca99",
+    "from": {
+     "fw": "langgraph",
+     "topology": "switch",
+     "scenario": "rich-then-more",
+     "backend": "deepseekv31",
+     "agent": "P",
+     "turn": 2,
+     "stream": true,
+     "source_outcome": "ok"
+    },
+    "kind": "carry:not-rendered",
+    "where": "assistant.content",
+    "canary": "CANARY_pre1_XQZ"
+   }
+  }
+ ]
+}

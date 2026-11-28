@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+node_modules/
+# LaTeX build by-products (paper.pdf and paper.bbl are kept)
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.blg
+paper/v1-single-response/*.aux
+paper/v1-single-response/*.log
+paper/v1-single-response/*.out
+paper/v1-single-response/*.blg

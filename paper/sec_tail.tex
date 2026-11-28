@@ -1,0 +1,102 @@
+\section{Limitations and Discussion}
+\label{sec:limits}
+
+\para{What a puppet cannot tell.}
+A puppet emits what the script says, whatever the prompt contains.
+\sys therefore establishes that the state was damaged---the model's next prompt is not the conversation that took
+place---but not what a real model would do with the damaged prompt.
+For the acceptance, action, delegation and termination findings the consequence is direct: a request fails, a tool
+runs or does not, the lead is told that a failed helper succeeded.
+For \inv{closure} and \inv{carry} findings the consequence depends on the model; we report them as violations of a
+stated invariant and of prefix stability, and do not claim a behavioural effect.
+
+\para{Coverage.}
+The conversation matrix uses one serving system, vLLM: the frameworks run on \KBackends model formats and the
+faithful client on \KZoo; twelve further formats could not be calibrated by the puppet and are not covered.
+The puppet interface exists for vLLM because its engine client is a narrow, documented boundary.
+Hosted providers, where the study places many of the acceptance defects (Finding~4), are not tested: their
+frontends cannot be puppeted.
+The invariants cover \VPctCovered\% of the studied defects.
+The largest uncovered group is accounting---token counts and context-window metadata that make compaction fire
+too early, too late or never---which needs a model of size rather than of content.
+Races, user-interface state and persistence across process crashes are out of reach of a scripted conversation.
+The gateway hop of Figure~\ref{fig:loop} is covered with one gateway and with the faithful client only; frameworks
+were not run through it.
+
+\para{Compaction.}
+Under history bounding the conversation is rewritten on purpose, so \inv{closure} and the turn-by-turn part of
+\inv{log} do not apply; \sys checks only what must survive any compaction (pairing of calls and results,
+acceptance, actions, termination).
+A specification of what a summary must preserve would allow more.
+
+\para{Status of the findings.}
+The findings are deterministic reproductions on released versions.
+None has been reported to the maintainers at the time of writing, so none is confirmed, and some may be judged
+intended behaviour; in particular, where a framework and a frontend disagree, we record who changed the state, not
+who should change.
+The study's codes were assigned by a language model and await a human audit (\S\ref{sec:study-method}).
+
+\para{Who should keep the invariants?}
+The findings cluster where an interface is silent.
+The chat-completions dialect has no field for reasoning, so each client drops it and each template then prints a
+different prompt; it does not say whether a turn cut by the token limit may carry tool calls, so frontends return
+them and clients run them; and a tool-style delegation has no way to say ``the helper did not finish'', so every
+framework turns a failed run into text.
+Three changes would remove most of what we found: frontends should guarantee that what they return can be sent
+back; responses should mark incomplete turns in a way clients cannot ignore; and frameworks should treat a
+delegated run as a call that can fail.
+
+% -----------------------------------------------------------------------------
+\section{Related Work}
+\label{sec:related}
+
+\para{Failures between systems.}
+Studies of distributed systems found that failures concentrate in error handling~\cite{yuan14simple}, in the
+interaction of mechanisms~\cite{gunawi14bugs,leesatapornwongsa16taxdc}, and at the boundaries between independently
+developed systems, where each side is correct by its own reading~\cite{tang23csi}.
+Upgrade failures arise when persisted data written by one version is read by another~\cite{zhang21upgrade}; a
+conversation that moves to another backend is the same problem with model formats in place of versions.
+Partial and silent failures~\cite{lou20partial,lou22silent} and sustained failure states that outlive their
+trigger~\cite{huang22metastable} match what we call laundering and wedges.
+Our study adds a new kind of cross-system state, a conversation, and a domain in which no component is designated
+to own it.
+
+\para{LLM serving and agent frameworks.}
+Serving research optimises the engine and its scheduling~\cite{kwon23vllm,lin24parrot}.
+Empirical studies cover bugs of inference engines~\cite{liu25engines}, of agent
+frameworks~\cite{zhang26agentic,chen26reactive} and of integrating LLMs into applications~\cite{shao25integration},
+and faults of tool servers~\cite{owotogbe26mcp}; fuzzing has been applied to the concurrency of serving
+systems~\cite{zhao26grief}.
+The closest work, isloss~\cite{liu26isloss}, maps a request and its translation by a gateway or SDK to a common
+representation and applies preservation rules to detect silent information loss.
+It covers the translation hop for one payload, stops before the serving frontend, and calls no model.
+\sys is complementary: its invariants are stated over a conversation as it evolves through several rounds, agents
+and backends, they include the template and the parsers behind the API, and they need no rules about any format
+because both ends of every hop are observed.
+
+\para{Test oracles without specifications.}
+\sys's invariants are in the tradition of oracles that compare a system with itself: differential and
+metamorphic testing of compilers~\cite{yang11csmith,le14emi} and database engines~\cite{rigger20pqs,rigger20norec,rigger20tlp},
+and discrepancy testing of protocol implementations, where two parties that parse the same message differently
+create the vulnerability~\cite{brubaker14frankencerts,jabiyev21treqs,shen22hdiff}.
+\inv{closure} is a round-trip oracle of this kind, applied across a loop of several components; cross-backend
+replay is differential testing in which a difference is not itself a defect and only rejection, loss and
+history-dependent parsing are.
+
+\para{Fault injection and state-centric testing.}
+Injecting faults at API boundaries exposes missing error handling in cloud applications~\cite{chen23rainmaker},
+and operator testing drives a controller through state transitions and checks the resulting
+state~\cite{gu23acto,gu26watchers}.
+\sys injects faults at the model boundary and checks the conversation instead of the final answer.
+
+% -----------------------------------------------------------------------------
+\section{Conclusion}
+\label{sec:conclusion}
+
+The conversation of a long-running agent is replicated state that no component owns.
+Our study of \VIn conversation-level defects shows that it breaks at events, in two ways: it stops being the log
+of what was said, silently, or it turns into something a backend refuses, permanently.
+Seven invariants capture what the chain as a whole should preserve, and puppet models make them checkable on
+unmodified frontends and frameworks without a GPU.
+The findings in \KFwWithFinding of \KFrameworks frameworks and in about half of the model formats we tested suggest
+that the loop, and not any single component in it, is the unit that needs a contract and a test.

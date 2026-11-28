@@ -1,0 +1,1055 @@
+{
+ "plan": {
+  "fetched": 12228,
+  "kept": 8843,
+  "sampled": 582,
+  "double": 160
+ },
+ "by_repo": {
+  "BerriAI/litellm": {
+   "fetched": 543,
+   "kept": 415,
+   "sampled": 38
+  },
+  "OpenHands/OpenHands": {
+   "fetched": 166,
+   "kept": 121,
+   "sampled": 30
+  },
+  "anomalyco/opencode": {
+   "fetched": 4883,
+   "kept": 3323,
+   "sampled": 150
+  },
+  "cline/cline": {
+   "fetched": 275,
+   "kept": 263,
+   "sampled": 32
+  },
+  "crewAIInc/crewAI": {
+   "fetched": 147,
+   "kept": 115,
+   "sampled": 30
+  },
+  "langchain-ai/langchain": {
+   "fetched": 141,
+   "kept": 109,
+   "sampled": 30
+  },
+  "langchain-ai/langgraph": {
+   "fetched": 184,
+   "kept": 157,
+   "sampled": 25
+  },
+  "microsoft/autogen": {
+   "fetched": 31,
+   "kept": 17,
+   "sampled": 9
+  },
+  "openai/codex": {
+   "fetched": 5111,
+   "kept": 3784,
+   "sampled": 150
+  },
+  "openai/openai-agents-python": {
+   "fetched": 151,
+   "kept": 118,
+   "sampled": 30
+  },
+  "pydantic/pydantic-ai": {
+   "fetched": 555,
+   "kept": 388,
+   "sampled": 36
+  },
+  "run-llama/llama_index": {
+   "fetched": 41,
+   "kept": 33,
+   "sampled": 22
+  }
+ },
+ "coded": 582,
+ "scope": {
+  "n": 582,
+  "counts": {
+   "in": 304,
+   "out-other": 176,
+   "out-single": 57,
+   "out-feature": 37,
+   "unclear": 8
+  },
+  "pct": {
+   "in": 52.2,
+   "out-other": 30.2,
+   "out-single": 9.8,
+   "out-feature": 6.4,
+   "unclear": 1.4
+  }
+ },
+ "n_in": 304,
+ "in_by_repo": {
+  "anomalyco/opencode": 83,
+  "openai/codex": 77,
+  "pydantic/pydantic-ai": 23,
+  "langchain-ai/langchain": 22,
+  "openai/openai-agents-python": 20,
+  "cline/cline": 18,
+  "BerriAI/litellm": 15,
+  "crewAIInc/crewAI": 15,
+  "langchain-ai/langgraph": 14,
+  "run-llama/llama_index": 11,
+  "OpenHands/OpenHands": 4,
+  "microsoft/autogen": 2
+ },
+ "situation": {
+  "n": 304,
+  "counts": {
+   "compaction": 80,
+   "resume": 56,
+   "subagent": 47,
+   "replay": 40,
+   "retry": 32,
+   "handoff": 15,
+   "model-switch": 11,
+   "parallel": 9,
+   "long-context": 8,
+   "other": 4,
+   "unclear": 2
+  },
+  "pct": {
+   "compaction": 26.3,
+   "resume": 18.4,
+   "subagent": 15.5,
+   "replay": 13.2,
+   "retry": 10.5,
+   "handoff": 4.9,
+   "model-switch": 3.6,
+   "parallel": 3.0,
+   "long-context": 2.6,
+   "other": 1.3,
+   "unclear": 0.7
+  }
+ },
+ "state_item": {
+  "n": 304,
+  "counts": {
+   "whole-history": 71,
+   "control": 55,
+   "accounting": 35,
+   "other": 33,
+   "tool-result": 25,
+   "identity": 20,
+   "tool-pairing": 16,
+   "reasoning": 15,
+   "provider-fields": 14,
+   "instructions": 7,
+   "unclear": 7,
+   "tool-arguments": 4,
+   "roles-order": 2
+  },
+  "pct": {
+   "whole-history": 23.4,
+   "control": 18.1,
+   "accounting": 11.5,
+   "other": 10.9,
+   "tool-result": 8.2,
+   "identity": 6.6,
+   "tool-pairing": 5.3,
+   "reasoning": 4.9,
+   "provider-fields": 4.6,
+   "instructions": 2.3,
+   "unclear": 2.3,
+   "tool-arguments": 1.3,
+   "roles-order": 0.7
+  }
+ },
+ "hop": {
+  "n": 304,
+  "counts": {
+   "orchestrate": 96,
+   "store": 94,
+   "serialize": 49,
+   "unclear": 40,
+   "translate": 17,
+   "model": 7,
+   "server-accept": 1
+  },
+  "pct": {
+   "orchestrate": 31.6,
+   "store": 30.9,
+   "serialize": 16.1,
+   "unclear": 13.2,
+   "translate": 5.6,
+   "model": 2.3,
+   "server-accept": 0.3
+  }
+ },
+ "effect": {
+  "n": 304,
+  "counts": {
+   "wedge": 67,
+   "lost-work": 57,
+   "silent-corruption": 47,
+   "other": 43,
+   "loop": 26,
+   "wrong-action": 23,
+   "cost": 21,
+   "reject-once": 10,
+   "crash": 5,
+   "unclear": 5
+  },
+  "pct": {
+   "wedge": 22.0,
+   "lost-work": 18.8,
+   "silent-corruption": 15.5,
+   "other": 14.1,
+   "loop": 8.6,
+   "wrong-action": 7.6,
+   "cost": 6.9,
+   "reject-once": 3.3,
+   "crash": 1.6,
+   "unclear": 1.6
+  }
+ },
+ "loud": {
+  "n": 304,
+  "counts": {
+   "silent": 201,
+   "loud": 103
+  },
+  "pct": {
+   "silent": 66.1,
+   "loud": 33.9
+  }
+ },
+ "onset": {
+  "n": 304,
+  "counts": {
+   "after-event": 180,
+   "after-many": 41,
+   "second-turn": 39,
+   "first": 28,
+   "unclear": 16
+  },
+  "pct": {
+   "after-event": 59.2,
+   "after-many": 13.5,
+   "second-turn": 12.8,
+   "first": 9.2,
+   "unclear": 5.3
+  }
+ },
+ "provider_dependent": {
+  "n": 304,
+  "counts": {
+   "no": 187,
+   "yes": 69,
+   "unclear": 48
+  },
+  "pct": {
+   "no": 61.5,
+   "yes": 22.7,
+   "unclear": 15.8
+  }
+ },
+ "scripted": {
+  "n": 304,
+  "counts": {
+   "yes": 212,
+   "unclear": 61,
+   "no": 31
+  },
+  "pct": {
+   "yes": 69.7,
+   "unclear": 20.1,
+   "no": 10.2
+  }
+ },
+ "invariant": {
+  "n": 304,
+  "counts": {
+   "log": 83,
+   "none-of-these": 68,
+   "accept": 59,
+   "termination": 32,
+   "delegation": 25,
+   "exactly-once": 13,
+   "unclear": 11,
+   "isolation": 10,
+   "append-only": 3
+  },
+  "pct": {
+   "log": 27.3,
+   "none-of-these": 22.4,
+   "accept": 19.4,
+   "termination": 10.5,
+   "delegation": 8.2,
+   "exactly-once": 4.3,
+   "unclear": 3.6,
+   "isolation": 3.3,
+   "append-only": 1.0
+  }
+ },
+ "known": {
+  "scripted": {
+   "n": 243,
+   "counts": {
+    "yes": 212,
+    "no": 31
+   },
+   "pct": {
+    "yes": 87.2,
+    "no": 12.8
+   }
+  },
+  "provider_dependent": {
+   "n": 256,
+   "counts": {
+    "no": 187,
+    "yes": 69
+   },
+   "pct": {
+    "no": 73.0,
+    "yes": 27.0
+   }
+  },
+  "invariant": {
+   "n": 293,
+   "counts": {
+    "log": 83,
+    "none-of-these": 68,
+    "accept": 59,
+    "termination": 32,
+    "delegation": 25,
+    "exactly-once": 13,
+    "isolation": 10,
+    "append-only": 3
+   },
+   "pct": {
+    "log": 28.3,
+    "none-of-these": 23.2,
+    "accept": 20.1,
+    "termination": 10.9,
+    "delegation": 8.5,
+    "exactly-once": 4.4,
+    "isolation": 3.4,
+    "append-only": 1.0
+   }
+  },
+  "hop": {
+   "n": 264,
+   "counts": {
+    "orchestrate": 96,
+    "store": 94,
+    "serialize": 49,
+    "translate": 17,
+    "model": 7,
+    "server-accept": 1
+   },
+   "pct": {
+    "orchestrate": 36.4,
+    "store": 35.6,
+    "serialize": 18.6,
+    "translate": 6.4,
+    "model": 2.7,
+    "server-accept": 0.4
+   }
+  },
+  "onset": {
+   "n": 288,
+   "counts": {
+    "after-event": 180,
+    "after-many": 41,
+    "second-turn": 39,
+    "first": 28
+   },
+   "pct": {
+    "after-event": 62.5,
+    "after-many": 14.2,
+    "second-turn": 13.5,
+    "first": 9.7
+   }
+  },
+  "effect": {
+   "n": 299,
+   "counts": {
+    "wedge": 67,
+    "lost-work": 57,
+    "silent-corruption": 47,
+    "other": 43,
+    "loop": 26,
+    "wrong-action": 23,
+    "cost": 21,
+    "reject-once": 10,
+    "crash": 5
+   },
+   "pct": {
+    "wedge": 22.4,
+    "lost-work": 19.1,
+    "silent-corruption": 15.7,
+    "other": 14.4,
+    "loop": 8.7,
+    "wrong-action": 7.7,
+    "cost": 7.0,
+    "reject-once": 3.3,
+    "crash": 1.7
+   }
+  }
+ },
+ "x": {
+  "situation_x_invariant": {
+   "subagent": {
+    "delegation": 22,
+    "unclear": 1,
+    "log": 5,
+    "isolation": 3,
+    "termination": 6,
+    "none-of-these": 9,
+    "exactly-once": 1
+   },
+   "compaction": {
+    "none-of-these": 26,
+    "log": 18,
+    "unclear": 6,
+    "termination": 11,
+    "isolation": 1,
+    "accept": 14,
+    "append-only": 2,
+    "exactly-once": 2
+   },
+   "long-context": {
+    "none-of-these": 5,
+    "accept": 2,
+    "termination": 1
+   },
+   "replay": {
+    "log": 16,
+    "accept": 23,
+    "exactly-once": 1
+   },
+   "model-switch": {
+    "isolation": 1,
+    "termination": 1,
+    "none-of-these": 5,
+    "accept": 4
+   },
+   "retry": {
+    "accept": 4,
+    "log": 11,
+    "unclear": 1,
+    "exactly-once": 6,
+    "termination": 5,
+    "none-of-these": 5
+   },
+   "resume": {
+    "log": 25,
+    "accept": 9,
+    "append-only": 1,
+    "none-of-these": 14,
+    "termination": 2,
+    "exactly-once": 3,
+    "unclear": 1,
+    "isolation": 1
+   },
+   "other": {
+    "isolation": 3,
+    "none-of-these": 1
+   },
+   "parallel": {
+    "termination": 2,
+    "delegation": 1,
+    "unclear": 1,
+    "none-of-these": 1,
+    "accept": 2,
+    "log": 1,
+    "isolation": 1
+   },
+   "handoff": {
+    "accept": 1,
+    "log": 7,
+    "termination": 3,
+    "delegation": 2,
+    "none-of-these": 2
+   },
+   "unclear": {
+    "unclear": 1,
+    "termination": 1
+   }
+  },
+  "situation_x_effect": {
+   "subagent": {
+    "other": 12,
+    "cost": 4,
+    "silent-corruption": 6,
+    "wrong-action": 11,
+    "loop": 9,
+    "lost-work": 3,
+    "crash": 1,
+    "wedge": 1
+   },
+   "compaction": {
+    "lost-work": 20,
+    "silent-corruption": 5,
+    "wedge": 21,
+    "cost": 12,
+    "loop": 6,
+    "reject-once": 3,
+    "other": 9,
+    "wrong-action": 2,
+    "unclear": 2
+   },
+   "long-context": {
+    "cost": 2,
+    "other": 2,
+    "wedge": 2,
+    "loop": 1,
+    "lost-work": 1
+   },
+   "replay": {
+    "silent-corruption": 12,
+    "crash": 1,
+    "wedge": 23,
+    "lost-work": 2,
+    "unclear": 1,
+    "cost": 1
+   },
+   "model-switch": {
+    "other": 2,
+    "lost-work": 1,
+    "reject-once": 4,
+    "wedge": 4
+   },
+   "retry": {
+    "wedge": 4,
+    "silent-corruption": 8,
+    "unclear": 1,
+    "lost-work": 4,
+    "other": 4,
+    "reject-once": 3,
+    "cost": 1,
+    "loop": 2,
+    "wrong-action": 5
+   },
+   "resume": {
+    "lost-work": 24,
+    "wedge": 8,
+    "cost": 1,
+    "other": 7,
+    "silent-corruption": 8,
+    "loop": 5,
+    "wrong-action": 2,
+    "crash": 1
+   },
+   "other": {
+    "wrong-action": 1,
+    "other": 1,
+    "silent-corruption": 1,
+    "crash": 1
+   },
+   "parallel": {
+    "loop": 1,
+    "silent-corruption": 1,
+    "crash": 1,
+    "wrong-action": 1,
+    "lost-work": 2,
+    "wedge": 2,
+    "other": 1
+   },
+   "handoff": {
+    "wedge": 1,
+    "silent-corruption": 6,
+    "loop": 2,
+    "unclear": 1,
+    "other": 4,
+    "wrong-action": 1
+   },
+   "unclear": {
+    "wedge": 1,
+    "other": 1
+   }
+  },
+  "situation_x_loud": {
+   "subagent": {
+    "loud": 9,
+    "silent": 38
+   },
+   "compaction": {
+    "silent": 51,
+    "loud": 29
+   },
+   "long-context": {
+    "silent": 6,
+    "loud": 2
+   },
+   "replay": {
+    "silent": 16,
+    "loud": 24
+   },
+   "model-switch": {
+    "silent": 3,
+    "loud": 8
+   },
+   "retry": {
+    "loud": 9,
+    "silent": 23
+   },
+   "resume": {
+    "silent": 42,
+    "loud": 14
+   },
+   "other": {
+    "silent": 3,
+    "loud": 1
+   },
+   "parallel": {
+    "silent": 6,
+    "loud": 3
+   },
+   "handoff": {
+    "loud": 3,
+    "silent": 12
+   },
+   "unclear": {
+    "loud": 1,
+    "silent": 1
+   }
+  },
+  "state_x_effect": {
+   "other": {
+    "other": 8,
+    "lost-work": 4,
+    "silent-corruption": 8,
+    "wedge": 2,
+    "cost": 1,
+    "reject-once": 4,
+    "crash": 3,
+    "wrong-action": 2,
+    "unclear": 1
+   },
+   "accounting": {
+    "lost-work": 7,
+    "cost": 6,
+    "other": 10,
+    "reject-once": 1,
+    "wedge": 10,
+    "silent-corruption": 1
+   },
+   "tool-result": {
+    "silent-corruption": 5,
+    "cost": 6,
+    "wedge": 11,
+    "wrong-action": 1,
+    "lost-work": 1,
+    "other": 1
+   },
+   "control": {
+    "cost": 5,
+    "lost-work": 8,
+    "wrong-action": 5,
+    "loop": 23,
+    "other": 9,
+    "wedge": 5
+   },
+   "instructions": {
+    "silent-corruption": 3,
+    "wrong-action": 3,
+    "wedge": 1
+   },
+   "identity": {
+    "other": 9,
+    "wrong-action": 8,
+    "wedge": 1,
+    "silent-corruption": 2
+   },
+   "reasoning": {
+    "wedge": 10,
+    "crash": 1,
+    "silent-corruption": 2,
+    "other": 1,
+    "unclear": 1
+   },
+   "unclear": {
+    "wedge": 4,
+    "unclear": 1,
+    "crash": 1,
+    "loop": 1
+   },
+   "whole-history": {
+    "lost-work": 36,
+    "silent-corruption": 18,
+    "wrong-action": 2,
+    "other": 2,
+    "wedge": 9,
+    "cost": 2,
+    "unclear": 1,
+    "loop": 1
+   },
+   "tool-pairing": {
+    "reject-once": 2,
+    "silent-corruption": 6,
+    "wedge": 6,
+    "other": 1,
+    "wrong-action": 1
+   },
+   "roles-order": {
+    "lost-work": 1,
+    "other": 1
+   },
+   "provider-fields": {
+    "wedge": 7,
+    "silent-corruption": 2,
+    "unclear": 1,
+    "other": 1,
+    "reject-once": 3
+   },
+   "tool-arguments": {
+    "wedge": 1,
+    "loop": 1,
+    "wrong-action": 1,
+    "cost": 1
+   }
+  },
+  "hop_x_loud": {
+   "orchestrate": {
+    "loud": 25,
+    "silent": 71
+   },
+   "serialize": {
+    "silent": 23,
+    "loud": 26
+   },
+   "unclear": {
+    "silent": 25,
+    "loud": 15
+   },
+   "store": {
+    "silent": 70,
+    "loud": 24
+   },
+   "translate": {
+    "silent": 5,
+    "loud": 12
+   },
+   "model": {
+    "silent": 7
+   },
+   "server-accept": {
+    "loud": 1
+   }
+  },
+  "invariant_x_loud": {
+   "delegation": {
+    "loud": 8,
+    "silent": 17
+   },
+   "none-of-these": {
+    "silent": 52,
+    "loud": 16
+   },
+   "log": {
+    "silent": 75,
+    "loud": 8
+   },
+   "unclear": {
+    "silent": 4,
+    "loud": 7
+   },
+   "isolation": {
+    "silent": 8,
+    "loud": 2
+   },
+   "accept": {
+    "loud": 55,
+    "silent": 4
+   },
+   "termination": {
+    "silent": 26,
+    "loud": 6
+   },
+   "exactly-once": {
+    "silent": 12,
+    "loud": 1
+   },
+   "append-only": {
+    "silent": 3
+   }
+  },
+  "situation_x_state": {
+   "subagent": {
+    "other": 6,
+    "accounting": 3,
+    "tool-result": 5,
+    "control": 15,
+    "provider-fields": 1,
+    "identity": 11,
+    "whole-history": 3,
+    "instructions": 2,
+    "unclear": 1
+   },
+   "compaction": {
+    "accounting": 24,
+    "tool-result": 3,
+    "other": 7,
+    "unclear": 3,
+    "whole-history": 18,
+    "control": 13,
+    "tool-pairing": 1,
+    "reasoning": 3,
+    "provider-fields": 5,
+    "identity": 2,
+    "tool-arguments": 1
+   },
+   "long-context": {
+    "control": 2,
+    "accounting": 3,
+    "whole-history": 2,
+    "tool-result": 1
+   },
+   "replay": {
+    "instructions": 2,
+    "reasoning": 7,
+    "other": 5,
+    "tool-result": 12,
+    "roles-order": 1,
+    "tool-arguments": 1,
+    "whole-history": 4,
+    "provider-fields": 3,
+    "tool-pairing": 5
+   },
+   "model-switch": {
+    "identity": 2,
+    "control": 1,
+    "accounting": 2,
+    "other": 1,
+    "provider-fields": 3,
+    "reasoning": 2
+   },
+   "retry": {
+    "reasoning": 3,
+    "unclear": 1,
+    "other": 4,
+    "control": 10,
+    "tool-result": 2,
+    "tool-pairing": 3,
+    "accounting": 2,
+    "tool-arguments": 1,
+    "instructions": 1,
+    "whole-history": 4,
+    "provider-fields": 1
+   },
+   "resume": {
+    "other": 8,
+    "provider-fields": 1,
+    "whole-history": 33,
+    "tool-result": 2,
+    "roles-order": 1,
+    "identity": 3,
+    "control": 6,
+    "tool-pairing": 2
+   },
+   "other": {
+    "instructions": 1,
+    "accounting": 1,
+    "whole-history": 1,
+    "other": 1
+   },
+   "parallel": {
+    "tool-arguments": 1,
+    "tool-pairing": 4,
+    "unclear": 1,
+    "control": 2,
+    "whole-history": 1
+   },
+   "handoff": {
+    "tool-pairing": 1,
+    "whole-history": 5,
+    "control": 5,
+    "identity": 2,
+    "instructions": 1,
+    "other": 1
+   },
+   "unclear": {
+    "unclear": 1,
+    "control": 1
+   }
+  },
+  "effect_x_provider": {
+   "other": {
+    "no": 28,
+    "yes": 8,
+    "unclear": 7
+   },
+   "lost-work": {
+    "no": 48,
+    "unclear": 4,
+    "yes": 5
+   },
+   "silent-corruption": {
+    "no": 37,
+    "yes": 9,
+    "unclear": 1
+   },
+   "cost": {
+    "unclear": 5,
+    "no": 13,
+    "yes": 3
+   },
+   "wedge": {
+    "yes": 32,
+    "unclear": 14,
+    "no": 21
+   },
+   "wrong-action": {
+    "no": 20,
+    "unclear": 3
+   },
+   "crash": {
+    "yes": 1,
+    "no": 3,
+    "unclear": 1
+   },
+   "loop": {
+    "no": 15,
+    "yes": 1,
+    "unclear": 10
+   },
+   "reject-once": {
+    "unclear": 2,
+    "yes": 7,
+    "no": 1
+   },
+   "unclear": {
+    "yes": 3,
+    "no": 1,
+    "unclear": 1
+   }
+  },
+  "situation_x_hop": {
+   "subagent": {
+    "orchestrate": 32,
+    "unclear": 6,
+    "serialize": 1,
+    "model": 3,
+    "translate": 1,
+    "store": 4
+   },
+   "compaction": {
+    "orchestrate": 25,
+    "serialize": 12,
+    "store": 19,
+    "unclear": 20,
+    "server-accept": 1,
+    "model": 2,
+    "translate": 1
+   },
+   "long-context": {
+    "orchestrate": 2,
+    "translate": 1,
+    "store": 2,
+    "unclear": 2,
+    "serialize": 1
+   },
+   "replay": {
+    "store": 12,
+    "serialize": 19,
+    "translate": 7,
+    "orchestrate": 1,
+    "unclear": 1
+   },
+   "model-switch": {
+    "translate": 4,
+    "unclear": 1,
+    "orchestrate": 2,
+    "serialize": 4
+   },
+   "retry": {
+    "serialize": 4,
+    "store": 8,
+    "unclear": 2,
+    "orchestrate": 16,
+    "translate": 2
+   },
+   "resume": {
+    "orchestrate": 8,
+    "serialize": 3,
+    "store": 42,
+    "unclear": 2,
+    "translate": 1
+   },
+   "other": {
+    "model": 1,
+    "orchestrate": 1,
+    "store": 1,
+    "unclear": 1
+   },
+   "parallel": {
+    "orchestrate": 5,
+    "unclear": 1,
+    "store": 2,
+    "serialize": 1
+   },
+   "handoff": {
+    "store": 4,
+    "serialize": 4,
+    "orchestrate": 4,
+    "unclear": 2,
+    "model": 1
+   },
+   "unclear": {
+    "unclear": 2
+   }
+  }
+ },
+ "derived": {
+  "multi_agent_pct": 20.4,
+  "wedge_pct": 22.0,
+  "silent_pct": 66.1,
+  "client_hops_pct": 84.2,
+  "server_hops_pct": 0.3,
+  "after_event_pct": 59.2,
+  "covered_invariants_pct": 74.0
+ },
+ "agreement": {
+  "n": 160,
+  "scope(in/out)": [
+   0.975,
+   0.95
+  ],
+  "n_both_in": 74,
+  "situation": [
+   0.973,
+   0.968
+  ],
+  "state_item": [
+   0.946,
+   0.938
+  ],
+  "hop": [
+   0.919,
+   0.891
+  ],
+  "effect": [
+   0.878,
+   0.856
+  ],
+  "loud": [
+   1.0,
+   1.0
+  ],
+  "onset": [
+   0.919,
+   0.851
+  ],
+  "provider_dependent": [
+   0.946,
+   0.894
+  ],
+  "scripted": [
+   0.919,
+   0.786
+  ],
+  "invariant": [
+   0.905,
+   0.884
+  ]
+ }
+}

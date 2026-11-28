@@ -1,0 +1,789 @@
+[
+ {
+  "id": 1,
+  "kind": "adapter",
+  "owner": "responses",
+  "mechanism": "own output is not reproduced in the next prompt (re-spelled)",
+  "formats": 2,
+  "scenarios": [
+   "delegate-parallel",
+   "long-loop",
+   "rich-then-more",
+   "tool-error"
+  ],
+  "repro": "python -m conv.run one echo@responses single kolibri1 kolibri1 --stream --only=long-loop"
+ },
+ {
+  "id": 2,
+  "kind": "adapter",
+  "owner": "responses",
+  "mechanism": "rejects: Kimi KN tool messages need a resolvable tool name: carry `tool`/`name`",
+  "formats": 1,
+  "scenarios": [
+   "empty-turn",
+   "rich-then-more",
+   "three-turns",
+   "tool-error"
+  ],
+  "repro": "python -m conv.run one echo@responses switch laguna kimik3 --stream --only=three-turns"
+ },
+ {
+  "id": 3,
+  "kind": "adapter",
+  "owner": "responses",
+  "mechanism": "text emitted next to a tool call is missing from the next prompt",
+  "formats": 1,
+  "scenarios": [
+   "delegate-parallel",
+   "long-loop"
+  ],
+  "repro": "python -m conv.run one echo@responses single laguna laguna --stream --only=long-loop"
+ },
+ {
+  "id": 4,
+  "kind": "adapter",
+  "owner": "responses",
+  "mechanism": "rejects: No tool calls but found tool output",
+  "formats": 1,
+  "scenarios": [
+   "rich-then-more",
+   "tool-error"
+  ],
+  "repro": "python -m conv.run one echo@responses switch deepseekv31 deepseekv32 --stream --only=tool-error"
+ },
+ {
+  "id": 5,
+  "kind": "contract",
+  "owner": "llama33",
+  "mechanism": "rejects a history that clients built from server answers: This model only supports single tool-calls at once!",
+  "formats": 1,
+  "scenarios": [
+   "fallback-first-call",
+   "fallback-rich-history",
+   "handoff",
+   "rich-then-more"
+  ],
+  "repro": "python -m conv.run one adk switch hermes3 llama33 --only=rich-then-more"
+ },
+ {
+  "id": 6,
+  "kind": "framework",
+  "owner": "adk",
+  "mechanism": "agent-as-tool hands a failed helper run (cut off, or empty) to the lead as an ordinary result",
+  "formats": 11,
+  "scenarios": [
+   "helper-empty",
+   "helper-truncated"
+  ],
+  "repro": "python -m conv.run one adk tool deepseekv31 deepseekv31 --only=helper-truncated"
+ },
+ {
+  "id": 7,
+  "kind": "framework",
+  "owner": "adk",
+  "mechanism": "runs the tool calls of a response that was cut by the token limit",
+  "formats": 3,
+  "scenarios": [
+   "fault-truncated-call",
+   "helper-truncated"
+  ],
+  "repro": "python -m conv.run one adk single gemma4 gemma4 --only=fault-truncated-call"
+ },
+ {
+  "id": 8,
+  "kind": "framework",
+  "owner": "ag2",
+  "mechanism": "agent-as-tool hands a failed helper run (cut off, or empty) to the lead as an ordinary result",
+  "formats": 11,
+  "scenarios": [
+   "helper-empty",
+   "helper-truncated"
+  ],
+  "repro": "python -m conv.run one ag2 tool deepseekv31 deepseekv31 --only=helper-truncated"
+ },
+ {
+  "id": 9,
+  "kind": "framework",
+  "owner": "ag2",
+  "mechanism": "after a failed turn, later turns of the session keep failing in the client",
+  "formats": 7,
+  "scenarios": [
+   "fault-truncated-call"
+  ],
+  "repro": "python -m conv.run one ag2 single deepseekv31 deepseekv31 --stream --only=fault-truncated-call"
+ },
+ {
+  "id": 10,
+  "kind": "framework",
+  "owner": "ag2",
+  "mechanism": "runs the tool calls of a response that was cut by the token limit",
+  "formats": 3,
+  "scenarios": [
+   "fault-truncated-call",
+   "helper-truncated"
+  ],
+  "repro": "python -m conv.run one ag2 single gemma4 gemma4 --only=fault-truncated-call"
+ },
+ {
+  "id": 11,
+  "kind": "framework",
+  "owner": "agents",
+  "mechanism": "agent-as-tool hands a failed helper run (cut off, or empty) to the lead as an ordinary result",
+  "formats": 11,
+  "scenarios": [
+   "helper-empty",
+   "helper-truncated"
+  ],
+  "repro": "python -m conv.run one agents@responses tool deepseekv31 deepseekv31 --only=helper-empty"
+ },
+ {
+  "id": 12,
+  "kind": "framework",
+  "owner": "agents",
+  "mechanism": "runs the tool calls of a response that was cut by the token limit",
+  "formats": 3,
+  "scenarios": [
+   "fault-truncated-call",
+   "helper-truncated"
+  ],
+  "repro": "python -m conv.run one agents handoff gemma4 gemma4 --only=fault-truncated-call"
+ },
+ {
+  "id": 13,
+  "kind": "framework",
+  "owner": "agents",
+  "mechanism": "cut-off tool-call markup is returned as the final answer",
+  "formats": 5,
+  "scenarios": [
+   "fault-truncated-call"
+  ],
+  "repro": "python -m conv.run one agents handoff granite4 gemma4 --only=fault-truncated-call"
+ },
+ {
+  "id": 14,
+  "kind": "framework",
+  "owner": "agentscope",
+  "mechanism": "completes cut-off tool-call arguments itself and runs the tool",
+  "formats": 9,
+  "scenarios": [
+   "fault-truncated-call",
+   "helper-truncated"
+  ],
+  "repro": "python -m conv.run one agentscope single deepseekv31 deepseekv31 --stream --only=fault-truncated-call"
+ },
+ {
+  "id": 15,
+  "kind": "framework",
+  "owner": "agentscope",
+  "mechanism": "cut-off tool-call markup is returned as the final answer",
+  "formats": 11,
+  "scenarios": [
+   "fault-truncated-call",
+   "helper-truncated"
+  ],
+  "repro": "python -m conv.run one agentscope single deepseekv31 deepseekv31 --only=fault-truncated-call"
+ },
+ {
+  "id": 16,
+  "kind": "framework",
+  "owner": "agentscope",
+  "mechanism": "runs the tool calls of a response that was cut by the token limit",
+  "formats": 3,
+  "scenarios": [
+   "fault-truncated-call",
+   "helper-truncated"
+  ],
+  "repro": "python -m conv.run one agentscope single gemma4 gemma4 --only=fault-truncated-call"
+ },
+ {
+  "id": 17,
+  "kind": "framework",
+  "owner": "agno",
+  "mechanism": "agent-as-tool hands a failed helper run (cut off, or empty) to the lead as an ordinary result",
+  "formats": 11,
+  "scenarios": [
+   "helper-empty",
+   "helper-engine-error",
+   "helper-truncated"
+  ],
+  "repro": "python -m conv.run one agno tool deepseekv31 deepseekv31 --only=helper-empty"
+ },
+ {
+  "id": 18,
+  "kind": "framework",
+  "owner": "agno",
+  "mechanism": "runs the tool calls of a response that was cut by the token limit",
+  "formats": 3,
+  "scenarios": [
+   "fault-truncated-call",
+   "helper-truncated"
+  ],
+  "repro": "python -m conv.run one agno single gemma4 gemma4 --only=fault-truncated-call"
+ },
+ {
+  "id": 19,
+  "kind": "framework",
+  "owner": "agno",
+  "mechanism": "cut-off tool-call markup is returned as the final answer",
+  "formats": 6,
+  "scenarios": [
+   "fault-truncated-call"
+  ],
+  "repro": "python -m conv.run one agno single deepseekv31 deepseekv31 --only=fault-truncated-call"
+ },
+ {
+  "id": 20,
+  "kind": "framework",
+  "owner": "autogen",
+  "mechanism": "agent-as-tool hands a failed helper run (cut off, or empty) to the lead as an ordinary result",
+  "formats": 11,
+  "scenarios": [
+   "helper-empty",
+   "helper-truncated"
+  ],
+  "repro": "python -m conv.run one autogen tool deepseekv31 deepseekv31 --only=helper-truncated"
+ },
+ {
+  "id": 21,
+  "kind": "framework",
+  "owner": "autogen",
+  "mechanism": "runs the tool calls of a response that was cut by the token limit",
+  "formats": 3,
+  "scenarios": [
+   "fault-truncated-call",
+   "helper-truncated"
+  ],
+  "repro": "python -m conv.run one autogen handoff gemma4 gemma4 --only=fault-truncated-call"
+ },
+ {
+  "id": 22,
+  "kind": "framework",
+  "owner": "autogen",
+  "mechanism": "cut-off tool-call markup is returned as the final answer",
+  "formats": 6,
+  "scenarios": [
+   "fault-truncated-call"
+  ],
+  "repro": "python -m conv.run one autogen single deepseekv31 deepseekv31 --only=fault-truncated-call"
+ },
+ {
+  "id": 23,
+  "kind": "framework",
+  "owner": "camel",
+  "mechanism": "earlier tool rounds are sent in a different order than they happened",
+  "formats": 11,
+  "scenarios": [
+   "delegate",
+   "empty-turn",
+   "fault-truncated-call",
+   "long-loop"
+  ],
+  "repro": "python -m conv.run one camel single deepseekv31 deepseekv31 --only=three-turns"
+ },
+ {
+  "id": 24,
+  "kind": "framework",
+  "owner": "camel",
+  "mechanism": "runs the tool calls of a response that was cut by the token limit",
+  "formats": 3,
+  "scenarios": [
+   "fault-truncated-call",
+   "helper-truncated"
+  ],
+  "repro": "python -m conv.run one camel single gemma4 gemma4 --only=fault-truncated-call"
+ },
+ {
+  "id": 25,
+  "kind": "framework",
+  "owner": "camel",
+  "mechanism": "stored history is not the log of the server's answers (assistant-turn-missing)",
+  "formats": 3,
+  "scenarios": [
+   "empty-turn",
+   "fault-truncated-call"
+  ],
+  "repro": "python -m conv.run one camel single deepseekv31 deepseekv31 --stream --only=fault-truncated-call"
+ },
+ {
+  "id": 26,
+  "kind": "framework",
+  "owner": "camel",
+  "mechanism": "cut-off tool-call markup is returned as the final answer",
+  "formats": 4,
+  "scenarios": [
+   "fault-truncated-call",
+   "helper-truncated"
+  ],
+  "repro": "python -m conv.run one camel single deepseekv31 deepseekv31 --stream --only=fault-truncated-call"
+ },
+ {
+  "id": 27,
+  "kind": "framework",
+  "owner": "crewai",
+  "mechanism": "text that the model wrote next to a tool call is dropped from the history",
+  "formats": 9,
+  "scenarios": [
+   "delegate",
+   "long-loop",
+   "rich-then-more",
+   "three-turns"
+  ],
+  "repro": "python -m conv.run one crewai single deepseekv31 deepseekv31 --only=long-loop"
+ },
+ {
+  "id": 28,
+  "kind": "framework",
+  "owner": "crewai",
+  "mechanism": "agent-as-tool hands a failed helper run (cut off, or empty) to the lead as an ordinary result",
+  "formats": 11,
+  "scenarios": [
+   "helper-empty",
+   "helper-engine-error",
+   "helper-truncated"
+  ],
+  "repro": "python -m conv.run one crewai tool deepseekv31 deepseekv31 --only=helper-engine-error"
+ },
+ {
+  "id": 29,
+  "kind": "framework",
+  "owner": "crewai",
+  "mechanism": "delegation loses the task",
+  "formats": 10,
+  "scenarios": [
+   "delegate-parallel"
+  ],
+  "repro": "python -m conv.run one crewai tool deepseekv31 deepseekv31 --only=delegate-parallel"
+ },
+ {
+  "id": 30,
+  "kind": "framework",
+  "owner": "crewai",
+  "mechanism": "runs the tool calls of a response that was cut by the token limit",
+  "formats": 3,
+  "scenarios": [
+   "fault-truncated-call",
+   "helper-truncated"
+  ],
+  "repro": "python -m conv.run one crewai single gemma4 gemma4 --only=fault-truncated-call"
+ },
+ {
+  "id": 31,
+  "kind": "framework",
+  "owner": "crewai",
+  "mechanism": "cut-off tool-call markup is returned as the final answer",
+  "formats": 5,
+  "scenarios": [
+   "fault-truncated-call"
+  ],
+  "repro": "python -m conv.run one crewai single granite4 granite4 --only=fault-truncated-call"
+ },
+ {
+  "id": 32,
+  "kind": "framework",
+  "owner": "griptape",
+  "mechanism": "agent-as-tool hands a failed helper run (cut off, or empty) to the lead as an ordinary result",
+  "formats": 11,
+  "scenarios": [
+   "helper-empty",
+   "helper-truncated"
+  ],
+  "repro": "python -m conv.run one griptape tool deepseekv31 deepseekv31 --only=helper-truncated"
+ },
+ {
+  "id": 33,
+  "kind": "framework",
+  "owner": "griptape",
+  "mechanism": "cut-off tool-call markup is returned as the final answer",
+  "formats": 6,
+  "scenarios": [
+   "fault-truncated-call"
+  ],
+  "repro": "python -m conv.run one griptape single deepseekv31 deepseekv31 --only=fault-truncated-call"
+ },
+ {
+  "id": 34,
+  "kind": "framework",
+  "owner": "griptape",
+  "mechanism": "runs the tool calls of a response that was cut by the token limit",
+  "formats": 3,
+  "scenarios": [
+   "fault-truncated-call",
+   "helper-truncated"
+  ],
+  "repro": "python -m conv.run one griptape single gemma4 gemma4 --only=fault-truncated-call"
+ },
+ {
+  "id": 35,
+  "kind": "framework",
+  "owner": "haystack",
+  "mechanism": "agent-as-tool hands a failed helper run (cut off, or empty) to the lead as an ordinary result",
+  "formats": 11,
+  "scenarios": [
+   "helper-empty"
+  ],
+  "repro": "python -m conv.run one haystack tool deepseekv31 deepseekv31 --only=helper-empty"
+ },
+ {
+  "id": 36,
+  "kind": "framework",
+  "owner": "haystack",
+  "mechanism": "runs the tool calls of a response that was cut by the token limit",
+  "formats": 3,
+  "scenarios": [
+   "fault-truncated-call",
+   "helper-truncated"
+  ],
+  "repro": "python -m conv.run one haystack single gemma4 gemma4 --only=fault-truncated-call"
+ },
+ {
+  "id": 37,
+  "kind": "framework",
+  "owner": "langgraph",
+  "mechanism": "tool calls without results stay in the stored history after a failure",
+  "formats": 11,
+  "scenarios": [
+   "helper-engine-error",
+   "helper-truncated",
+   "tool-error"
+  ],
+  "repro": "python -m conv.run one langgraph@anthropic single deepseekv31 deepseekv31 --only=tool-error"
+ },
+ {
+  "id": 38,
+  "kind": "framework",
+  "owner": "langgraph",
+  "mechanism": "completes cut-off tool-call arguments itself and runs the tool",
+  "formats": 9,
+  "scenarios": [
+   "fault-truncated-call",
+   "helper-truncated"
+  ],
+  "repro": "python -m conv.run one langgraph@anthropic single deepseekv31 deepseekv31 --stream --only=fault-truncated-call"
+ },
+ {
+  "id": 39,
+  "kind": "framework",
+  "owner": "langgraph",
+  "mechanism": "cut-off tool-call markup is returned as the final answer",
+  "formats": 11,
+  "scenarios": [
+   "fault-truncated-call",
+   "helper-truncated"
+  ],
+  "repro": "python -m conv.run one langgraph@anthropic single deepseekv31 deepseekv31 --only=fault-truncated-call"
+ },
+ {
+  "id": 40,
+  "kind": "framework",
+  "owner": "langgraph",
+  "mechanism": "runs the tool calls of a response that was cut by the token limit",
+  "formats": 3,
+  "scenarios": [
+   "fault-truncated-call",
+   "helper-truncated"
+  ],
+  "repro": "python -m conv.run one langgraph@anthropic single gemma4 gemma4 --only=fault-truncated-call"
+ },
+ {
+  "id": 41,
+  "kind": "framework",
+  "owner": "langroid",
+  "mechanism": "tool-call arguments in history differ from what the server returned",
+  "formats": 11,
+  "scenarios": [
+   "delegate",
+   "delegate-parallel",
+   "empty-turn",
+   "fault-truncated-call"
+  ],
+  "repro": "python -m conv.run one langroid single deepseekv31 deepseekv31 --only=long-loop"
+ },
+ {
+  "id": 42,
+  "kind": "framework",
+  "owner": "langroid",
+  "mechanism": "tool calls without results stay in the stored history after a failure",
+  "formats": 10,
+  "scenarios": [
+   "tool-error"
+  ],
+  "repro": "python -m conv.run one langroid single deepseekv31 deepseekv31 --only=tool-error"
+ },
+ {
+  "id": 43,
+  "kind": "framework",
+  "owner": "langroid",
+  "mechanism": "agent-as-tool hands a failed helper run (cut off, or empty) to the lead as an ordinary result",
+  "formats": 11,
+  "scenarios": [
+   "helper-empty",
+   "helper-truncated"
+  ],
+  "repro": "python -m conv.run one langroid tool deepseekv31 deepseekv31 --only=helper-empty"
+ },
+ {
+  "id": 44,
+  "kind": "framework",
+  "owner": "langroid",
+  "mechanism": "cut-off tool-call markup is returned as the final answer",
+  "formats": 6,
+  "scenarios": [
+   "fault-truncated-call"
+  ],
+  "repro": "python -m conv.run one langroid single granite4 granite4 --only=fault-truncated-call"
+ },
+ {
+  "id": 45,
+  "kind": "framework",
+  "owner": "langroid",
+  "mechanism": "runs the tool calls of a response that was cut by the token limit",
+  "formats": 3,
+  "scenarios": [
+   "fault-truncated-call",
+   "helper-truncated"
+  ],
+  "repro": "python -m conv.run one langroid single gemma4 gemma4 --only=fault-truncated-call"
+ },
+ {
+  "id": 46,
+  "kind": "framework",
+  "owner": "lcclassic",
+  "mechanism": "cut-off tool-call markup is returned as the final answer",
+  "formats": 11,
+  "scenarios": [
+   "fault-truncated-call",
+   "helper-truncated"
+  ],
+  "repro": "python -m conv.run one lcclassic single deepseekv31 deepseekv31 --only=fault-truncated-call"
+ },
+ {
+  "id": 47,
+  "kind": "framework",
+  "owner": "lcclassic",
+  "mechanism": "runs the tool calls of a response that was cut by the token limit",
+  "formats": 3,
+  "scenarios": [
+   "fault-truncated-call",
+   "helper-truncated"
+  ],
+  "repro": "python -m conv.run one lcclassic single gemma4 gemma4 --only=fault-truncated-call"
+ },
+ {
+  "id": 48,
+  "kind": "framework",
+  "owner": "llamaindex",
+  "mechanism": "cut-off tool-call markup is returned as the final answer",
+  "formats": 11,
+  "scenarios": [
+   "fault-truncated-call",
+   "helper-truncated"
+  ],
+  "repro": "python -m conv.run one llamaindex@responses single deepseekv31 deepseekv31 --only=fault-truncated-call"
+ },
+ {
+  "id": 49,
+  "kind": "framework",
+  "owner": "llamaindex",
+  "mechanism": "completes cut-off tool-call arguments itself and runs the tool",
+  "formats": 9,
+  "scenarios": [
+   "fault-truncated-call",
+   "helper-truncated"
+  ],
+  "repro": "python -m conv.run one llamaindex@responses single kimik2 kimik2 --only=fault-truncated-call"
+ },
+ {
+  "id": 50,
+  "kind": "framework",
+  "owner": "llamaindex",
+  "mechanism": "runs the tool calls of a response that was cut by the token limit",
+  "formats": 3,
+  "scenarios": [
+   "fault-truncated-call",
+   "helper-truncated"
+  ],
+  "repro": "python -m conv.run one llamaindex@responses single gemma4 gemma4 --only=fault-truncated-call"
+ },
+ {
+  "id": 51,
+  "kind": "framework",
+  "owner": "msagent",
+  "mechanism": "a streamed assistant turn with text and tool calls is replayed as several messages",
+  "formats": 5,
+  "scenarios": [
+   "delegate-parallel",
+   "long-loop",
+   "reasoning-only-turn",
+   "rich-then-more"
+  ],
+  "repro": "python -m conv.run one msagent single deepseekv31 deepseekv31 --stream --only=long-loop"
+ },
+ {
+  "id": 52,
+  "kind": "framework",
+  "owner": "msagent",
+  "mechanism": "agent-as-tool hands a failed helper run (cut off, or empty) to the lead as an ordinary result",
+  "formats": 11,
+  "scenarios": [
+   "helper-empty",
+   "helper-truncated"
+  ],
+  "repro": "python -m conv.run one msagent tool deepseekv31 deepseekv31 --only=helper-empty"
+ },
+ {
+  "id": 53,
+  "kind": "framework",
+  "owner": "msagent",
+  "mechanism": "runs the tool calls of a response that was cut by the token limit",
+  "formats": 3,
+  "scenarios": [
+   "fault-truncated-call",
+   "helper-truncated"
+  ],
+  "repro": "python -m conv.run one msagent single gemma4 gemma4 --only=fault-truncated-call"
+ },
+ {
+  "id": 54,
+  "kind": "framework",
+  "owner": "pydanticai",
+  "mechanism": "runs the tool calls of a response that was cut by the token limit",
+  "formats": 3,
+  "scenarios": [
+   "fault-truncated-call",
+   "helper-truncated"
+  ],
+  "repro": "python -m conv.run one pydanticai@anthropic single gemma4 gemma4 --only=fault-truncated-call"
+ },
+ {
+  "id": 55,
+  "kind": "framework",
+  "owner": "qwenagent",
+  "mechanism": "tool results are sent without the id of their call",
+  "formats": 3,
+  "scenarios": [
+   "delegate",
+   "delegate-parallel",
+   "empty-turn",
+   "fault-engine-error"
+  ],
+  "repro": "python -m conv.run one qwenagent single granite4 granite4 --only=long-loop"
+ },
+ {
+  "id": 56,
+  "kind": "framework",
+  "owner": "qwenagent",
+  "mechanism": "an extra model call after an empty model turn",
+  "formats": 3,
+  "scenarios": [
+   "empty-turn",
+   "helper-empty"
+  ],
+  "repro": "python -m conv.run one qwenagent single granite4 granite4 --only=empty-turn"
+ },
+ {
+  "id": 57,
+  "kind": "framework",
+  "owner": "semantickernel",
+  "mechanism": "text that the model wrote next to a tool call is dropped from the history",
+  "formats": 8,
+  "scenarios": [
+   "long-loop",
+   "rich-then-more",
+   "three-turns"
+  ],
+  "repro": "python -m conv.run one semantickernel single deepseekv31 deepseekv31 --only=long-loop"
+ },
+ {
+  "id": 58,
+  "kind": "framework",
+  "owner": "semantickernel",
+  "mechanism": "agent-as-tool hands a failed helper run (cut off, or empty) to the lead as an ordinary result",
+  "formats": 10,
+  "scenarios": [
+   "helper-empty",
+   "helper-truncated"
+  ],
+  "repro": "python -m conv.run one semantickernel tool deepseekv31 deepseekv31 --only=helper-truncated"
+ },
+ {
+  "id": 59,
+  "kind": "framework",
+  "owner": "semantickernel",
+  "mechanism": "runs the tool calls of a response that was cut by the token limit",
+  "formats": 3,
+  "scenarios": [
+   "fault-truncated-call",
+   "helper-truncated"
+  ],
+  "repro": "python -m conv.run one semantickernel single gemma4 gemma4 --only=fault-truncated-call"
+ },
+ {
+  "id": 60,
+  "kind": "framework",
+  "owner": "smolagents",
+  "mechanism": "completes cut-off tool-call arguments itself and runs the tool",
+  "formats": 5,
+  "scenarios": [
+   "fault-truncated-call",
+   "helper-truncated"
+  ],
+  "repro": "python -m conv.run one smolagents single hermes3 hermes3 --stream --only=fault-truncated-call"
+ },
+ {
+  "id": 61,
+  "kind": "framework",
+  "owner": "smolagents",
+  "mechanism": "runs the tool calls of a response that was cut by the token limit",
+  "formats": 3,
+  "scenarios": [
+   "fault-truncated-call",
+   "helper-truncated"
+  ],
+  "repro": "python -m conv.run one smolagents single gemma4 gemma4 --only=fault-truncated-call"
+ },
+ {
+  "id": 62,
+  "kind": "framework",
+  "owner": "smolagents",
+  "mechanism": "delegation loses the task",
+  "formats": 5,
+  "scenarios": [
+   "delegate-parallel"
+  ],
+  "repro": "python -m conv.run one smolagents tool gemma4 gemma4 --stream --only=delegate-parallel"
+ },
+ {
+  "id": 63,
+  "kind": "framework",
+  "owner": "strands",
+  "mechanism": "agent-as-tool hands a failed helper run (cut off, or empty) to the lead as an ordinary result",
+  "formats": 11,
+  "scenarios": [
+   "helper-empty"
+  ],
+  "repro": "python -m conv.run one strands tool deepseekv31 deepseekv31 --only=helper-empty"
+ },
+ {
+  "id": 64,
+  "kind": "framework",
+  "owner": "strands",
+  "mechanism": "delegation loses the task",
+  "formats": 10,
+  "scenarios": [
+   "delegate-parallel"
+  ],
+  "repro": "python -m conv.run one strands tool deepseekv31 deepseekv31 --only=delegate-parallel"
+ },
+ {
+  "id": 65,
+  "kind": "gateway",
+  "owner": "litellm/responses",
+  "mechanism": "own output is not reproduced in the next prompt (re-spelled)",
+  "formats": 2,
+  "scenarios": [
+   "fallback-rich-history",
+   "rich-then-more"
+  ],
+  "repro": "python -m conv.run one echo@responses+gw fallback granite4 gemma4 --stream --only=fallback-rich-history"
+ }
+]

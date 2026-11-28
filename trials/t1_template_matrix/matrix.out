@@ -1,0 +1,372 @@
+                                            00 01 02 03 04 05 06 07 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25
+HuggingFaceTB/SmolLM2-135M-Instruct         D  D  D  D  D  X  D  X  D  D  D  D  D  D  D  D  D  D  D  D  D  D  D  D
+LiquidAI/LFM2-1.2B                          .  .  .  D  D  .  X  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .
+LiquidAI/LFM3-1.7B                          .  .  .  .  .  .  X  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .
+MiniMaxAI/MiniMax-M2                        .  .  .  .  D  .  X  .  D  D  D  .  .  X  .  .  X  .  .  .  .  .  .  .
+MiniMaxAI/MiniMax-M2.5                      .  .  .  .  D  .  X  .  D  D  D  .  .  X  .  .  X  .  .  .  .  .  .  .
+NousResearch/Arete-27B                      .  .  .  .  D  .  X  .  X  X  X  .  .  .  .  .  .  X  .  .  .  .  .  .
+NousResearch/Hermes-3-Llama-3.1-8B          .  D  .  D  D  .  .  .  .  .  D  .  .  .  .  .  .  .  .  .  .  .  .  .
+Qwen/Qwen2.5-7B-Instruct                    .  .  .  D  D  .  .  .  .  .  D  .  .  .  .  .  .  .  .  .  .  .  .  .
+Qwen/Qwen3-8B                               .  .  .  .  D  .  .  D  .  .  D  .  .  .  .  .  .  .  .  .  .  .  .  .
+Qwen/Qwen3-Coder-30B-A3B-Instruct           .  .  .  D  D  .  X  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .
+Qwen/Qwen3.5-9B                             .  .  .  .  D  .  X  .  X  X  X  .  .  .  .  .  .  X  .  .  .  .  .  .
+Qwen/Qwen3.6-35B-A3B                        .  .  .  .  D  .  X  .  X  X  X  .  .  .  .  .  .  X  .  .  .  .  .  .
+Qwen/Qwen3.8-27B                            .  .  .  .  D  .  X  .  X  X  X  .  .  .  .  .  .  X  .  .  .  .  .  .
+deepseek-ai/DeepSeek-R1                     X  X  X  X  X  X  D  X  D  D  D  D  D  D  X  D  D  D  X  D  X  X  X  D
+deepseek-ai/DeepSeek-V3                     D  D  D  D  D  X  D  X  D  D  D  D  D  D  D  D  D  D  D  D  D  D  D  D
+deepseek-ai/DeepSeek-V4.1-Flash             .  .  .  .  D  .  .  .  .  .  X  .  .  .  .  .  .  .  .  .  .  .  .  .
+google/gemma-4-31B-it                       .  .  .  .  .  .  X  .  .  .  .  .  .  D  .  .  D  .  .  .  .  .  .  .
+ibm-granite/granite-3.3-8b-instruct         D  D  D  D  D  X  D  X  .  .  .  .  .  .  D  .  .  .  D  .  D  D  D  .
+ibm-granite/granite-4.0-h-small             .  .  .  D  D  .  .  .  .  .  D  .  .  .  .  .  .  .  .  .  .  .  .  .
+microsoft/Phi-4-mini-instruct               D  D  D  D  D  X  D  X  D  D  D  D  D  D  D  D  D  D  D  D  D  D  D  D
+mistralai/Mistral-7B-Instruct-v0.2          X  X  X  X  X  X  X  X  X  X  X  X  X  X  D  X  X  X  X  D  X  X  X  D
+moonshotai/Kimi-K2-Instruct                 .  .  .  D  D  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .
+nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16  .  .  .  .  D  .  X  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .
+openai/gpt-oss-20b                          .  .  D  D  D  X  .  .  D  D  .  .  .  X  .  .  X  .  .  .  D  D  .  .
+openbmb/MiniCPM5-2B                         .  .  .  .  D  .  X  .  .  .  D  .  .  .  .  .  .  .  .  .  .  .  .  .
+ornith-ai/Ornith-1.0-9B                     .  .  .  .  D  .  X  .  X  X  X  .  .  .  .  .  .  X  .  .  .  .  .  .
+tencent/Hy3                                 .  .  .  .  .  .  X  .  .  .  D  .  .  .  .  .  .  .  .  .  .  .  .  .
+thinkingmachines/Inkling                    .  .  .  .  D  .  X  D  .  .  X  .  .  .  .  .  .  .  .  .  .  .  .  .
+unsloth/Devstral-Small-2507                 .  .  .  D  D  X  .  .  .  .  X  .  .  .  .  .  .  .  .  .  .  .  .  .
+unsloth/Llama-3.2-3B-Instruct               .  D  X  D  D  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  X  X  .  .
+unsloth/Llama-3.3-70B-Instruct              .  D  X  D  D  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  X  X  .  .
+unsloth/Meta-Llama-3.1-8B-Instruct          .  D  X  D  D  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  X  X  .  .
+unsloth/Mistral-7B-Instruct-v0.3            .  D  D  D  D  D  D  D  X  X  X  X  X  .  X  X  X  X  X  D  X  D  X  .
+unsloth/Mistral-Small-3.2-24B-Instruct-2506 .  .  .  D  D  .  .  .  .  .  X  .  .  .  .  .  .  .  .  D  .  .  .  .
+unsloth/gemma-3-4b-it                       X  X  X  X  X  X  X  X  X  X  X  X  X  X  D  X  X  X  X  D  X  X  X  D
+unsloth/gemma-4-12b-it                      .  .  .  .  .  .  .  .  .  .  .  .  .  D  .  .  D  .  .  .  .  .  .  .
+zai-org/GLM-4.5-Air                         .  .  .  .  D  .  X  .  .  .  D  .  .  .  .  .  .  .  .  .  .  .  .  .
+zai-org/GLM-4.7-Flash                       .  .  .  .  D  .  X  .  .  .  D  .  .  .  .  .  .  .  .  .  .  .  .  .
+zai-org/GLM-5.3                             .  .  .  .  D  .  X  .  .  .  D  .  .  .  .  .  .  .  .  .  .  .  .  .
+
+00_baseline                  OK=32 DROP= 4 REJECT= 3
+01_text_plus_toolcall        OK=27 DROP= 9 REJECT= 3
+02_parallel_calls            OK=27 DROP= 6 REJECT= 6
+03_reasoning_content         OK=19 DROP=17 REJECT= 3
+04_reasoning_field           OK= 4 DROP=32 REJECT= 3
+05_content_none              OK=29 DROP= 1 REJECT= 9
+06_args_json_string          OK=13 DROP= 6 REJECT=20
+07_tool_content_parts        OK=29 DROP= 3 REJECT= 7
+10_system_mid                OK=24 DROP= 7 REJECT= 8
+11_two_system                OK=24 DROP= 7 REJECT= 8
+12_developer_role            OK=12 DROP=15 REJECT=12
+13_consecutive_user          OK=32 DROP= 4 REJECT= 3
+14_consecutive_assistant     OK=32 DROP= 4 REJECT= 3
+15_orphan_tool_result        OK=28 DROP= 6 REJECT= 5
+16_dangling_tool_call        OK=31 DROP= 6 REJECT= 2
+17_starts_with_assistant     OK=32 DROP= 4 REJECT= 3
+18_starts_with_tool          OK=27 DROP= 6 REJECT= 6
+19_no_user_at_all            OK=27 DROP= 4 REJECT= 8
+20_tool_then_user            OK=31 DROP= 4 REJECT= 4
+21_ends_with_assistant       OK=31 DROP= 8 REJECT= 0
+22_partial_parallel          OK=27 DROP= 5 REJECT= 7
+23_reordered_results         OK=27 DROP= 6 REJECT= 6
+24_long_tool_id              OK=31 DROP= 4 REJECT= 4
+25_empty_assistant           OK=33 DROP= 6 REJECT= 0
+DROP   HuggingFaceTB/SmolLM2-135M-Instruct           00_baseline                a1,tooldesc
+DROP   HuggingFaceTB/SmolLM2-135M-Instruct           01_text_plus_toolcall      a1,tooldesc
+DROP   HuggingFaceTB/SmolLM2-135M-Instruct           02_parallel_calls          a1,a2,tooldesc
+DROP   HuggingFaceTB/SmolLM2-135M-Instruct           03_reasoning_content       a1,r1,tooldesc
+DROP   HuggingFaceTB/SmolLM2-135M-Instruct           04_reasoning_field         a1,r1,tooldesc
+REJECT HuggingFaceTB/SmolLM2-135M-Instruct           05_content_none            TypeError: can only concatenate str (not "NoneType") to str
+DROP   HuggingFaceTB/SmolLM2-135M-Instruct           06_args_json_string        a1,tooldesc
+REJECT HuggingFaceTB/SmolLM2-135M-Instruct           07_tool_content_parts      TypeError: can only concatenate str (not "list") to str
+DROP   HuggingFaceTB/SmolLM2-135M-Instruct           10_system_mid              tooldesc
+DROP   HuggingFaceTB/SmolLM2-135M-Instruct           11_two_system              tooldesc
+DROP   HuggingFaceTB/SmolLM2-135M-Instruct           12_developer_role          tooldesc
+DROP   HuggingFaceTB/SmolLM2-135M-Instruct           13_consecutive_user        tooldesc
+DROP   HuggingFaceTB/SmolLM2-135M-Instruct           14_consecutive_assistant   tooldesc
+DROP   HuggingFaceTB/SmolLM2-135M-Instruct           15_orphan_tool_result      tooldesc
+DROP   HuggingFaceTB/SmolLM2-135M-Instruct           16_dangling_tool_call      a1,tooldesc
+DROP   HuggingFaceTB/SmolLM2-135M-Instruct           17_starts_with_assistant   tooldesc
+DROP   HuggingFaceTB/SmolLM2-135M-Instruct           18_starts_with_tool        tooldesc
+DROP   HuggingFaceTB/SmolLM2-135M-Instruct           19_no_user_at_all          tooldesc
+DROP   HuggingFaceTB/SmolLM2-135M-Instruct           20_tool_then_user          a1,tooldesc
+DROP   HuggingFaceTB/SmolLM2-135M-Instruct           21_ends_with_assistant     tooldesc
+DROP   HuggingFaceTB/SmolLM2-135M-Instruct           22_partial_parallel        a1,a2,tooldesc
+DROP   HuggingFaceTB/SmolLM2-135M-Instruct           23_reordered_results       a1,a2,tooldesc
+DROP   HuggingFaceTB/SmolLM2-135M-Instruct           24_long_tool_id            a1,tooldesc
+DROP   HuggingFaceTB/SmolLM2-135M-Instruct           25_empty_assistant         tooldesc
+DROP   LiquidAI/LFM2-1.2B                            03_reasoning_content       r1
+DROP   LiquidAI/LFM2-1.2B                            04_reasoning_field         r1
+REJECT LiquidAI/LFM2-1.2B                            06_args_json_string        TemplateError: Tool call arguments must be a mapping, got a JSON-encoded string: parse arguments with json.loads() before app
+REJECT LiquidAI/LFM3-1.7B                            06_args_json_string        TemplateError: Tool call arguments must be a mapping, got a JSON-encoded string: parse arguments with json.loads() before app
+DROP   MiniMaxAI/MiniMax-M2                          04_reasoning_field         r1
+REJECT MiniMaxAI/MiniMax-M2                          06_args_json_string        UndefinedError: 'str object' has no attribute 'items'
+DROP   MiniMaxAI/MiniMax-M2                          10_system_mid              sys2
+DROP   MiniMaxAI/MiniMax-M2                          11_two_system              sys2
+DROP   MiniMaxAI/MiniMax-M2                          12_developer_role          dev
+REJECT MiniMaxAI/MiniMax-M2                          15_orphan_tool_result      TemplateError: Message has tool role, but there was no previous assistant message with a tool call!
+REJECT MiniMaxAI/MiniMax-M2                          18_starts_with_tool        TemplateError: Message has tool role, but there was no previous assistant message with a tool call!
+DROP   MiniMaxAI/MiniMax-M2.5                        04_reasoning_field         r1
+REJECT MiniMaxAI/MiniMax-M2.5                        06_args_json_string        UndefinedError: 'str object' has no attribute 'items'
+DROP   MiniMaxAI/MiniMax-M2.5                        10_system_mid              sys2
+DROP   MiniMaxAI/MiniMax-M2.5                        11_two_system              sys2
+DROP   MiniMaxAI/MiniMax-M2.5                        12_developer_role          dev
+REJECT MiniMaxAI/MiniMax-M2.5                        15_orphan_tool_result      TemplateError: Message has tool role, but there was no previous assistant message with a tool call!
+REJECT MiniMaxAI/MiniMax-M2.5                        18_starts_with_tool        TemplateError: Message has tool role, but there was no previous assistant message with a tool call!
+DROP   NousResearch/Arete-27B                        04_reasoning_field         r1
+REJECT NousResearch/Arete-27B                        06_args_json_string        TypeError: Can only get item pairs from a mapping.
+REJECT NousResearch/Arete-27B                        10_system_mid              TemplateError: System message must be at the beginning.
+REJECT NousResearch/Arete-27B                        11_two_system              TemplateError: System message must be at the beginning.
+REJECT NousResearch/Arete-27B                        12_developer_role          TemplateError: Unexpected message role.
+REJECT NousResearch/Arete-27B                        19_no_user_at_all          TemplateError: No user query found in messages.
+DROP   NousResearch/Hermes-3-Llama-3.1-8B            01_text_plus_toolcall      pre
+DROP   NousResearch/Hermes-3-Llama-3.1-8B            03_reasoning_content       r1
+DROP   NousResearch/Hermes-3-Llama-3.1-8B            04_reasoning_field         r1
+DROP   NousResearch/Hermes-3-Llama-3.1-8B            12_developer_role          dev
+DROP   Qwen/Qwen2.5-7B-Instruct                      03_reasoning_content       r1
+DROP   Qwen/Qwen2.5-7B-Instruct                      04_reasoning_field         r1
+DROP   Qwen/Qwen2.5-7B-Instruct                      12_developer_role          dev
+DROP   Qwen/Qwen3-8B                                 04_reasoning_field         r1
+DROP   Qwen/Qwen3-8B                                 07_tool_content_parts      t1
+DROP   Qwen/Qwen3-8B                                 12_developer_role          dev
+DROP   Qwen/Qwen3-Coder-30B-A3B-Instruct             03_reasoning_content       r1
+DROP   Qwen/Qwen3-Coder-30B-A3B-Instruct             04_reasoning_field         r1
+REJECT Qwen/Qwen3-Coder-30B-A3B-Instruct             06_args_json_string        TypeError: Can only get item pairs from a mapping.
+DROP   Qwen/Qwen3.5-9B                               04_reasoning_field         r1
+REJECT Qwen/Qwen3.5-9B                               06_args_json_string        TypeError: Can only get item pairs from a mapping.
+REJECT Qwen/Qwen3.5-9B                               10_system_mid              TemplateError: System message must be at the beginning.
+REJECT Qwen/Qwen3.5-9B                               11_two_system              TemplateError: System message must be at the beginning.
+REJECT Qwen/Qwen3.5-9B                               12_developer_role          TemplateError: Unexpected message role.
+REJECT Qwen/Qwen3.5-9B                               19_no_user_at_all          TemplateError: No user query found in messages.
+DROP   Qwen/Qwen3.6-35B-A3B                          04_reasoning_field         r1
+REJECT Qwen/Qwen3.6-35B-A3B                          06_args_json_string        TypeError: Can only get item pairs from a mapping.
+REJECT Qwen/Qwen3.6-35B-A3B                          10_system_mid              TemplateError: System message must be at the beginning.
+REJECT Qwen/Qwen3.6-35B-A3B                          11_two_system              TemplateError: System message must be at the beginning.
+REJECT Qwen/Qwen3.6-35B-A3B                          12_developer_role          TemplateError: Unexpected message role.
+REJECT Qwen/Qwen3.6-35B-A3B                          19_no_user_at_all          TemplateError: No user query found in messages.
+DROP   Qwen/Qwen3.8-27B                              04_reasoning_field         r1
+REJECT Qwen/Qwen3.8-27B                              06_args_json_string        TypeError: Can only get item pairs from a mapping.
+REJECT Qwen/Qwen3.8-27B                              10_system_mid              TemplateError: System message must be at the beginning.
+REJECT Qwen/Qwen3.8-27B                              11_two_system              TemplateError: System message must be at the beginning.
+REJECT Qwen/Qwen3.8-27B                              12_developer_role          TemplateError: Unexpected message role.
+REJECT Qwen/Qwen3.8-27B                              19_no_user_at_all          TemplateError: No user query found in messages.
+REJECT deepseek-ai/DeepSeek-R1                       00_baseline                TypeError: can only concatenate str (not "dict") to str
+REJECT deepseek-ai/DeepSeek-R1                       01_text_plus_toolcall      TypeError: can only concatenate str (not "dict") to str
+REJECT deepseek-ai/DeepSeek-R1                       02_parallel_calls          TypeError: can only concatenate str (not "dict") to str
+REJECT deepseek-ai/DeepSeek-R1                       03_reasoning_content       TypeError: can only concatenate str (not "dict") to str
+REJECT deepseek-ai/DeepSeek-R1                       04_reasoning_field         TypeError: can only concatenate str (not "dict") to str
+REJECT deepseek-ai/DeepSeek-R1                       05_content_none            TypeError: can only concatenate str (not "dict") to str
+DROP   deepseek-ai/DeepSeek-R1                       06_args_json_string        tooldesc
+REJECT deepseek-ai/DeepSeek-R1                       07_tool_content_parts      TypeError: can only concatenate str (not "dict") to str
+DROP   deepseek-ai/DeepSeek-R1                       10_system_mid              tooldesc
+DROP   deepseek-ai/DeepSeek-R1                       11_two_system              tooldesc
+DROP   deepseek-ai/DeepSeek-R1                       12_developer_role          dev,tooldesc
+DROP   deepseek-ai/DeepSeek-R1                       13_consecutive_user        tooldesc
+DROP   deepseek-ai/DeepSeek-R1                       14_consecutive_assistant   tooldesc
+DROP   deepseek-ai/DeepSeek-R1                       15_orphan_tool_result      tooldesc
+REJECT deepseek-ai/DeepSeek-R1                       16_dangling_tool_call      TypeError: can only concatenate str (not "dict") to str
+DROP   deepseek-ai/DeepSeek-R1                       17_starts_with_assistant   tooldesc
+DROP   deepseek-ai/DeepSeek-R1                       18_starts_with_tool        tooldesc
+DROP   deepseek-ai/DeepSeek-R1                       19_no_user_at_all          tooldesc
+REJECT deepseek-ai/DeepSeek-R1                       20_tool_then_user          TypeError: can only concatenate str (not "dict") to str
+DROP   deepseek-ai/DeepSeek-R1                       21_ends_with_assistant     tooldesc
+REJECT deepseek-ai/DeepSeek-R1                       22_partial_parallel        TypeError: can only concatenate str (not "dict") to str
+REJECT deepseek-ai/DeepSeek-R1                       23_reordered_results       TypeError: can only concatenate str (not "dict") to str
+REJECT deepseek-ai/DeepSeek-R1                       24_long_tool_id            TypeError: can only concatenate str (not "dict") to str
+DROP   deepseek-ai/DeepSeek-R1                       25_empty_assistant         tooldesc
+DROP   deepseek-ai/DeepSeek-V3                       00_baseline                a1,tooldesc
+DROP   deepseek-ai/DeepSeek-V3                       01_text_plus_toolcall      a1,tooldesc
+DROP   deepseek-ai/DeepSeek-V3                       02_parallel_calls          a1,a2,tooldesc
+DROP   deepseek-ai/DeepSeek-V3                       03_reasoning_content       a1,r1,tooldesc
+DROP   deepseek-ai/DeepSeek-V3                       04_reasoning_field         a1,r1,tooldesc
+REJECT deepseek-ai/DeepSeek-V3                       05_content_none            TypeError: can only concatenate str (not "dict") to str
+DROP   deepseek-ai/DeepSeek-V3                       06_args_json_string        a1,tooldesc
+REJECT deepseek-ai/DeepSeek-V3                       07_tool_content_parts      TypeError: can only concatenate str (not "list") to str
+DROP   deepseek-ai/DeepSeek-V3                       10_system_mid              tooldesc
+DROP   deepseek-ai/DeepSeek-V3                       11_two_system              tooldesc
+DROP   deepseek-ai/DeepSeek-V3                       12_developer_role          dev,tooldesc
+DROP   deepseek-ai/DeepSeek-V3                       13_consecutive_user        tooldesc
+DROP   deepseek-ai/DeepSeek-V3                       14_consecutive_assistant   tooldesc
+DROP   deepseek-ai/DeepSeek-V3                       15_orphan_tool_result      tooldesc
+DROP   deepseek-ai/DeepSeek-V3                       16_dangling_tool_call      a1,tooldesc
+DROP   deepseek-ai/DeepSeek-V3                       17_starts_with_assistant   tooldesc
+DROP   deepseek-ai/DeepSeek-V3                       18_starts_with_tool        tooldesc
+DROP   deepseek-ai/DeepSeek-V3                       19_no_user_at_all          tooldesc
+DROP   deepseek-ai/DeepSeek-V3                       20_tool_then_user          a1,tooldesc
+DROP   deepseek-ai/DeepSeek-V3                       21_ends_with_assistant     tooldesc
+DROP   deepseek-ai/DeepSeek-V3                       22_partial_parallel        a1,a2,tooldesc
+DROP   deepseek-ai/DeepSeek-V3                       23_reordered_results       a1,a2,tooldesc
+DROP   deepseek-ai/DeepSeek-V3                       24_long_tool_id            a1,tooldesc
+DROP   deepseek-ai/DeepSeek-V3                       25_empty_assistant         tooldesc
+DROP   deepseek-ai/DeepSeek-V4.1-Flash               04_reasoning_field         r1
+REJECT deepseek-ai/DeepSeek-V4.1-Flash               12_developer_role          TemplateError: Unknown role: developer
+REJECT google/gemma-4-31B-it                         06_args_json_string        TemplateError: chat_template: tool_calls[].function.arguments must be a JSON object (mapping), not a string. Deserialize argu
+DROP   google/gemma-4-31B-it                         15_orphan_tool_result      t1
+DROP   google/gemma-4-31B-it                         18_starts_with_tool        t1
+DROP   ibm-granite/granite-3.3-8b-instruct           00_baseline                a1
+DROP   ibm-granite/granite-3.3-8b-instruct           01_text_plus_toolcall      a1
+DROP   ibm-granite/granite-3.3-8b-instruct           02_parallel_calls          a1,a2
+DROP   ibm-granite/granite-3.3-8b-instruct           03_reasoning_content       a1,r1
+DROP   ibm-granite/granite-3.3-8b-instruct           04_reasoning_field         a1,r1
+REJECT ibm-granite/granite-3.3-8b-instruct           05_content_none            TypeError: can only concatenate str (not "NoneType") to str
+DROP   ibm-granite/granite-3.3-8b-instruct           06_args_json_string        a1
+REJECT ibm-granite/granite-3.3-8b-instruct           07_tool_content_parts      TypeError: can only concatenate str (not "list") to str
+DROP   ibm-granite/granite-3.3-8b-instruct           16_dangling_tool_call      a1
+DROP   ibm-granite/granite-3.3-8b-instruct           20_tool_then_user          a1
+DROP   ibm-granite/granite-3.3-8b-instruct           22_partial_parallel        a1,a2
+DROP   ibm-granite/granite-3.3-8b-instruct           23_reordered_results       a1,a2
+DROP   ibm-granite/granite-3.3-8b-instruct           24_long_tool_id            a1
+DROP   ibm-granite/granite-4.0-h-small               03_reasoning_content       r1
+DROP   ibm-granite/granite-4.0-h-small               04_reasoning_field         r1
+DROP   ibm-granite/granite-4.0-h-small               12_developer_role          dev
+DROP   microsoft/Phi-4-mini-instruct                 00_baseline                a1,tooldesc
+DROP   microsoft/Phi-4-mini-instruct                 01_text_plus_toolcall      a1,tooldesc
+DROP   microsoft/Phi-4-mini-instruct                 02_parallel_calls          a1,a2,tooldesc
+DROP   microsoft/Phi-4-mini-instruct                 03_reasoning_content       a1,r1,tooldesc
+DROP   microsoft/Phi-4-mini-instruct                 04_reasoning_field         a1,r1,tooldesc
+REJECT microsoft/Phi-4-mini-instruct                 05_content_none            TypeError: can only concatenate str (not "NoneType") to str
+DROP   microsoft/Phi-4-mini-instruct                 06_args_json_string        a1,tooldesc
+REJECT microsoft/Phi-4-mini-instruct                 07_tool_content_parts      TypeError: can only concatenate str (not "list") to str
+DROP   microsoft/Phi-4-mini-instruct                 10_system_mid              tooldesc
+DROP   microsoft/Phi-4-mini-instruct                 11_two_system              tooldesc
+DROP   microsoft/Phi-4-mini-instruct                 12_developer_role          tooldesc
+DROP   microsoft/Phi-4-mini-instruct                 13_consecutive_user        tooldesc
+DROP   microsoft/Phi-4-mini-instruct                 14_consecutive_assistant   tooldesc
+DROP   microsoft/Phi-4-mini-instruct                 15_orphan_tool_result      tooldesc
+DROP   microsoft/Phi-4-mini-instruct                 16_dangling_tool_call      a1,tooldesc
+DROP   microsoft/Phi-4-mini-instruct                 17_starts_with_assistant   tooldesc
+DROP   microsoft/Phi-4-mini-instruct                 18_starts_with_tool        tooldesc
+DROP   microsoft/Phi-4-mini-instruct                 19_no_user_at_all          tooldesc
+DROP   microsoft/Phi-4-mini-instruct                 20_tool_then_user          a1,tooldesc
+DROP   microsoft/Phi-4-mini-instruct                 21_ends_with_assistant     tooldesc
+DROP   microsoft/Phi-4-mini-instruct                 22_partial_parallel        a1,a2,tooldesc
+DROP   microsoft/Phi-4-mini-instruct                 23_reordered_results       a1,a2,tooldesc
+DROP   microsoft/Phi-4-mini-instruct                 24_long_tool_id            a1,tooldesc
+DROP   microsoft/Phi-4-mini-instruct                 25_empty_assistant         tooldesc
+REJECT mistralai/Mistral-7B-Instruct-v0.2            00_baseline                TemplateError: After the optional system message, conversation roles must alternate user/assistant/user/assistant/...
+REJECT mistralai/Mistral-7B-Instruct-v0.2            01_text_plus_toolcall      TemplateError: After the optional system message, conversation roles must alternate user/assistant/user/assistant/...
+REJECT mistralai/Mistral-7B-Instruct-v0.2            02_parallel_calls          TemplateError: After the optional system message, conversation roles must alternate user/assistant/user/assistant/...
+REJECT mistralai/Mistral-7B-Instruct-v0.2            03_reasoning_content       TemplateError: After the optional system message, conversation roles must alternate user/assistant/user/assistant/...
+REJECT mistralai/Mistral-7B-Instruct-v0.2            04_reasoning_field         TemplateError: After the optional system message, conversation roles must alternate user/assistant/user/assistant/...
+REJECT mistralai/Mistral-7B-Instruct-v0.2            05_content_none            TypeError: can only concatenate str (not "NoneType") to str
+REJECT mistralai/Mistral-7B-Instruct-v0.2            06_args_json_string        TemplateError: After the optional system message, conversation roles must alternate user/assistant/user/assistant/...
+REJECT mistralai/Mistral-7B-Instruct-v0.2            07_tool_content_parts      TemplateError: After the optional system message, conversation roles must alternate user/assistant/user/assistant/...
+REJECT mistralai/Mistral-7B-Instruct-v0.2            10_system_mid              TemplateError: After the optional system message, conversation roles must alternate user/assistant/user/assistant/...
+REJECT mistralai/Mistral-7B-Instruct-v0.2            11_two_system              TemplateError: After the optional system message, conversation roles must alternate user/assistant/user/assistant/...
+REJECT mistralai/Mistral-7B-Instruct-v0.2            12_developer_role          TemplateError: After the optional system message, conversation roles must alternate user/assistant/user/assistant/...
+REJECT mistralai/Mistral-7B-Instruct-v0.2            13_consecutive_user        TemplateError: After the optional system message, conversation roles must alternate user/assistant/user/assistant/...
+REJECT mistralai/Mistral-7B-Instruct-v0.2            14_consecutive_assistant   TemplateError: After the optional system message, conversation roles must alternate user/assistant/user/assistant/...
+REJECT mistralai/Mistral-7B-Instruct-v0.2            15_orphan_tool_result      TemplateError: Only user and assistant roles are supported, with the exception of an initial optional system message!
+DROP   mistralai/Mistral-7B-Instruct-v0.2            16_dangling_tool_call      a1,tooldesc
+REJECT mistralai/Mistral-7B-Instruct-v0.2            17_starts_with_assistant   TemplateError: After the optional system message, conversation roles must alternate user/assistant/user/assistant/...
+REJECT mistralai/Mistral-7B-Instruct-v0.2            18_starts_with_tool        TemplateError: After the optional system message, conversation roles must alternate user/assistant/user/assistant/...
+REJECT mistralai/Mistral-7B-Instruct-v0.2            19_no_user_at_all          TemplateError: After the optional system message, conversation roles must alternate user/assistant/user/assistant/...
+REJECT mistralai/Mistral-7B-Instruct-v0.2            20_tool_then_user          TemplateError: After the optional system message, conversation roles must alternate user/assistant/user/assistant/...
+DROP   mistralai/Mistral-7B-Instruct-v0.2            21_ends_with_assistant     tooldesc
+REJECT mistralai/Mistral-7B-Instruct-v0.2            22_partial_parallel        TemplateError: After the optional system message, conversation roles must alternate user/assistant/user/assistant/...
+REJECT mistralai/Mistral-7B-Instruct-v0.2            23_reordered_results       TemplateError: After the optional system message, conversation roles must alternate user/assistant/user/assistant/...
+REJECT mistralai/Mistral-7B-Instruct-v0.2            24_long_tool_id            TemplateError: After the optional system message, conversation roles must alternate user/assistant/user/assistant/...
+DROP   mistralai/Mistral-7B-Instruct-v0.2            25_empty_assistant         tooldesc
+DROP   moonshotai/Kimi-K2-Instruct                   03_reasoning_content       r1
+DROP   moonshotai/Kimi-K2-Instruct                   04_reasoning_field         r1
+DROP   nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16    04_reasoning_field         r1
+REJECT nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16    06_args_json_string        TypeError: Can only get item pairs from a mapping.
+DROP   openai/gpt-oss-20b                            02_parallel_calls          a2
+DROP   openai/gpt-oss-20b                            03_reasoning_content       r1
+DROP   openai/gpt-oss-20b                            04_reasoning_field         r1
+REJECT openai/gpt-oss-20b                            05_content_none            TypeError: argument of type 'NoneType' is not iterable
+DROP   openai/gpt-oss-20b                            10_system_mid              sys2
+DROP   openai/gpt-oss-20b                            11_two_system              sys2
+REJECT openai/gpt-oss-20b                            15_orphan_tool_result      TemplateError: Message has tool role, but there was no previous assistant message with a tool call!
+REJECT openai/gpt-oss-20b                            18_starts_with_tool        TemplateError: Message has tool role, but there was no previous assistant message with a tool call!
+DROP   openai/gpt-oss-20b                            22_partial_parallel        a2
+DROP   openai/gpt-oss-20b                            23_reordered_results       a2
+DROP   openbmb/MiniCPM5-2B                           04_reasoning_field         r1
+REJECT openbmb/MiniCPM5-2B                           06_args_json_string        UndefinedError: 'str object' has no attribute 'items'
+DROP   openbmb/MiniCPM5-2B                           12_developer_role          dev
+DROP   ornith-ai/Ornith-1.0-9B                       04_reasoning_field         r1
+REJECT ornith-ai/Ornith-1.0-9B                       06_args_json_string        TypeError: Can only get item pairs from a mapping.
+REJECT ornith-ai/Ornith-1.0-9B                       10_system_mid              TemplateError: System message must be at the beginning.
+REJECT ornith-ai/Ornith-1.0-9B                       11_two_system              TemplateError: System message must be at the beginning.
+REJECT ornith-ai/Ornith-1.0-9B                       12_developer_role          TemplateError: Unexpected message role.
+REJECT ornith-ai/Ornith-1.0-9B                       19_no_user_at_all          TemplateError: No user query found in messages.
+REJECT tencent/Hy3                                   06_args_json_string        UndefinedError: 'str object' has no attribute 'items'
+DROP   tencent/Hy3                                   12_developer_role          dev
+DROP   thinkingmachines/Inkling                      04_reasoning_field         r1
+REJECT thinkingmachines/Inkling                      06_args_json_string        TemplateError: tool call arguments must be a parsed object, not a JSON string; canonicalize upstream
+DROP   thinkingmachines/Inkling                      07_tool_content_parts      t1
+REJECT thinkingmachines/Inkling                      12_developer_role          TemplateError: Unknown message role: developer
+DROP   unsloth/Devstral-Small-2507                   03_reasoning_content       r1
+DROP   unsloth/Devstral-Small-2507                   04_reasoning_field         r1
+REJECT unsloth/Devstral-Small-2507                   05_content_none            UndefinedError: None has no element 0
+REJECT unsloth/Devstral-Small-2507                   12_developer_role          TemplateError: Only user, systemm assistant and tool roles are supported in the custom template made by Unsloth!
+DROP   unsloth/Llama-3.2-3B-Instruct                 01_text_plus_toolcall      pre
+REJECT unsloth/Llama-3.2-3B-Instruct                 02_parallel_calls          TemplateError: This model only supports single tool-calls at once!
+DROP   unsloth/Llama-3.2-3B-Instruct                 03_reasoning_content       r1
+DROP   unsloth/Llama-3.2-3B-Instruct                 04_reasoning_field         r1
+REJECT unsloth/Llama-3.2-3B-Instruct                 22_partial_parallel        TemplateError: This model only supports single tool-calls at once!
+REJECT unsloth/Llama-3.2-3B-Instruct                 23_reordered_results       TemplateError: This model only supports single tool-calls at once!
+DROP   unsloth/Llama-3.3-70B-Instruct                01_text_plus_toolcall      pre
+REJECT unsloth/Llama-3.3-70B-Instruct                02_parallel_calls          TemplateError: This model only supports single tool-calls at once!
+DROP   unsloth/Llama-3.3-70B-Instruct                03_reasoning_content       r1
+DROP   unsloth/Llama-3.3-70B-Instruct                04_reasoning_field         r1
+REJECT unsloth/Llama-3.3-70B-Instruct                22_partial_parallel        TemplateError: This model only supports single tool-calls at once!
+REJECT unsloth/Llama-3.3-70B-Instruct                23_reordered_results       TemplateError: This model only supports single tool-calls at once!
+DROP   unsloth/Meta-Llama-3.1-8B-Instruct            01_text_plus_toolcall      pre
+REJECT unsloth/Meta-Llama-3.1-8B-Instruct            02_parallel_calls          TemplateError: This model only supports single tool-calls at once!
+DROP   unsloth/Meta-Llama-3.1-8B-Instruct            03_reasoning_content       r1
+DROP   unsloth/Meta-Llama-3.1-8B-Instruct            04_reasoning_field         r1
+REJECT unsloth/Meta-Llama-3.1-8B-Instruct            22_partial_parallel        TemplateError: This model only supports single tool-calls at once!
+REJECT unsloth/Meta-Llama-3.1-8B-Instruct            23_reordered_results       TemplateError: This model only supports single tool-calls at once!
+DROP   unsloth/Mistral-7B-Instruct-v0.3              01_text_plus_toolcall      pre,sys
+DROP   unsloth/Mistral-7B-Instruct-v0.3              02_parallel_calls          sys
+DROP   unsloth/Mistral-7B-Instruct-v0.3              03_reasoning_content       r1,sys
+DROP   unsloth/Mistral-7B-Instruct-v0.3              04_reasoning_field         r1,sys
+DROP   unsloth/Mistral-7B-Instruct-v0.3              05_content_none            sys
+DROP   unsloth/Mistral-7B-Instruct-v0.3              06_args_json_string        sys
+DROP   unsloth/Mistral-7B-Instruct-v0.3              07_tool_content_parts      sys
+REJECT unsloth/Mistral-7B-Instruct-v0.3              10_system_mid              TemplateError: After the optional system message, conversation roles must alternate user/assistant/user/assistant/...
+REJECT unsloth/Mistral-7B-Instruct-v0.3              11_two_system              TemplateError: After the optional system message, conversation roles must alternate user/assistant/user/assistant/...
+REJECT unsloth/Mistral-7B-Instruct-v0.3              12_developer_role          TemplateError: After the optional system message, conversation roles must alternate user/assistant/user/assistant/...
+REJECT unsloth/Mistral-7B-Instruct-v0.3              13_consecutive_user        TemplateError: After the optional system message, conversation roles must alternate user/assistant/user/assistant/...
+REJECT unsloth/Mistral-7B-Instruct-v0.3              14_consecutive_assistant   TemplateError: After the optional system message, conversation roles must alternate user/assistant/user/assistant/...
+REJECT unsloth/Mistral-7B-Instruct-v0.3              16_dangling_tool_call      TemplateError: After the optional system message, conversation roles must alternate user/assistant/user/assistant/...
+REJECT unsloth/Mistral-7B-Instruct-v0.3              17_starts_with_assistant   TemplateError: After the optional system message, conversation roles must alternate user/assistant/user/assistant/...
+REJECT unsloth/Mistral-7B-Instruct-v0.3              18_starts_with_tool        TemplateError: After the optional system message, conversation roles must alternate user/assistant/user/assistant/...
+REJECT unsloth/Mistral-7B-Instruct-v0.3              19_no_user_at_all          TemplateError: After the optional system message, conversation roles must alternate user/assistant/user/assistant/...
+REJECT unsloth/Mistral-7B-Instruct-v0.3              20_tool_then_user          TemplateError: After the optional system message, conversation roles must alternate user/assistant/user/assistant/...
+DROP   unsloth/Mistral-7B-Instruct-v0.3              21_ends_with_assistant     sys
+REJECT unsloth/Mistral-7B-Instruct-v0.3              22_partial_parallel        TemplateError: After the optional system message, conversation roles must alternate user/assistant/user/assistant/...
+DROP   unsloth/Mistral-7B-Instruct-v0.3              23_reordered_results       sys
+REJECT unsloth/Mistral-7B-Instruct-v0.3              24_long_tool_id            TemplateError: Tool call IDs should be alphanumeric strings with length 9!
+DROP   unsloth/Mistral-Small-3.2-24B-Instruct-2506   03_reasoning_content       r1
+DROP   unsloth/Mistral-Small-3.2-24B-Instruct-2506   04_reasoning_field         r1
+REJECT unsloth/Mistral-Small-3.2-24B-Instruct-2506   12_developer_role          TemplateError: Only user, systemm assistant and tool roles are supported in the custom template made by Unsloth!
+DROP   unsloth/Mistral-Small-3.2-24B-Instruct-2506   21_ends_with_assistant     tooldesc
+REJECT unsloth/gemma-3-4b-it                         00_baseline                TemplateError: Conversation roles must alternate user/assistant/user/assistant/...
+REJECT unsloth/gemma-3-4b-it                         01_text_plus_toolcall      TemplateError: Conversation roles must alternate user/assistant/user/assistant/...
+REJECT unsloth/gemma-3-4b-it                         02_parallel_calls          TemplateError: Conversation roles must alternate user/assistant/user/assistant/...
+REJECT unsloth/gemma-3-4b-it                         03_reasoning_content       TemplateError: Conversation roles must alternate user/assistant/user/assistant/...
+REJECT unsloth/gemma-3-4b-it                         04_reasoning_field         TemplateError: Conversation roles must alternate user/assistant/user/assistant/...
+REJECT unsloth/gemma-3-4b-it                         05_content_none            TemplateError: Invalid content type
+REJECT unsloth/gemma-3-4b-it                         06_args_json_string        TemplateError: Conversation roles must alternate user/assistant/user/assistant/...
+REJECT unsloth/gemma-3-4b-it                         07_tool_content_parts      TemplateError: Conversation roles must alternate user/assistant/user/assistant/...
+REJECT unsloth/gemma-3-4b-it                         10_system_mid              TemplateError: Conversation roles must alternate user/assistant/user/assistant/...
+REJECT unsloth/gemma-3-4b-it                         11_two_system              TemplateError: Conversation roles must alternate user/assistant/user/assistant/...
+REJECT unsloth/gemma-3-4b-it                         12_developer_role          TemplateError: Conversation roles must alternate user/assistant/user/assistant/...
+REJECT unsloth/gemma-3-4b-it                         13_consecutive_user        TemplateError: Conversation roles must alternate user/assistant/user/assistant/...
+REJECT unsloth/gemma-3-4b-it                         14_consecutive_assistant   TemplateError: Conversation roles must alternate user/assistant/user/assistant/...
+REJECT unsloth/gemma-3-4b-it                         15_orphan_tool_result      TemplateError: Conversation roles must alternate user/assistant/user/assistant/...
+DROP   unsloth/gemma-3-4b-it                         16_dangling_tool_call      a1,tooldesc
+REJECT unsloth/gemma-3-4b-it                         17_starts_with_assistant   TemplateError: Conversation roles must alternate user/assistant/user/assistant/...
+REJECT unsloth/gemma-3-4b-it                         18_starts_with_tool        TemplateError: Conversation roles must alternate user/assistant/user/assistant/...
+REJECT unsloth/gemma-3-4b-it                         19_no_user_at_all          TemplateError: Conversation roles must alternate user/assistant/user/assistant/...
+REJECT unsloth/gemma-3-4b-it                         20_tool_then_user          TemplateError: Conversation roles must alternate user/assistant/user/assistant/...
+DROP   unsloth/gemma-3-4b-it                         21_ends_with_assistant     tooldesc
+REJECT unsloth/gemma-3-4b-it                         22_partial_parallel        TemplateError: Conversation roles must alternate user/assistant/user/assistant/...
+REJECT unsloth/gemma-3-4b-it                         23_reordered_results       TemplateError: Conversation roles must alternate user/assistant/user/assistant/...
+REJECT unsloth/gemma-3-4b-it                         24_long_tool_id            TemplateError: Conversation roles must alternate user/assistant/user/assistant/...
+DROP   unsloth/gemma-3-4b-it                         25_empty_assistant         tooldesc
+DROP   unsloth/gemma-4-12b-it                        15_orphan_tool_result      t1
+DROP   unsloth/gemma-4-12b-it                        18_starts_with_tool        t1
+DROP   zai-org/GLM-4.5-Air                           04_reasoning_field         r1
+REJECT zai-org/GLM-4.5-Air                           06_args_json_string        UndefinedError: 'str object' has no attribute 'items'
+DROP   zai-org/GLM-4.5-Air                           12_developer_role          dev
+DROP   zai-org/GLM-4.7-Flash                         04_reasoning_field         r1
+REJECT zai-org/GLM-4.7-Flash                         06_args_json_string        UndefinedError: 'str object' has no attribute 'items'
+DROP   zai-org/GLM-4.7-Flash                         12_developer_role          dev
+DROP   zai-org/GLM-5.3                               04_reasoning_field         r1
+REJECT zai-org/GLM-5.3                               06_args_json_string        UndefinedError: 'str object' has no attribute 'items'
+DROP   zai-org/GLM-5.3                               12_developer_role          dev

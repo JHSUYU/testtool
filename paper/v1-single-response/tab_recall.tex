@@ -1,0 +1,24 @@
+\begin{tabular}{@{}p{0.50\columnwidth}cp{0.36\columnwidth}@{}}
+\toprule
+Fix (abridged title) & Found & Reason if missed \\
+\midrule
+InternLM2 parser drops characters from streamed arguments (\#60709) & yes &  \\
+Named tool choice with empty parameters (\#45290) & yes &  \\
+Multi-line JSON arguments, DeepSeek V3/V3.1 (\#60362) & yes &  \\
+Non-streaming parse drops text after a call (\#56270) & no & seen, class not counted \\
+JSON constraints for native tool parsers (\#47512) & no & hidden by baseline gate \\
+Step3 parameter values containing \texttt{<} (\#60968) & no & backend not calibrated \\
+\texttt{response\_format} with \texttt{tool\_choice=auto} (\#56086) & no & not in catalogue \\
+Grammars built from the tools the prompt renders (\#59879) & no & not in catalogue \\
+Mistral pre-v11 unexpected tool-call JSON (\#54844) & no & variant not printed \\
+Gemma4 string arguments streamed incrementally (\#61494) & no & not a relation we check \\
+Prompt-closed reasoning block, non-streaming (\#61857) & no & not in catalogue \\
+\texttt{tool\_choice} rules on streamed calls (\#63345) & no & not in catalogue \\
+Whitespace in HYV4 argument names (\#61542) & no & not in catalogue \\
+Cap on JSON-schema nesting (\#60036) & no & out of scope: validation \\
+Logprob offsets in streamed derender (\#62163) & no & out of scope \\
+\texttt{--response-role} in chat derender (\#63357) & no & out of scope \\
+Rust frontend: parser aliases (\#60136) & no & out of scope: Rust \\
+Rust frontend: incomplete markup at end (\#65375) & no & out of scope: Rust \\
+\bottomrule
+\end{tabular}

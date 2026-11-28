@@ -1,0 +1,129 @@
+{
+ "_comment": "Numbers that come from manual steps. Each has its provenance; gen_numbers.py copies `macros` into numbers.tex.",
+ "macros": {
+  "TSpellOps": "36",
+  "TAuditN": "40",
+  "TAuditValid": "26",
+  "TAuditInvalid": "Five",
+  "TAuditTemplate": "two",
+  "TAuditMislabel": "three",
+  "TAuditToken": "Nine",
+  "TAuditTokenKept": "eight",
+  "TChainMinutes": "35",
+  "TAuditTwoN": "20",
+  "TAuditTwoInvalid": "One",
+  "TRecallN": "18",
+  "TRecallHit": "three",
+  "TRecallSeen": "One",
+  "TRecallHidden": "Two",
+  "TRecallCatalogue": "Seven",
+  "TRecallScope": "Five",
+  "THistFixedMatched": "seven",
+  "TAuditInvalidLc": "five",
+  "TAuditPortsN": "36",
+  "TAuditPortsValid": "Thirty",
+  "TAuditPortsDup": "Three",
+  "TAuditPortsWitness": "two"
+ },
+ "provenance": {
+  "TSpellOps": "number of spelling operators in chainprobe/spell.py",
+  "TAudit*": "audit of 2026-11-25: /bulk/agent-serving/cp/audit_ids.json (40 ids drawn with seed 20261125 from repros of the round-3 results); verdicts in chainprobe/README.md section 9",
+  "TChainMinutes": "wall-clock of explore.py runs for the two result sets (15 + 20 minutes)",
+  "TAuditTwo*": "second audit of 2026-11-25 on the corrected results: /bulk/agent-serving/cp/audit2_ids.json (20 ids, seed 4242); one invalid (#8, gpt-oss text next to a call)",
+  "TRecall*": "judged on 2026-11-25 from fe_bugs_conservative_0300.json / fc_bugs_0300.json against the current release; matching is by component and symptom, not by bisecting to the commit. Sampled commits: study/v3/sample/commits_*.json (vLLM fixes dated 2026-09-23..2026-11-16, components tool-parser / reasoning-parser / constrained-path / stream-assembly)",
+  "THistFixedMatched": "of the 17 candidates found on older releases and absent since (/bulk/agent-serving/cp/versions.json): vLLM internlm2 x4 <-> #60709; SGLang Glm47Moe types <-> #39136; SGLang Lfm2 types <-> #27614; mlx-lm pythonic <-> #1796 (counted as one). The shared finish_reason candidate and the others have no identified fix commit.",
+  "TAuditPorts*": "third audit of 2026-11-25: /bulk/agent-serving/cp/audit3_ports.json (12 each from sg_bugs, mlx_bugs, ollama_bugs before the last correction; seed 99)"
+ },
+ "recall": [
+  {
+   "title": "InternLM2 parser drops characters from streamed arguments (\\#60709)",
+   "found": true,
+   "why": ""
+  },
+  {
+   "title": "Named tool choice with empty parameters (\\#45290)",
+   "found": true,
+   "why": ""
+  },
+  {
+   "title": "Multi-line JSON arguments, DeepSeek V3/V3.1 (\\#60362)",
+   "found": true,
+   "why": ""
+  },
+  {
+   "title": "Non-streaming parse drops text after a call (\\#56270)",
+   "found": false,
+   "why": "seen, class not counted"
+  },
+  {
+   "title": "JSON constraints for native tool parsers (\\#47512)",
+   "found": false,
+   "why": "hidden by baseline gate"
+  },
+  {
+   "title": "Step3 parameter values containing \\texttt{<} (\\#60968)",
+   "found": false,
+   "why": "backend not calibrated"
+  },
+  {
+   "title": "\\texttt{response\\_format} with \\texttt{tool\\_choice=auto} (\\#56086)",
+   "found": false,
+   "why": "not in catalogue"
+  },
+  {
+   "title": "Grammars built from the tools the prompt renders (\\#59879)",
+   "found": false,
+   "why": "not in catalogue"
+  },
+  {
+   "title": "Mistral pre-v11 unexpected tool-call JSON (\\#54844)",
+   "found": false,
+   "why": "variant not printed"
+  },
+  {
+   "title": "Gemma4 string arguments streamed incrementally (\\#61494)",
+   "found": false,
+   "why": "not a relation we check"
+  },
+  {
+   "title": "Prompt-closed reasoning block, non-streaming (\\#61857)",
+   "found": false,
+   "why": "not in catalogue"
+  },
+  {
+   "title": "\\texttt{tool\\_choice} rules on streamed calls (\\#63345)",
+   "found": false,
+   "why": "not in catalogue"
+  },
+  {
+   "title": "Whitespace in HYV4 argument names (\\#61542)",
+   "found": false,
+   "why": "not in catalogue"
+  },
+  {
+   "title": "Cap on JSON-schema nesting (\\#60036)",
+   "found": false,
+   "why": "out of scope: validation"
+  },
+  {
+   "title": "Logprob offsets in streamed derender (\\#62163)",
+   "found": false,
+   "why": "out of scope"
+  },
+  {
+   "title": "\\texttt{--response-role} in chat derender (\\#63357)",
+   "found": false,
+   "why": "out of scope"
+  },
+  {
+   "title": "Rust frontend: parser aliases (\\#60136)",
+   "found": false,
+   "why": "out of scope: Rust"
+  },
+  {
+   "title": "Rust frontend: incomplete markup at end (\\#65375)",
+   "found": false,
+   "why": "out of scope: Rust"
+  }
+ ]
+}

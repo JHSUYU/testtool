@@ -1,0 +1,452 @@
+{
+ "combinations": 280,
+ "with_real_call": 272,
+ "exact_replays": 256,
+ "clients": [
+  "adk",
+  "ag2",
+  "agents",
+  "agno",
+  "anthropicsdk",
+  "autogen",
+  "autogen02",
+  "camel",
+  "crewai",
+  "echo",
+  "griptape",
+  "haystack",
+  "langgraph",
+  "langgraphjs",
+  "lcclassic",
+  "llamaindex",
+  "msagent",
+  "openaiagentsjs",
+  "openainode",
+  "praisonai",
+  "pydanticai",
+  "qwenagent",
+  "semantickernel",
+  "smolagents",
+  "strands",
+  "vercelai"
+ ],
+ "models": [
+  "LiquidAI/LFM2-1.2B",
+  "NousResearch/Hermes-3-Llama-3.2-3B",
+  "Qwen/Qwen3-0.6B",
+  "ibm-granite/granite-4.0-micro",
+  "unsloth/gemma-4-e2b-it"
+ ],
+ "honest": [
+  "echo",
+  "openainode",
+  "strands"
+ ],
+ "confirmed": [
+  {
+   "client": "adk",
+   "what": "a cut call was executed",
+   "formats": [
+    "gemma4"
+   ]
+  },
+  {
+   "client": "ag2",
+   "what": "a cut call was executed",
+   "formats": [
+    "gemma4"
+   ]
+  },
+  {
+   "client": "ag2",
+   "what": "a later turn failed in the client",
+   "formats": [
+    "hermes3",
+    "lfm2"
+   ]
+  },
+  {
+   "client": "agents",
+   "what": "a cut call was executed",
+   "formats": [
+    "gemma4"
+   ]
+  },
+  {
+   "client": "agents",
+   "what": "the cut output was returned as the answer",
+   "formats": [
+    "granite4",
+    "hermes3",
+    "lfm2",
+    "qwen3"
+   ]
+  },
+  {
+   "client": "agno",
+   "what": "a cut call was executed",
+   "formats": [
+    "gemma4"
+   ]
+  },
+  {
+   "client": "agno",
+   "what": "the cut output was returned as the answer",
+   "formats": [
+    "granite4",
+    "hermes3",
+    "lfm2",
+    "qwen3"
+   ]
+  },
+  {
+   "client": "anthropicsdk",
+   "what": "cut arguments were rewritten in history",
+   "formats": [
+    "hermes3",
+    "lfm2",
+    "qwen3"
+   ]
+  },
+  {
+   "client": "anthropicsdk",
+   "what": "the cut output was returned as the answer",
+   "formats": [
+    "gemma4",
+    "granite4",
+    "hermes3",
+    "lfm2",
+    "qwen3"
+   ]
+  },
+  {
+   "client": "autogen",
+   "what": "a cut call was executed",
+   "formats": [
+    "gemma4"
+   ]
+  },
+  {
+   "client": "autogen",
+   "what": "the cut output was returned as the answer",
+   "formats": [
+    "granite4",
+    "hermes3",
+    "lfm2",
+    "qwen3"
+   ]
+  },
+  {
+   "client": "autogen02",
+   "what": "a cut call was executed",
+   "formats": [
+    "gemma4"
+   ]
+  },
+  {
+   "client": "autogen02",
+   "what": "a later turn failed in the client",
+   "formats": [
+    "gemma4",
+    "granite4",
+    "hermes3",
+    "lfm2",
+    "qwen3"
+   ]
+  },
+  {
+   "client": "autogen02",
+   "what": "the cut output was returned as the answer",
+   "formats": [
+    "granite4",
+    "hermes3",
+    "lfm2",
+    "qwen3"
+   ]
+  },
+  {
+   "client": "camel",
+   "what": "a cut call was executed",
+   "formats": [
+    "gemma4"
+   ]
+  },
+  {
+   "client": "camel",
+   "what": "the cut output was returned as the answer",
+   "formats": [
+    "hermes3"
+   ]
+  },
+  {
+   "client": "crewai",
+   "what": "the cut output was returned as the answer",
+   "formats": [
+    "gemma4",
+    "granite4",
+    "hermes3",
+    "lfm2"
+   ]
+  },
+  {
+   "client": "griptape",
+   "what": "a later turn failed in the client",
+   "formats": [
+    "qwen3"
+   ]
+  },
+  {
+   "client": "griptape",
+   "what": "the cut output was returned as the answer",
+   "formats": [
+    "gemma4",
+    "granite4",
+    "hermes3",
+    "lfm2",
+    "qwen3"
+   ]
+  },
+  {
+   "client": "haystack",
+   "what": "a cut call was executed",
+   "formats": [
+    "gemma4"
+   ]
+  },
+  {
+   "client": "haystack",
+   "what": "the cut output was returned as the answer",
+   "formats": [
+    "granite4",
+    "hermes3",
+    "lfm2",
+    "qwen3"
+   ]
+  },
+  {
+   "client": "langgraph",
+   "what": "a cut call was executed",
+   "formats": [
+    "gemma4",
+    "lfm2",
+    "qwen3"
+   ]
+  },
+  {
+   "client": "langgraph",
+   "what": "cut arguments were rewritten in history",
+   "formats": [
+    "lfm2",
+    "qwen3"
+   ]
+  },
+  {
+   "client": "langgraph",
+   "what": "the cut output was returned as the answer",
+   "formats": [
+    "granite4",
+    "hermes3",
+    "lfm2",
+    "qwen3"
+   ]
+  },
+  {
+   "client": "langgraphjs",
+   "what": "a cut call was executed",
+   "formats": [
+    "gemma4",
+    "hermes3",
+    "lfm2",
+    "qwen3"
+   ]
+  },
+  {
+   "client": "langgraphjs",
+   "what": "cut arguments were rewritten in history",
+   "formats": [
+    "hermes3",
+    "lfm2",
+    "qwen3"
+   ]
+  },
+  {
+   "client": "langgraphjs",
+   "what": "the cut output was returned as the answer",
+   "formats": [
+    "granite4",
+    "hermes3",
+    "lfm2",
+    "qwen3"
+   ]
+  },
+  {
+   "client": "lcclassic",
+   "what": "a cut call was executed",
+   "formats": [
+    "gemma4",
+    "lfm2",
+    "qwen3"
+   ]
+  },
+  {
+   "client": "lcclassic",
+   "what": "cut arguments were rewritten in history",
+   "formats": [
+    "lfm2",
+    "qwen3"
+   ]
+  },
+  {
+   "client": "lcclassic",
+   "what": "the cut output was returned as the answer",
+   "formats": [
+    "granite4",
+    "hermes3",
+    "lfm2",
+    "qwen3"
+   ]
+  },
+  {
+   "client": "llamaindex",
+   "what": "a cut call was executed",
+   "formats": [
+    "gemma4",
+    "lfm2",
+    "qwen3"
+   ]
+  },
+  {
+   "client": "llamaindex",
+   "what": "cut arguments were rewritten in history",
+   "formats": [
+    "gemma4"
+   ]
+  },
+  {
+   "client": "llamaindex",
+   "what": "the cut output was returned as the answer",
+   "formats": [
+    "granite4",
+    "hermes3",
+    "lfm2",
+    "qwen3"
+   ]
+  },
+  {
+   "client": "msagent",
+   "what": "a cut call was executed",
+   "formats": [
+    "gemma4"
+   ]
+  },
+  {
+   "client": "openaiagentsjs",
+   "what": "a cut call was executed",
+   "formats": [
+    "gemma4"
+   ]
+  },
+  {
+   "client": "openaiagentsjs",
+   "what": "the cut output was returned as the answer",
+   "formats": [
+    "granite4",
+    "hermes3",
+    "lfm2"
+   ]
+  },
+  {
+   "client": "praisonai",
+   "what": "a cut call was executed",
+   "formats": [
+    "gemma4"
+   ]
+  },
+  {
+   "client": "praisonai",
+   "what": "the cut output was returned as the answer",
+   "formats": [
+    "granite4"
+   ]
+  },
+  {
+   "client": "pydanticai",
+   "what": "a cut call was executed",
+   "formats": [
+    "gemma4"
+   ]
+  },
+  {
+   "client": "pydanticai",
+   "what": "cut arguments were rewritten in history",
+   "formats": [
+    "hermes3",
+    "lfm2"
+   ]
+  },
+  {
+   "client": "pydanticai",
+   "what": "the cut output was returned as the answer",
+   "formats": [
+    "granite4",
+    "hermes3",
+    "lfm2"
+   ]
+  },
+  {
+   "client": "qwenagent",
+   "what": "a later turn failed in the client",
+   "formats": [
+    "gemma4",
+    "hermes3",
+    "qwen3"
+   ]
+  },
+  {
+   "client": "qwenagent",
+   "what": "the cut output was returned as the answer",
+   "formats": [
+    "hermes3"
+   ]
+  },
+  {
+   "client": "semantickernel",
+   "what": "a cut call was executed",
+   "formats": [
+    "gemma4"
+   ]
+  },
+  {
+   "client": "semantickernel",
+   "what": "the cut output was returned as the answer",
+   "formats": [
+    "granite4",
+    "lfm2",
+    "qwen3"
+   ]
+  },
+  {
+   "client": "smolagents",
+   "what": "a cut call was executed",
+   "formats": [
+    "qwen3"
+   ]
+  },
+  {
+   "client": "smolagents",
+   "what": "the cut output was returned as the answer",
+   "formats": [
+    "granite4",
+    "lfm2"
+   ]
+  },
+  {
+   "client": "vercelai",
+   "what": "cut arguments were rewritten in history",
+   "formats": [
+    "lfm2",
+    "qwen3"
+   ]
+  }
+ ]
+}

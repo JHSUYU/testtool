@@ -1,0 +1,136 @@
+"""BeeAI Framework (beeai-framework 0.1.86) as a conversation driver: `RequirementAgent` on `OpenAIChatModel`.
+
+`RequirementAgent` is the library's tool-calling agent (`ToolCallingAgent` is deprecated in its favour: "Use
+RequirementAgent instead", agents/tool_calling/agent.py:56).  Only documented public API (constructor / run() arguments
+that have a docstring, names exported by the packages); all beeai_framework imports are inside make().  Paths below are
+relative to site-packages/beeai_framework.
+
+  model      OpenAIChatModel(model_id, base_url=base + "/v1", api_key="x", parameters=ChatModelParameters(stream=...),
+             settings={"timeout": 40, ...}, ...): LiteLLM's "openai/<model>" route, POST <base>/v1/chat/completions.
+             LiteLLM's own retries are hard-wired off by the adapter ("max_retries": 0, adapters/litellm/chat.py:333).
+             `settings` ("Additional provider-specific settings") goes to litellm.acompletion() as keyword arguments.
+  native     NOT the default against a custom base_url: the adapter then removes "required" from the model's
+  tool       tool_choice support (adapters/openai/backend/chat.py:55-57), a RequirementAgent asks for
+  calling    tool_choice="required" at every step, and the library falls back to STRUCTURED OUTPUT: no `tools` on the
+             wire, a response_format JSON schema of {name, parameters} instead (backend/chat.py:800-823).  The driver
+             turns that fallback off: tool_call_fallback_via_response_format=False ("Enable fallback to response format
+             for tool calls").  Every request then carries `tools` and, for the lead, no tool_choice; the agent still
+             demands a tool call from every answer (backend/chat.py:910-916).
+             BEEAI_TOOL_CHOICE=required declares the support instead (tool_choice_support={"required", ...}, the remedy
+             the library prints, backend/chat.py:943-953): every request then says tool_choice "required", as against
+             api.openai.com.  Under "required" some frontends (granite4, lfm2 here) no longer read the format's own
+             tool-call spelling, which is all the puppet writes: serving side, not the client.
+  parallel   allow_parallel_tool_calls=True ("Allow the model to make multiple tool calls simultaneously"; with the
+             default a step with more than one call fails, backend/chat.py:876-880).  The flag does NOT reach the wire:
+             RequirementAgent never passes parallel_tool_calls to the model, _prepare_model_input computes it but does
+             not put it into the ChatModelInput (backend/chat.py:472-501), and the adapter sends bool(None), i.e.
+             `parallel_tool_calls: false`, with every request that has tools (adapters/litellm/chat.py:335).  A frontend
+             that honours it keeps only the first call of an answer.  The driver therefore lets LiteLLM drop the
+             parameter (settings={"additional_drop_params": ["parallel_tool_calls"]}, LiteLLM's documented completion
+             argument); BEEAI_WIRE_PARALLEL=lib leaves the library's `false` on the wire.
+  schema     use_strict_tool_schema=False ("Use strict JSON schema validation for tool parameters"; the default sends
+             strict=true and makes every parameter required, so the probes' defaults would not be on the wire).
+  tools      the probe functions wrapped with @tool: names get_weather / lookup / ping, schema from the signature.
+  system     instructions=SYS_P / SYS_C ("Instructions for the agents. Will be part of the system prompt."): the marker
+             is one line under "# Instructions" of the library's system prompt (agents/requirement/prompts.py:42-94).
+  end of a   The model ends a turn by calling the built-in tool final_answer(response=<text>) ("provide a final answer
+  turn       to the user by calling the 'final_answer' tool", prompts.py:53; final_answer_as_tool, "Whether the final
+             output is communicated as a tool call (default is True)").  The driver sets final_call =
+             ("final_answer", "response") and rewrites nothing.
+  session    one UnconstrainedMemory per conversation, given to the agent (memory=...); run(q, max_iterations=MAXC).
+             The library sends the user text as "Your task: <q>" (prompts.py:115), content as a list of text parts,
+             and puts LiteLLM cache_control markers on the system and the last message (allow_prompt_caching, default
+             True, "Enable prompt caching ..."); both are left as they are.
+  tool       HandoffTool(helper, name="ask_helper", description=...), the library's agent-as-tool ("Delegates a task to
+             an expert agent").  Wire schema: ask_helper(task: string).  For every call the tool clones the helper,
+             REPLACES the clone's memory by the LEAD's history (everything up to the last message that is not an
+             assistant tool call) and runs it on the task (tools/handoff.py:78-97): the helper is shown the lead's
+             earlier turns, calls and results, and never its own earlier delegations.  The calls of one step run
+             concurrently (asyncio.gather, agents/_utils.py:53).  LiteLLMChatModel.clone() gives the copy the CLASS's
+             tool_choice_support (adapters/litellm/chat.py:449), not the instance's, so the helper that actually runs
+             would say tool_choice "required" although its original does not.  The driver sets the instance attribute
+             the library names as the remedy ("model.tool_choice_support = {...}", backend/chat.py:950-951), which is
+             what clone() reads, so that lead and helper send the same kind of request.
+  switch     a second RequirementAgent on the other backend is given the SAME memory object (memory=...).
+  streaming  ChatModelParameters(stream=True) ("Flag that indicates whether streaming is enabled"): every model call is
+             a streamed one and run() still goes to completion.
+  failures   run() raises (AgentError / ChatModelError, both FrameworkError); there is no status to inspect: a returned
+             RequirementAgentOutput always carries an answer (agents/requirement/agent.py:209).  The memory is written
+             only when a run succeeds (agent.py:202-207), so a failed user turn leaves no trace in the session.
+`compact` is ignored.
+
+Two more settings of the library matter for the scripts:
+  * tool_call_checker (cycle detection, ToolCallCheckerConfig(max_strike_length=1), on by default): the same call twice
+    in a row is not executed; the answer that contains it is dropped and the model is asked again without that tool
+    (agents/requirement/_runner.py:317-326).  long-loop and rich-then-more repeat a call on purpose, so the driver
+    passes tool_call_checker=False; BEEAI_TOOL_CALL_CHECKER=1 gives the library's default.
+  * max_retries_per_step (3) / total_max_retries (20), "Maximum number of model retries per step", are ONE knob for
+    (a) repeating a model request after any exception that is not a FrameworkError, an HTTP error included
+    (retryable.py:129-145, errors.py:64-68), or after an answer without the demanded tool call, and (b) how many tool
+    errors a step tolerates (_runner.py:79-84, 241-243).  With 0 the first tool exception would end the run, so the
+    defaults stay; BEEAI_STEP_RETRIES=<n> sets both.
+"""
+import os
+
+from .common import ASK, MAXC, SYS_C, SYS_P, call, probes
+
+TOPOLOGIES = ("single", "tool", "switch")
+BUILTIN_DELEGATION = True           # beeai_framework.tools.handoff.HandoffTool
+FINAL_CALL = ("final_answer", "response")       # how a model ends a turn in this framework
+TOOL_CHOICE = os.environ.get("BEEAI_TOOL_CHOICE", "omit")              # "omit" | "required"
+WIRE_PARALLEL = os.environ.get("BEEAI_WIRE_PARALLEL", "drop")          # "drop" | "lib" (the library's parallel_tool_calls=false)
+CYCLE_CHECK = os.environ.get("BEEAI_TOOL_CALL_CHECKER", "0") != "0"    # the library's default is on
+STEP_RETRIES = os.environ.get("BEEAI_STEP_RETRIES")                    # None: the library's defaults (3 per step, 20 in all)
+
+
+def make(topology, P, Cb, stream, compact=False):
+    os.environ.setdefault("LITELLM_LOCAL_MODEL_COST_MAP", "True")      # LiteLLM: no download of its price map at import
+    from beeai_framework.adapters.openai import OpenAIChatModel
+    from beeai_framework.agents.requirement import RequirementAgent
+    from beeai_framework.backend import ChatModelParameters
+    from beeai_framework.memory import UnconstrainedMemory
+    from beeai_framework.tools import tool
+    from beeai_framework.tools.handoff import HandoffTool
+
+    from .drivers import Driver, _loop_runner
+    run = _loop_runner()
+
+    def model(b):
+        settings = {"timeout": 40}
+        if WIRE_PARALLEL == "drop":
+            settings["additional_drop_params"] = ["parallel_tool_calls"]
+        native = ({"tool_choice_support": {"required", "none", "single", "auto"}} if TOOL_CHOICE == "required"
+                  else {"tool_call_fallback_via_response_format": False})
+        m = OpenAIChatModel(b[1], base_url=b[0] + "/v1", api_key="x", parameters=ChatModelParameters(stream=bool(stream)),
+                            settings=settings, allow_parallel_tool_calls=True, use_strict_tool_schema=False, **native)
+        if TOOL_CHOICE != "required":
+            m.tool_choice_support = {"none", "single", "auto"}     # what clone() hands to the copy that HandoffTool runs
+        return m
+
+    def agent(b, who, memory=None, extra=()):
+        return RequirementAgent(llm=model(b), memory=memory, tools=[tool(f) for f in probes(who)] + list(extra),
+                                name="lead" if who == "P" else "helper", instructions=SYS_P if who == "P" else SYS_C,
+                                description="Lead agent." if who == "P" else "Helper agent.", tool_call_checker=CYCLE_CHECK)
+
+    extra = []
+    if topology == "tool":
+        extra = [HandoffTool(agent(Cb, "C"), name=ASK, description="Ask the helper agent to do a task.")]
+    memory = UnconstrainedMemory()
+    lead = agent(P, "P", memory, extra)
+    lead2 = agent(Cb, "P", memory) if topology == "switch" else lead       # the same memory continues on the other backend
+    opts = {"max_iterations": MAXC}
+    if STEP_RETRIES is not None:
+        opts.update(max_retries_per_step=int(STEP_RETRIES), total_max_retries=int(STEP_RETRIES))
+    st = {"t": 0}
+
+    def turn(q):
+        a = lead if st["t"] == 0 else lead2
+        st["t"] += 1
+
+        async def go():
+            out = await a.run(q, **opts)            # a failed run raises; an output always carries the answer
+            return out.last_message.text
+        return run(go())
+    d = Driver(turn, lambda task: call(ASK, task=task))
+    d.final_call = FINAL_CALL
+    return d

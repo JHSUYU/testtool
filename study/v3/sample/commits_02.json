@@ -1,0 +1,952 @@
+[
+ {
+  "id": "vllm@b1687527b8",
+  "date": "2026-05-11",
+  "title": "[Bugfix] Gemma 4 chat template crash with missing tool name and tool id (#42188)",
+  "body": "Signed-off-by: Yifan <yzong@redhat.com>",
+  "source_files": [
+   "examples/tool_chat_template_gemma4.jinja (+2/-2)"
+  ],
+  "files_in_commit": 1,
+  "touches_test": false
+ },
+ {
+  "id": "llama.cpp@dd099a6bf3",
+  "date": "2026-11-15",
+  "title": "chat: fix inkling 2 begin/end of image tokens placement (#32294)",
+  "body": "* chat: fix inkling 2 begin/end of image tokens placement\n\n* add test",
+  "source_files": [
+   "common/chat.cpp (+3/-0)",
+   "common/parsers/inkling2.cpp (+46/-0)",
+   "common/parsers/parsers.h (+5/-0)",
+   "common/parsers/sources.cmake (+1/-0)"
+  ],
+  "files_in_commit": 6,
+  "touches_test": true
+ },
+ {
+  "id": "sglang@dba6fb3d30",
+  "date": "2026-03-21",
+  "title": "Fix streaming logprobs corruption caused by shared mutable list reference (#21030)",
+  "body": "",
+  "source_files": [
+   "python/sglang/srt/entrypoints/openai/serving_chat.py (+13/-13)",
+   "python/sglang/srt/entrypoints/openai/serving_completions.py (+9/-19)"
+  ],
+  "files_in_commit": 4,
+  "touches_test": true
+ },
+ {
+  "id": "mlx-lm@ab1806e8f5",
+  "date": "2026-07-07",
+  "title": "Fix syntax error by removing quotes from NewLineTokenizer (#1465)",
+  "body": "",
+  "source_files": [
+   "mlx_lm/tokenizer_utils.py (+1/-1)"
+  ],
+  "files_in_commit": 1,
+  "touches_test": false
+ },
+ {
+  "id": "ollama@abf8e8e9c8",
+  "date": "2026-03-13",
+  "title": "middleware: handle non-JSON error responses gracefully (#14828)",
+  "body": "writeError in both OpenAI and Anthropic middleware writers would return\na raw json.SyntaxError when the error payload wasn't valid JSON (e.g.\n\"invalid character 'e' looking for beginning of value\"). Fall back to\nusing the raw bytes as the error message instead.\n\nAlso use the actual HTTP status code rather than hardcoding 500, so\nerror types map correctly",
+  "source_files": [
+   "middleware/anthropic.go (+4/-3)",
+   "middleware/openai.go (+5/-5)"
+  ],
+  "files_in_commit": 3,
+  "touches_test": true
+ },
+ {
+  "id": "vllm@2f5c3c1ec0",
+  "date": "2026-04-01",
+  "title": "[Misc] Fix docstring typo: buildin -> builtin (#38722)",
+  "body": "Co-authored-by: majianhan <majianhan@kylinos.cn>",
+  "source_files": [
+   "vllm/entrypoints/openai/parser/harmony_utils.py (+1/-1)"
+  ],
+  "files_in_commit": 1,
+  "touches_test": false
+ },
+ {
+  "id": "ollama@c9b2dcfc52",
+  "date": "2026-03-27",
+  "title": "anthropic: fix empty inputs in content blocks (#15105)",
+  "body": "* anthropic: fix empty inputs in content blocks\n\nWhen we switched to `api.ToolCallFunctionArguments`, `omitempty` stopped\ndoing what we were relying on it for before. This would cause non-tool\ncontent blocks to have an `\"input\": {}` field, which doesn't match our\nold behavior.\n\n* use omitzero instead",
+  "source_files": [
+   "anthropic/anthropic.go (+2/-3)"
+  ],
+  "files_in_commit": 2,
+  "touches_test": true
+ },
+ {
+  "id": "sglang@b3270264e4",
+  "date": "2026-06-12",
+  "title": "Fix Anthropic Messages API compatibility (#25876)",
+  "body": "Co-authored-by: Jairo David Campaña Rosero <jairocampana10001@gmail.com>\nCo-authored-by: Karan Bansal <3264937+karanb192@users.noreply.github.com>\nCo-authored-by: eason <85663565+mango766@users.noreply.github.com>\nCo-authored-by: Yufeng He <40085740+he-yufeng@users.noreply.github.com>\nCo-authored-by: qingchanghan <17794466+qingchanghan@users.noreply.github.com>\nCo-authored-by: Claude Opus 4.7 (1M context) <noreply@anthropic.com>\nCo-authored-by: Ajay Anubolu <124525760+AjAnubolu@users.noreply.github.com>\nCo-authored-by: Ravitez Dondeti <13931987+dondetir@users.noreply.github.com>\nCo-authored-by: Ratish P <114130421+Ratish1@users.noreply.github.com>\nCo-authored-by: Xiaoshuai Zhang <15795935+jetd1@users.noreply.github.com>\nCo-authored-by: Ricardo-M-L <69202550+Ricardo-M-L@users.noreply.github.com>\nCo-authored-by: Xinyuan Tong <xinyuan.tong@radixark.ai>",
+  "source_files": [
+   "python/sglang/srt/entrypoints/openai/serving_chat.py (+105/-0)"
+  ],
+  "files_in_commit": 5,
+  "touches_test": true
+ },
+ {
+  "id": "vllm@2de0531d81",
+  "date": "2026-10-22",
+  "title": "[Bugfix][Frontend][Kimi K3] Fix Kimi K3 XTML marker leakage in responses API (#62507)",
+  "body": "Signed-off-by: cjackal <44624812+cjackal@users.noreply.github.com>\nCo-authored-by: Fazliddin Vakhobov <mike@aiand.com>",
+  "source_files": [
+   "vllm/entrypoints/openai/responses/protocol.py (+2/-0)"
+  ],
+  "files_in_commit": 4,
+  "touches_test": true
+ },
+ {
+  "id": "ollama@626af2d809",
+  "date": "2026-01-06",
+  "title": "template: fix args-as-json rendering (#13636)",
+  "body": "In #13525, I accidentally broke templates' ability to automatically\nrender tool call function arguments as JSON.\n\nWe do need these to be proper maps because we need templates to be able\nto call range, which can't be done on custom types.",
+  "source_files": [
+   "template/template.go (+30/-8)"
+  ],
+  "files_in_commit": 2,
+  "touches_test": true
+ },
+ {
+  "id": "sglang@1442917b4a",
+  "date": "2026-11-06",
+  "title": "[Fix] function_call: Normalize GLM non-streaming tool names (#46053)",
+  "body": "Signed-off-by: WangHaozhe <goldenfox2025@163.com>\nCo-authored-by: potoior <2986486901@qq.com>",
+  "source_files": [
+   "python/sglang/srt/function_call/glm47_moe_detector.py (+1/-1)",
+   "python/sglang/srt/function_call/glm4_moe_detector.py (+1/-1)"
+  ],
+  "files_in_commit": 4,
+  "touches_test": true
+ },
+ {
+  "id": "vllm@1423569ff5",
+  "date": "2026-07-25",
+  "title": "[Bugfix][Tool Parser] Fix dropped streaming arguments in Jamba and InternLM2 parsers (#48852)",
+  "body": "Signed-off-by: mosya415 <263250241+mosya415@users.noreply.github.com>\nCo-authored-by: mosya415 <263250241+mosya415@users.noreply.github.com>",
+  "source_files": [
+   "vllm/tool_parsers/internlm2_tool_parser.py (+12/-4)",
+   "vllm/tool_parsers/jamba_tool_parser.py (+13/-4)"
+  ],
+  "files_in_commit": 4,
+  "touches_test": true
+ },
+ {
+  "id": "ollama@3295b3e96b",
+  "date": "2026-10-22",
+  "title": "flint: fix replies with thinking disabled (#19216)",
+  "body": "* flint: fix replies with thinking disabled\n\nClose the thinking section when think:false so Flint answers directly. Default and think:true prompts are unchanged.\n\n* update template",
+  "source_files": [
+   "model/renderers/flint.go (+14/-9)"
+  ],
+  "files_in_commit": 4,
+  "touches_test": true
+ },
+ {
+  "id": "vllm@e347836d68",
+  "date": "2026-10-19",
+  "title": "[Bugfix][Tool Parser] Parse multi-line JSON arguments in the DeepSeek V3 and V3.1 parsers (#60362)",
+  "body": "Signed-off-by: niansia <niansia930202@gmail.com>\nCo-authored-by: Artem Perevedentsev <aperevedents@nvidia.com>",
+  "source_files": [
+   "vllm/tool_parsers/deepseekv31_tool_parser.py (+3/-2)",
+   "vllm/tool_parsers/deepseekv3_tool_parser.py (+3/-2)"
+  ],
+  "files_in_commit": 4,
+  "touches_test": true
+ },
+ {
+  "id": "llama.cpp@312d870a89",
+  "date": "2026-03-23",
+  "title": "common : replace wrap_for_generation with a prefix convenience function and fix gpt-oss (#20912)",
+  "body": "",
+  "source_files": [
+   "common/chat-auto-parser-generator.cpp (+1/-2)",
+   "common/chat-auto-parser-helpers.cpp (+0/-16)",
+   "common/chat-auto-parser-helpers.h (+0/-5)",
+   "common/chat-peg-parser.cpp (+10/-0)",
+   "common/chat-peg-parser.h (+4/-0)",
+   "common/chat.cpp (+19/-24)"
+  ],
+  "files_in_commit": 6,
+  "touches_test": false
+ },
+ {
+  "id": "llama.cpp@62b8143ad2",
+  "date": "2026-03-08",
+  "title": "Fix structured outputs (#20223)",
+  "body": "* Fix structured outputs\n\n* Update common/chat-auto-parser-generator.cpp\n\nCo-authored-by: Aldehir Rojas <hello@alde.dev>\n\n---------\n\nCo-authored-by: Aldehir Rojas <hello@alde.dev>",
+  "source_files": [
+   "common/chat-auto-parser-generator.cpp (+14/-8)"
+  ],
+  "files_in_commit": 1,
+  "touches_test": false
+ },
+ {
+  "id": "llama.cpp@ddf03c6d9a",
+  "date": "2026-04-09",
+  "title": "common : fix ambiguous grammar rule in gemma4 (#21661)",
+  "body": "* common : fix ambiguous grammar rule in gemma4\n\n* cont : fix missing comma...",
+  "source_files": [
+   "common/chat.cpp (+1/-1)"
+  ],
+  "files_in_commit": 1,
+  "touches_test": false
+ },
+ {
+  "id": "mlx-lm@3eb6ecf2b6",
+  "date": "2026-01-09",
+  "title": "Fix tools parameter in apply_chat_template call (#747)",
+  "body": "",
+  "source_files": [
+   "mlx_lm/server.py (+1/-1)"
+  ],
+  "files_in_commit": 1,
+  "touches_test": false
+ },
+ {
+  "id": "vllm@7645bc524b",
+  "date": "2026-01-08",
+  "title": "[OpenAI] Fix tool_choice=required streaming when output has trailing extra data (#31610)",
+  "body": "Signed-off-by: maylikenoother <ogedengbemary19@gmail.com>\nCo-authored-by: Chauncey <chaunceyjiang@gmail.com>",
+  "source_files": [
+   "vllm/entrypoints/openai/serving_chat.py (+8/-2)"
+  ],
+  "files_in_commit": 2,
+  "touches_test": true
+ },
+ {
+  "id": "vllm@161ffd37d2",
+  "date": "2026-08-26",
+  "title": "[Bugfix] Guard tool call argument JSON parsing in chat message postprocessing (#48922)",
+  "body": "Signed-off-by: VBS2004 <venkatbalaji2004@gmail.com>\nCo-authored-by: Ben Browning <56071+bbrowning@users.noreply.github.com>",
+  "source_files": [
+   "vllm/entrypoints/chat_utils.py (+37/-3)"
+  ],
+  "files_in_commit": 2,
+  "touches_test": true
+ },
+ {
+  "id": "llama.cpp@3ce7a65c2f",
+  "date": "2025-11-28",
+  "title": "server: fix: /metrics endpoint returning JSON-escaped Prometheus format (#17386)",
+  "body": "* fix: /metrics endpoint returning JSON-escaped Prometheus format\n\n* mod: remove string overload from ok() method",
+  "source_files": [
+   "tools/server/server.cpp (+2/-1)"
+  ],
+  "files_in_commit": 1,
+  "touches_test": false
+ },
+ {
+  "id": "vllm@fca432e60a",
+  "date": "2026-06-30",
+  "title": "[Bugfix] Propagate default stop_token_ids to per-request SamplingParams (#35076)",
+  "body": "Signed-off-by: sriganesh123 <arjulasriganesh@gmail.com>",
+  "source_files": [
+   "vllm/entrypoints/openai/chat_completion/protocol.py (+13/-1)",
+   "vllm/entrypoints/openai/completion/protocol.py (+13/-1)"
+  ],
+  "files_in_commit": 3,
+  "touches_test": true
+ },
+ {
+  "id": "vllm@455949675d",
+  "date": "2025-12-19",
+  "title": "[Frontend][Bug] allow tool calls in analysis channel (#28139)",
+  "body": "Signed-off-by: Marko Rosenmueller <5467316+dr75@users.noreply.github.com>\nCo-authored-by: Chauncey <chaunceyjiang@gmail.com>",
+  "source_files": [
+   "vllm/entrypoints/openai/serving_chat.py (+14/-58)",
+   "vllm/entrypoints/openai/serving_chat_stream_harmony.py (+101/-0)"
+  ],
+  "files_in_commit": 3,
+  "touches_test": true
+ },
+ {
+  "id": "ollama@612f0a17d3",
+  "date": "2026-04-08",
+  "title": "fix: improve error message for unknown input item type in responses API (#15424)",
+  "body": "The default branch in unmarshalResponsesInputItem had two issues:\n- It referenced typeField.Type instead of itemType; these differ when the\n  shorthand role-based format promotes an empty type to \"message\", meaning\n  an unhandled type would show the wrong value in the error string.\n- It used %s formatting, so an empty type field produced the unhelpful\n  message \"unknown input item type: \" with no indication what was missing.\n\nFix by using itemType (the resolved value) with %q quoting, and add a\ndedicated message when itemType is empty (both type and role absent):\n\"input item missing required 'type' field\".\n\nTests added for the empty-type and missing-type cases.\n\nCo-authored-by: Claude Sonnet 4.6 <noreply@anthropic.com>",
+  "source_files": [
+   "openai/responses.go (+4/-1)"
+  ],
+  "files_in_commit": 2,
+  "touches_test": true
+ },
+ {
+  "id": "vllm@9ad08c4d15",
+  "date": "2026-06-10",
+  "title": "[Bugfix][Rust Frontend] Fix missing added tokens in hf/fastokens tokenizer (#44683)",
+  "body": "Signed-off-by: Isotr0py <mozf@mail2.sysu.edu.cn>\nSigned-off-by: Bugen Zhao <i@bugenzhao.com>\nCo-authored-by: Bugen Zhao <i@bugenzhao.com>",
+  "source_files": [
+   "rust/src/chat/src/multimodal.rs (+1/-1)"
+  ],
+  "files_in_commit": 4,
+  "touches_test": false
+ },
+ {
+  "id": "vllm@9bbf42be26",
+  "date": "2026-06-11",
+  "title": "Make mistral_common optional by deferring MistralToolCall import (#45305)",
+  "body": "Signed-off-by: Neil Schemenauer <nas@arctrix.com>",
+  "source_files": [
+   "vllm/tool_parsers/streaming.py (+3/-1)"
+  ],
+  "files_in_commit": 1,
+  "touches_test": false
+ },
+ {
+  "id": "vllm@3f5bd482f5",
+  "date": "2026-05-09",
+  "title": "[Bugfix][KV Transfer][NIXL] Notify P node on pre-admission rejection to free stranded KV blocks (#41269)",
+  "body": "",
+  "source_files": [
+   "vllm/entrypoints/openai/chat_completion/serving.py (+9/-0)",
+   "vllm/entrypoints/openai/responses/serving.py (+11/-0)"
+  ],
+  "files_in_commit": 11,
+  "touches_test": true
+ },
+ {
+  "id": "sglang@af2a2ac618",
+  "date": "2026-05-07",
+  "title": "fix(function_call): handle Kimi-K2.5 bare numeric tool call IDs (#23950)",
+  "body": "",
+  "source_files": [
+   "python/sglang/srt/function_call/kimik2_detector.py (+101/-22)"
+  ],
+  "files_in_commit": 2,
+  "touches_test": true
+ },
+ {
+  "id": "sglang@fb97be4359",
+  "date": "2026-08-15",
+  "title": "Fix Whisper transcription for audio over 30 seconds (#33604)",
+  "body": "",
+  "source_files": [
+   "python/sglang/srt/entrypoints/openai/audio_chunking.py (+102/-0)",
+   "python/sglang/srt/entrypoints/openai/serving_transcription.py (+377/-27)",
+   "python/sglang/srt/entrypoints/openai/transcription_adapters/base.py (+37/-1)",
+   "python/sglang/srt/entrypoints/openai/transcription_adapters/whisper.py (+61/-9)"
+  ],
+  "files_in_commit": 9,
+  "touches_test": true
+ },
+ {
+  "id": "vllm@72d5951d02",
+  "date": "2026-02-16",
+  "title": "[Bugfix] Treat generation_config max_tokens as default not ceiling (#34063)",
+  "body": "Signed-off-by: almogtavor <almogtavor@gmail.com>",
+  "source_files": [
+   "vllm/entrypoints/openai/chat_completion/serving.py (+7/-0)",
+   "vllm/entrypoints/openai/responses/serving.py (+7/-0)"
+  ],
+  "files_in_commit": 7,
+  "touches_test": true
+ },
+ {
+  "id": "llama.cpp@56381e407c",
+  "date": "2026-09-12",
+  "title": "server : allow model downloads at model limit fix issue #26809 (#28530)",
+  "body": "",
+  "source_files": [
+   "tools/server/server-models.cpp (+2/-1)"
+  ],
+  "files_in_commit": 2,
+  "touches_test": true
+ },
+ {
+  "id": "vllm@e97c46a92d",
+  "date": "2026-02-23",
+  "title": "[BugFix]: Fix local mypy issues (#34739)",
+  "body": "Signed-off-by: Martin Hickey <martin.hickey@ie.ibm.com>\nCo-authored-by: Harry Mellor <19981378+hmellor@users.noreply.github.com>",
+  "source_files": [
+   "vllm/entrypoints/openai/chat_completion/protocol.py (+1/-1)",
+   "vllm/entrypoints/openai/completion/protocol.py (+1/-1)",
+   "vllm/entrypoints/openai/responses/protocol.py (+3/-1)",
+   "vllm/entrypoints/openai/responses/serving.py (+1/-1)"
+  ],
+  "files_in_commit": 6,
+  "touches_test": false
+ },
+ {
+  "id": "mlx-lm@28dbbabfbc",
+  "date": "2026-09-01",
+  "title": "Fix tool name extraction in the qwen3_coder parser (#1811)",
+  "body": "The name was sliced at the first '>'. If the model drops the '>' after\nthe name, the slice runs into the next tag and produces names like\n'get_current_time\\n</parameter', which clients reject as an unknown\ntool. Stop the name at the first whitespace or angle bracket instead.",
+  "source_files": [
+   "mlx_lm/tool_parsers/qwen3_coder.py (+5/-3)"
+  ],
+  "files_in_commit": 2,
+  "touches_test": true
+ },
+ {
+  "id": "vllm@4882fd7632",
+  "date": "2026-06-10",
+  "title": "[Bugfix][Reasoning] Nemotron V3: surface reasoning as content when thinking is unterminated (#39091)",
+  "body": "Signed-off-by: Andrii Skliar <askliar@nvidia.com>\nCo-authored-by: Andrii Skliar <askliar@nvidia.com>",
+  "source_files": [
+   "vllm/parser/abstract_parser.py (+23/-1)",
+   "vllm/reasoning/nemotron_v3_reasoning_parser.py (+22/-7)"
+  ],
+  "files_in_commit": 3,
+  "touches_test": true
+ },
+ {
+  "id": "sglang@ad7f57c9ea",
+  "date": "2026-09-11",
+  "title": "[Responses] Fix empty-prompt routing for token-first chat encoders (kimi_k3, inkling) (#35486)",
+  "body": "Co-authored-by: Xinyuan Tong <115166877+JustinTong0323@users.noreply.github.com>\nCo-authored-by: Xinyuan Tong <xinyuantong.cs@gmail.com>",
+  "source_files": [
+   "python/sglang/srt/entrypoints/openai/chat_encoding.py (+9/-0)",
+   "python/sglang/srt/entrypoints/openai/serving_chat.py (+20/-20)",
+   "python/sglang/srt/entrypoints/openai/serving_responses.py (+3/-6)"
+  ],
+  "files_in_commit": 4,
+  "touches_test": true
+ },
+ {
+  "id": "sglang@80554598d3",
+  "date": "2025-12-13",
+  "title": "Fix GLM-4.6 tool calls don't support streaming output for arguments i… (#13989)",
+  "body": "Co-authored-by: gemini-code-assist[bot] <176961590+gemini-code-assist[bot]@users.noreply.github.com>",
+  "source_files": [
+   "python/sglang/srt/function_call/glm4_moe_detector.py (+498/-66)"
+  ],
+  "files_in_commit": 2,
+  "touches_test": true
+ },
+ {
+  "id": "llama.cpp@ebc10770ac",
+  "date": "2026-06-12",
+  "title": "server : fix reasoning budget WebUI precedence over model.ini (#24517)",
+  "body": "When reasoning-budget is set in model.ini, the per-request\nthinking_budget_tokens from the WebUI was ignored because the\nmodel.ini value took unconditional precedence.\n\nSwap the precedence so the WebUI per-request value is checked\nfirst, with the model.ini value serving as a fallback default.\n\nAssisted-by: pi:llama.cpp/Qwen3.6-27B",
+  "source_files": [
+   "tools/server/server-common.cpp (+3/-3)"
+  ],
+  "files_in_commit": 1,
+  "touches_test": false
+ },
+ {
+  "id": "sglang@21e6c98ccb",
+  "date": "2026-09-18",
+  "title": "Fix corrupted chat prompts on mistral_common tokenizers (tool_choice auto never fires) (#39773)",
+  "body": "Co-authored-by: Xinyuan Tong <xinyuantong.cs@gmail.com>",
+  "source_files": [
+   "python/sglang/srt/entrypoints/openai/serving_chat.py (+92/-41)"
+  ],
+  "files_in_commit": 3,
+  "touches_test": true
+ },
+ {
+  "id": "vllm@39e33db7f3",
+  "date": "2026-09-18",
+  "title": "[Frontend] Fix the parsing of missing `string=` in DeepSeek V4 (#56271)",
+  "body": "Co-authored-by: Claude Opus 5 <noreply@anthropic.com>\nCo-authored-by: Bugen Zhao <i@bugenzhao.com>\nSigned-off-by: lazymio <mio@lazym.io>",
+  "source_files": [
+   "rust/src/parser/src/tool/deepseek_dsml/deepseek_v32.rs (+28/-0)",
+   "rust/src/parser/src/tool/deepseek_dsml/deepseek_v4.rs (+23/-0)",
+   "rust/src/parser/src/tool/deepseek_dsml/deepseek_v41/tests.rs (+22/-0)",
+   "rust/src/parser/src/tool/deepseek_dsml/mod.rs (+7/-4)",
+   "vllm/parser/deepseek_v4.py (+20/-12)",
+   "vllm/parser/deepseek_v41.py (+2/-13)"
+  ],
+  "files_in_commit": 8,
+  "touches_test": true
+ },
+ {
+  "id": "vllm@7ef5873752",
+  "date": "2026-01-23",
+  "title": "[CI] Fix mypy for `vllm/v1/structured_output` (#32722)",
+  "body": "Signed-off-by: yewentao256 <zhyanwentao@126.com>",
+  "source_files": [
+   "vllm/reasoning/abs_reasoning_parsers.py (+2/-2)",
+   "vllm/reasoning/basic_parsers.py (+2/-2)",
+   "vllm/reasoning/deepseek_v3_reasoning_parser.py (+1/-1)",
+   "vllm/reasoning/gptoss_reasoning_parser.py (+1/-1)",
+   "vllm/reasoning/holo2_reasoning_parser.py (+1/-1)",
+   "vllm/reasoning/hunyuan_a13b_reasoning_parser.py (+1/-1)",
+   "vllm/reasoning/identity_reasoning_parser.py (+2/-2)",
+   "vllm/reasoning/minimax_m2_reasoning_parser.py (+1/-1)",
+   "vllm/reasoning/mistral_reasoning_parser.py (+2/-1)",
+   "vllm/reasoning/olmo3_reasoning_parser.py (+1/-1)",
+   "vllm/reasoning/step3_reasoning_parser.py (+2/-2)"
+  ],
+  "files_in_commit": 18,
+  "touches_test": false
+ },
+ {
+  "id": "sglang@5ab3d90b81",
+  "date": "2026-07-20",
+  "title": "Fix dropped Inkling reasoning at stream end (#31787)",
+  "body": "",
+  "source_files": [
+   "python/sglang/srt/parser/reasoning_parser.py (+14/-0)"
+  ],
+  "files_in_commit": 2,
+  "touches_test": true
+ },
+ {
+  "id": "ollama@69ed0c2729",
+  "date": "2026-03-27",
+  "title": "parsers: qwen3.5 streaming tool-call parsing and add regression test (#15098)",
+  "body": "",
+  "source_files": [
+   "model/parsers/qwen35.go (+1/-1)"
+  ],
+  "files_in_commit": 2,
+  "touches_test": true
+ },
+ {
+  "id": "llama.cpp@1945793e00",
+  "date": "2026-11-09",
+  "title": "server : fix response_format json_schema when schema is not nested in the json_schema wrapper (#28697)",
+  "body": "* server : accept top-level schema in response_format with type json_schema\n\nThe OpenAI-compatible chat completions endpoint only applied the schema\nwhen it was nested inside response_format.json_schema.schema. When the\nschema was provided directly as response_format.schema (as documented in\nthe server README, and used by some clients), it was silently ignored\nand generation ran unconstrained.\n\nAlso mention json_schema in the error message for invalid response_format\ntypes, document the OpenAI wrapper form in the README, and add a test\ncase for the top-level schema form.\n\nFixes #10732\n\n* server : let the json_schema wrapper take precedence by presence\n\nPick the schema source based on whether response_format has a\njson_schema key, instead of falling back when the parsed wrapper schema\nis empty. An empty schema {} is valid (any JSON value), so the old check\nlet a top-level schema override an explicit {} in the wrapper. Use\njson_value() for the top-level schema too, like the rest of the\nfunction, and add tests for the precedence.\n\n---------\n\nCo-authored-by: linsen <251731047+linsen458-spec@users.noreply.github.com>",
+  "source_files": [
+   "tools/server/server-common.cpp (+7/-3)"
+  ],
+  "files_in_commit": 3,
+  "touches_test": true
+ },
+ {
+  "id": "ollama@be7de10c41",
+  "date": "2026-05-31",
+  "title": "llama: handle Gemma 4 and LFM2 BOS override in llama server (#16367)",
+  "body": "",
+  "source_files": [
+   "model/renderers/cogito.go (+1/-1)"
+  ],
+  "files_in_commit": 4,
+  "touches_test": true
+ },
+ {
+  "id": "vllm@cc8a41f328",
+  "date": "2026-10-20",
+  "title": "[MyPy][4/N] Fix mypy errors in medium-hard tests/ dirs (#55485)",
+  "body": "Signed-off-by: Satvik Shrivas <44926681+theSatvik@users.noreply.github.com>\nSigned-off-by: Harry Mellor <19981378+hmellor@users.noreply.github.com>\nCo-authored-by: Claude Fable 5 <noreply@anthropic.com>\nCo-authored-by: Harry Mellor <19981378+hmellor@users.noreply.github.com>",
+  "source_files": [
+   "vllm/renderers/params.py (+17/-3)"
+  ],
+  "files_in_commit": 96,
+  "touches_test": true
+ },
+ {
+  "id": "vllm@9c8e90eb26",
+  "date": "2026-08-25",
+  "title": "[Bugfix] Handle parenthesized Gemma4 tool calls (#53657)",
+  "body": "Signed-off-by: Taneem Ibrahim <taneem.ibrahim@gmail.com>",
+  "source_files": [
+   "vllm/parser/gemma4.py (+10/-1)"
+  ],
+  "files_in_commit": 1,
+  "touches_test": false
+ },
+ {
+  "id": "llama.cpp@d3936498a3",
+  "date": "2026-03-16",
+  "title": "common : fix iterator::end() dereference (#20445)",
+  "body": "",
+  "source_files": [
+   "common/regex-partial.cpp (+1/-1)"
+  ],
+  "files_in_commit": 1,
+  "touches_test": false
+ },
+ {
+  "id": "vllm@d0cd736caa",
+  "date": "2026-03-09",
+  "title": "[Bugfix] Fix `RuntimeError: Already borrowed` that degrades VLM serving throughput under concurrent load. (#36557)",
+  "body": "Signed-off-by: hallerite <hallerite@users.noreply.github.com>\nSigned-off-by: hallerite <git@hallerite.com>\nCo-authored-by: Cyrus Leung <tlleungac@connect.ust.hk>",
+  "source_files": [
+   "vllm/renderers/base.py (+9/-1)"
+  ],
+  "files_in_commit": 1,
+  "touches_test": false
+ },
+ {
+  "id": "vllm@bb1438a93f",
+  "date": "2026-10-14",
+  "title": "[CI] Fix Unlimited-OCR loading after upstream `model_type` rename (#61590)",
+  "body": "Signed-off-by: Artem Perevedentsev <aperevedents@nvidia.com>",
+  "source_files": [
+   "vllm/transformers_utils/chat_templates/registry.py (+1/-0)"
+  ],
+  "files_in_commit": 3,
+  "touches_test": false
+ },
+ {
+  "id": "vllm@cfa9f96f5e",
+  "date": "2026-10-31",
+  "title": "[Bugfix][Tool Parser] Preserve whitespace in HYV4 argument names (#61542)",
+  "body": "Signed-off-by: Vegetog <110553275+Vegetog@users.noreply.github.com>\nCo-authored-by: Flora Feng <4florafeng@gmail.com>",
+  "source_files": [
+   "vllm/tool_parsers/hy_v4_tool_parser.py (+2/-4)"
+  ],
+  "files_in_commit": 3,
+  "touches_test": true
+ },
+ {
+  "id": "sglang@2667c857a7",
+  "date": "2025-12-31",
+  "title": "Fix DeepSeekV31's structural tag trigger (#13394)",
+  "body": "",
+  "source_files": [
+   "python/sglang/srt/function_call/deepseekv31_detector.py (+1/-1)"
+  ],
+  "files_in_commit": 1,
+  "touches_test": false
+ },
+ {
+  "id": "vllm@0cd6f767e3",
+  "date": "2026-07-04",
+  "title": "[Bugfix][Frontend][gpt-oss] Recover raw tail when Harmony parser ends non-terminal (#47379)",
+  "body": "",
+  "source_files": [
+   "vllm/entrypoints/openai/responses/context.py (+6/-6)",
+   "vllm/parser/harmony.py (+47/-30)"
+  ],
+  "files_in_commit": 4,
+  "touches_test": true
+ },
+ {
+  "id": "ollama@e3731fb160",
+  "date": "2025-12-15",
+  "title": "renderers: add olmo3.1 and olmo3 fixes (#13447)",
+  "body": "",
+  "source_files": [
+   "model/renderers/olmo3.go (+13/-6)",
+   "model/renderers/olmo3_think.go (+32/-78)",
+   "model/renderers/renderer.go (+10/-2)"
+  ],
+  "files_in_commit": 5,
+  "touches_test": true
+ },
+ {
+  "id": "sglang@4ba697002f",
+  "date": "2026-11-19",
+  "title": "[Fix] [NPU] diffusion: Clean up warnings (#44329)",
+  "body": "Co-authored-by: Mick Qian <mickqian@users.noreply.github.com>",
+  "source_files": [
+   "python/sglang/srt/entrypoints/openai/responses_tools/beam.py (+17/-6)"
+  ],
+  "files_in_commit": 15,
+  "touches_test": true
+ },
+ {
+  "id": "sglang@4885f8b9c1",
+  "date": "2025-12-11",
+  "title": "fix: handle Jinja2 template errors as client errors in OpenAIServingChat (#14748)",
+  "body": "Signed-off-by: Xinyuan Tong <xinyuantong.cs@gmail.com>",
+  "source_files": [
+   "python/sglang/srt/entrypoints/openai/serving_chat.py (+22/-16)"
+  ],
+  "files_in_commit": 1,
+  "touches_test": false
+ },
+ {
+  "id": "llama.cpp@5208e2d5ba",
+  "date": "2026-04-02",
+  "title": "fix: gemma 4 template (#21326)",
+  "body": "",
+  "source_files": [
+   "common/chat-auto-parser-generator.cpp (+116/-7)",
+   "common/chat-auto-parser.h (+3/-1)",
+   "common/chat-diff-analyzer.cpp (+2/-1)",
+   "common/chat-peg-parser.cpp (+87/-1)",
+   "common/chat-peg-parser.h (+10/-1)",
+   "common/chat.cpp (+16/-4)",
+   "common/chat.h (+1/-0)",
+   "models/templates/gemma4.jinja (+266/-0)"
+  ],
+  "files_in_commit": 9,
+  "touches_test": true
+ },
+ {
+  "id": "ollama@98acec40ae",
+  "date": "2026-09-14",
+  "title": "create: add server-side MLX imports and drop GGUF conversion (#14969)",
+  "body": "* create: add server-side MLX imports and drop GGUF conversion\n\nSupport safetensors imports through the MLX create pipeline both locally and on the server, including remote upload/staging, draft layer handling, cancellation propagation, transfer limits, and shared manifest/blob writing.\n\nLimit GGUF create to wrapping existing GGUF inputs into Ollama manifests. Remove the in-tree safetensors-to-GGUF converter, server quantization path, and converter-only dependencies so GGUF conversion and quantization stay in llama.cpp tooling.\n\nKeep the MLX path focused on supported safetensors model creation with validation before MLX work, and expose that flow without the --experimental CLI gate.\n\n* address comments\n\n* add client side gguf create fast path\n\n* address comments\n\n* rebase adjustments",
+  "source_files": [
+   "thinking/template.go (+15/-0)"
+  ],
+  "files_in_commit": 187,
+  "touches_test": true
+ },
+ {
+  "id": "vllm@1846120b2b",
+  "date": "2026-11-18",
+  "title": "[Bugfix] ParserEngine: scan for the tool name incrementally while streaming (#67156)",
+  "body": "Signed-off-by: LeizhenZhang <zhangleizhen645@gmail.com>\nCo-authored-by: Flora Feng <4florafeng@gmail.com>",
+  "source_files": [
+   "vllm/parser/engine/parser_engine.py (+28/-6)"
+  ],
+  "files_in_commit": 2,
+  "touches_test": true
+ },
+ {
+  "id": "vllm@e0301afb2a",
+  "date": "2026-09-16",
+  "title": "[Bugfix][Responses] Clean up MCP tool sessions once before closing them (#56988)",
+  "body": "Signed-off-by: 子华 <huaxi.shx@alibaba-inc.com>\nCo-authored-by: Codex <noreply@openai.com>",
+  "source_files": [
+   "vllm/entrypoints/openai/responses/context.py (+7/-1)"
+  ],
+  "files_in_commit": 2,
+  "touches_test": true
+ },
+ {
+  "id": "vllm@187a0eb98a",
+  "date": "2026-10-10",
+  "title": "[Bugfix][Frontend] Forward --enable-log-outputs to the Anthropic handler (#60982)",
+  "body": "Signed-off-by: Yufeng He <40085740+he-yufeng@users.noreply.github.com>",
+  "source_files": [
+   "vllm/entrypoints/anthropic/serving.py (+4/-0)"
+  ],
+  "files_in_commit": 2,
+  "touches_test": false
+ },
+ {
+  "id": "sglang@2417313dfa",
+  "date": "2026-11-22",
+  "title": "[Fix] openai: Decide byte-level BPE from a fast tokenizer's declared decoder (#49982)",
+  "body": "Co-authored-by: Xinyuan Tong <xinyuantong.cs@gmail.com>",
+  "source_files": [
+   "python/sglang/srt/entrypoints/openai/utils.py (+32/-13)"
+  ],
+  "files_in_commit": 7,
+  "touches_test": true
+ },
+ {
+  "id": "vllm@0755e69e75",
+  "date": "2026-09-29",
+  "title": "[Bugfix][Responses API] Preserve built-in tool output call IDs (#55596)",
+  "body": "Signed-off-by: CorgiBoyG <111257566+CorgiBoyG@users.noreply.github.com>\nCo-authored-by: Flora Feng <4florafeng@gmail.com>",
+  "source_files": [
+   "vllm/entrypoints/openai/responses/context.py (+13/-8)"
+  ],
+  "files_in_commit": 3,
+  "touches_test": true
+ },
+ {
+  "id": "llama.cpp@d6e1556499",
+  "date": "2026-03-09",
+  "title": "server : fix off-by-1 in server_tokens::size_up_to_pos() (#20279)",
+  "body": "* server : fix off-by-1 in server_tokens::size_up_to_pos()\n\n* cont : fix typo [no ci]",
+  "source_files": [
+   "tools/server/server-common.cpp (+2/-2)",
+   "tools/server/server-common.h (+1/-1)",
+   "tools/server/server-context.cpp (+4/-4)"
+  ],
+  "files_in_commit": 3,
+  "touches_test": false
+ },
+ {
+  "id": "vllm@9957f74617",
+  "date": "2026-10-29",
+  "title": "[Bugfix] Add chat template fallback for OpenVLA (#64362)",
+  "body": "Signed-off-by: Zohaib Moti <zohaib.moti@amd.com>",
+  "source_files": [
+   "vllm/transformers_utils/chat_templates/registry.py (+1/-0)",
+   "vllm/transformers_utils/chat_templates/template_openvla.jinja (+19/-0)"
+  ],
+  "files_in_commit": 4,
+  "touches_test": true
+ },
+ {
+  "id": "vllm@9c884faa95",
+  "date": "2025-12-29",
+  "title": "[Bugfix] Preserve tool call id/type/name in streaming finish chunk (#31438)",
+  "body": "Signed-off-by: amittell <mittell@me.com>\nSigned-off-by: Alex Mittell <mittell@me.com>",
+  "source_files": [
+   "vllm/entrypoints/openai/serving_chat.py (+31/-9)"
+  ],
+  "files_in_commit": 2,
+  "touches_test": true
+ },
+ {
+  "id": "vllm@9e25706560",
+  "date": "2026-09-10",
+  "title": "[Bugfix] Tolerate misspelled DSML tool_calls wrapper (#56141)",
+  "body": "Signed-off-by: sfeng33 <4florafeng@gmail.com>",
+  "source_files": [
+   "vllm/parser/deepseek_v4.py (+7/-1)",
+   "vllm/parser/engine/incremental_lexer.py (+6/-2)",
+   "vllm/parser/engine/parser_engine.py (+2/-2)",
+   "vllm/parser/engine/parser_engine_config.py (+19/-2)",
+   "vllm/parser/engine/streaming_parser_engine.py (+1/-1)"
+  ],
+  "files_in_commit": 9,
+  "touches_test": true
+ },
+ {
+  "id": "vllm@5fee0a872d",
+  "date": "2026-08-13",
+  "title": "chore: Upstream Cohere parser fixes + tests (#51998)",
+  "body": "Signed-off-by: Jason Ozuzu <jasonozuzu@cohere.com>",
+  "source_files": [
+   "vllm/reasoning/cohere_command_reasoning_parser.py (+9/-5)",
+   "vllm/renderers/cohere.py (+1/-1)",
+   "vllm/tool_parsers/cohere_command_tool_parser.py (+5/-5)"
+  ],
+  "files_in_commit": 10,
+  "touches_test": true
+ },
+ {
+  "id": "vllm@967572dd5f",
+  "date": "2026-02-26",
+  "title": "fix(reasoning): Qwen3ReasoningParser returns truncated output as reasoning (#35230)",
+  "body": "Signed-off-by: stakeswky <stakeswky@users.noreply.github.com>\nCo-authored-by: stakeswky <stakeswky@users.noreply.github.com>",
+  "source_files": [
+   "vllm/reasoning/qwen3_reasoning_parser.py (+20/-5)"
+  ],
+  "files_in_commit": 2,
+  "touches_test": true
+ },
+ {
+  "id": "llama.cpp@0754b7b6fe",
+  "date": "2026-05-02",
+  "title": "server : avoid checkpoint data host copies (#22558)",
+  "body": "* server : avoid checkpoint data host copies\n\n* llama : refactor llama_io_read_i",
+  "source_files": [
+   "tools/server/server-context.cpp (+14/-12)"
+  ],
+  "files_in_commit": 6,
+  "touches_test": false
+ },
+ {
+  "id": "vllm@fcf4750466",
+  "date": "2026-09-30",
+  "title": "[Bugfix][Frontend] Constrain forced named tool choice with empty parameters to a JSON object (#45290)",
+  "body": "Signed-off-by: Ting Sun <suntcrick@gmail.com>\nCo-authored-by: Flora Feng <4florafeng@gmail.com>",
+  "source_files": [
+   "vllm/tool_parsers/utils.py (+8/-4)"
+  ],
+  "files_in_commit": 2,
+  "touches_test": true
+ },
+ {
+  "id": "vllm@63cc8a55a9",
+  "date": "2026-05-13",
+  "title": "fix(tool-parser): preserve \"none\"/\"nil\" strings as valid enum values in minimax_m2 (#39599)",
+  "body": "Signed-off-by: Yiyang Liu <yiyangliu@microsoft.com>\nSigned-off-by: Yiyang Liu <37043548+ianliuy@users.noreply.github.com>\nSigned-off-by: sfeng33 <4florafeng@gmail.com>\nCo-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>\nCo-authored-by: sfeng33 <4florafeng@gmail.com>\nCo-authored-by: Roger Wang <hey@rogerw.io>",
+  "source_files": [
+   "vllm/tool_parsers/minimax_m2_tool_parser.py (+7/-6)"
+  ],
+  "files_in_commit": 2,
+  "touches_test": true
+ },
+ {
+  "id": "ollama@ac83ac20c4",
+  "date": "2026-03-27",
+  "title": "anthropic: fix KV cache reuse degraded by tool call argument reordering",
+  "body": "Use typed structs for tool call arguments instead of map[string]any to\npreserve JSON key order, which Go maps do not guarantee.",
+  "source_files": [
+   "anthropic/anthropic.go (+170/-203)",
+   "middleware/anthropic.go (+10/-3)",
+   "model/parsers/qwen3.go (+3/-7)"
+  ],
+  "files_in_commit": 5,
+  "touches_test": true
+ },
+ {
+  "id": "vllm@eab6a8b276",
+  "date": "2026-11-03",
+  "title": "[Bugfix][Mistral] Carry token ids in stream state for byte-fallback tokens (#64743)",
+  "body": "Signed-off-by: cjackal <44624812+cjackal@users.noreply.github.com>\nCo-authored-by: Flora Feng <4florafeng@gmail.com>",
+  "source_files": [
+   "vllm/renderers/online_derenderer.py (+37/-13)"
+  ],
+  "files_in_commit": 4,
+  "touches_test": true
+ },
+ {
+  "id": "ollama@b2137a1435",
+  "date": "2026-10-26",
+  "title": "Fix kimi cli tool-only assistant turns (#19312)",
+  "body": "* Fix kimi cli\n\n* just interpret [] same as empty string actually\n\n* dont gate on role",
+  "source_files": [
+   "openai/openai.go (+5/-1)"
+  ],
+  "files_in_commit": 2,
+  "touches_test": true
+ },
+ {
+  "id": "llama.cpp@203b5f404c",
+  "date": "2026-11-10",
+  "title": "server: fix output lang for realtime api (#31982)",
+  "body": "",
+  "source_files": [
+   "common/chat.cpp (+35/-6)",
+   "common/chat.h (+4/-0)",
+   "tools/server/server-context.cpp (+5/-3)",
+   "tools/server/server-realtime.cpp (+48/-4)",
+   "tools/server/server-realtime.h (+2/-2)",
+   "tools/server/server-task.h (+2/-0)"
+  ],
+  "files_in_commit": 7,
+  "touches_test": false
+ },
+ {
+  "id": "vllm@9824159d94",
+  "date": "2026-10-08",
+  "title": "[Bugfix] Fix InternLM2 tool parser dropping characters from streamed arguments (#60709)",
+  "body": "Signed-off-by: Vadim Gimpelson <vadim.gimpelson@gmail.com>\nCo-authored-by: Claude <noreply@anthropic.com>\nCo-authored-by: Flora Feng <4florafeng@gmail.com>",
+  "source_files": [
+   "vllm/tool_parsers/internlm2_tool_parser.py (+12/-5)"
+  ],
+  "files_in_commit": 2,
+  "touches_test": true
+ },
+ {
+  "id": "ollama@82848a7806",
+  "date": "2026-03-03",
+  "title": "model: fix renderer and parser for qwen3.5 (#14605)",
+  "body": "",
+  "source_files": [
+   "model/parsers/parsers.go (+1/-1)",
+   "model/parsers/qwen35.go (+238/-0)",
+   "model/renderers/qwen35.go (+194/-0)",
+   "model/renderers/renderer.go (+1/-1)"
+  ],
+  "files_in_commit": 6,
+  "touches_test": true
+ },
+ {
+  "id": "vllm@358bfd315c",
+  "date": "2025-12-30",
+  "title": "fix: update kimi k2 tool parser logic (#31207)",
+  "body": "Signed-off-by: wangln19 <wanglinian@dev.wanglinian.msh-dev.svc.cluster.local>\nSigned-off-by: Wang Linian <wanglinian@stu.pku.edu.cn>\nCo-authored-by: wangln19 <wanglinian@dev.wanglinian.msh-dev.svc.cluster.local>\nCo-authored-by: Chauncey <chaunceyjiang@gmail.com>",
+  "source_files": [
+   "vllm/tool_parsers/kimi_k2_tool_parser.py (+19/-11)"
+  ],
+  "files_in_commit": 2,
+  "touches_test": true
+ },
+ {
+  "id": "llama.cpp@8a832e4bf3",
+  "date": "2026-08-20",
+  "title": "server : fix --docker-repo being treated as router mode (#27416)",
+  "body": "",
+  "source_files": [
+   "tools/server/server.cpp (+2/-1)"
+  ],
+  "files_in_commit": 1,
+  "touches_test": false
+ },
+ {
+  "id": "vllm@19a4d66a0b",
+  "date": "2026-09-29",
+  "title": "[Bugfix] Avoid JSON constraints for native tool parsers (#47512)",
+  "body": "Signed-off-by: Flora Feng <4florafeng@gmail.com>\nCo-authored-by: Flora Feng <4florafeng@gmail.com>",
+  "source_files": [
+   "vllm/tool_parsers/abstract_tool_parser.py (+7/-0)"
+  ],
+  "files_in_commit": 2,
+  "touches_test": true
+ }
+]

@@ -1,0 +1,290 @@
+{
+ "Qwen3-8B/hermes|00_baseline": [
+  "OK",
+  ""
+ ],
+ "Qwen3-8B/hermes|01_text_plus_toolcall": [
+  "OK",
+  ""
+ ],
+ "Qwen3-8B/hermes|02_parallel_calls": [
+  "OK",
+  ""
+ ],
+ "Qwen3-8B/hermes|03_reasoning_content": [
+  "OK",
+  ""
+ ],
+ "Qwen3-8B/hermes|04_reasoning_field": [
+  "OK",
+  ""
+ ],
+ "Qwen3-8B/hermes|05_content_none": [
+  "OK",
+  ""
+ ],
+ "Qwen3-8B/hermes|06_args_json_string": [
+  "OK",
+  ""
+ ],
+ "Qwen3-8B/hermes|07_tool_content_parts": [
+  "OK",
+  ""
+ ],
+ "Qwen3-8B/hermes|10_system_mid": [
+  "OK",
+  ""
+ ],
+ "Qwen3-8B/hermes|11_two_system": [
+  "OK",
+  ""
+ ],
+ "Qwen3-8B/hermes|12_developer_role": [
+  "OK",
+  ""
+ ],
+ "Qwen3-8B/hermes|13_consecutive_user": [
+  "OK",
+  ""
+ ],
+ "Qwen3-8B/hermes|14_consecutive_assistant": [
+  "OK",
+  ""
+ ],
+ "Qwen3-8B/hermes|15_orphan_tool_result": [
+  "OK",
+  ""
+ ],
+ "Qwen3-8B/hermes|16_dangling_tool_call": [
+  "OK",
+  ""
+ ],
+ "Qwen3-8B/hermes|17_starts_with_assistant": [
+  "OK",
+  ""
+ ],
+ "Qwen3-8B/hermes|18_starts_with_tool": [
+  "OK",
+  ""
+ ],
+ "Qwen3-8B/hermes|19_no_user_at_all": [
+  "OK",
+  ""
+ ],
+ "Qwen3-8B/hermes|20_tool_then_user": [
+  "OK",
+  ""
+ ],
+ "Qwen3-8B/hermes|21_ends_with_assistant": [
+  "OK",
+  ""
+ ],
+ "Qwen3-8B/hermes|22_partial_parallel": [
+  "OK",
+  ""
+ ],
+ "Qwen3-8B/hermes|23_reordered_results": [
+  "OK",
+  ""
+ ],
+ "Qwen3-8B/hermes|24_long_tool_id": [
+  "OK",
+  ""
+ ],
+ "Qwen3-8B/hermes|25_empty_assistant": [
+  "OK",
+  ""
+ ],
+ "Llama-3.3/llama3_json|00_baseline": [
+  "OK",
+  ""
+ ],
+ "Llama-3.3/llama3_json|01_text_plus_toolcall": [
+  "DROP",
+  "pre"
+ ],
+ "Llama-3.3/llama3_json|02_parallel_calls": [
+  "REJECT 400",
+  "This model only supports single tool-calls at once!"
+ ],
+ "Llama-3.3/llama3_json|03_reasoning_content": [
+  "DROP",
+  "r1"
+ ],
+ "Llama-3.3/llama3_json|04_reasoning_field": [
+  "DROP",
+  "r1"
+ ],
+ "Llama-3.3/llama3_json|05_content_none": [
+  "OK",
+  ""
+ ],
+ "Llama-3.3/llama3_json|06_args_json_string": [
+  "OK",
+  ""
+ ],
+ "Llama-3.3/llama3_json|07_tool_content_parts": [
+  "OK",
+  ""
+ ],
+ "Llama-3.3/llama3_json|10_system_mid": [
+  "OK",
+  ""
+ ],
+ "Llama-3.3/llama3_json|11_two_system": [
+  "OK",
+  ""
+ ],
+ "Llama-3.3/llama3_json|12_developer_role": [
+  "OK",
+  ""
+ ],
+ "Llama-3.3/llama3_json|13_consecutive_user": [
+  "OK",
+  ""
+ ],
+ "Llama-3.3/llama3_json|14_consecutive_assistant": [
+  "OK",
+  ""
+ ],
+ "Llama-3.3/llama3_json|15_orphan_tool_result": [
+  "OK",
+  ""
+ ],
+ "Llama-3.3/llama3_json|16_dangling_tool_call": [
+  "OK",
+  ""
+ ],
+ "Llama-3.3/llama3_json|17_starts_with_assistant": [
+  "OK",
+  ""
+ ],
+ "Llama-3.3/llama3_json|18_starts_with_tool": [
+  "OK",
+  ""
+ ],
+ "Llama-3.3/llama3_json|19_no_user_at_all": [
+  "OK",
+  ""
+ ],
+ "Llama-3.3/llama3_json|20_tool_then_user": [
+  "OK",
+  ""
+ ],
+ "Llama-3.3/llama3_json|21_ends_with_assistant": [
+  "OK",
+  ""
+ ],
+ "Llama-3.3/llama3_json|22_partial_parallel": [
+  "REJECT 400",
+  "This model only supports single tool-calls at once!"
+ ],
+ "Llama-3.3/llama3_json|23_reordered_results": [
+  "REJECT 400",
+  "This model only supports single tool-calls at once!"
+ ],
+ "Llama-3.3/llama3_json|24_long_tool_id": [
+  "OK",
+  ""
+ ],
+ "Llama-3.3/llama3_json|25_empty_assistant": [
+  "OK",
+  ""
+ ],
+ "gemma-4/gemma4|00_baseline": [
+  "OK",
+  ""
+ ],
+ "gemma-4/gemma4|01_text_plus_toolcall": [
+  "OK",
+  ""
+ ],
+ "gemma-4/gemma4|02_parallel_calls": [
+  "OK",
+  ""
+ ],
+ "gemma-4/gemma4|03_reasoning_content": [
+  "OK",
+  ""
+ ],
+ "gemma-4/gemma4|04_reasoning_field": [
+  "OK",
+  ""
+ ],
+ "gemma-4/gemma4|05_content_none": [
+  "OK",
+  ""
+ ],
+ "gemma-4/gemma4|06_args_json_string": [
+  "OK",
+  ""
+ ],
+ "gemma-4/gemma4|07_tool_content_parts": [
+  "OK",
+  ""
+ ],
+ "gemma-4/gemma4|10_system_mid": [
+  "OK",
+  ""
+ ],
+ "gemma-4/gemma4|11_two_system": [
+  "OK",
+  ""
+ ],
+ "gemma-4/gemma4|12_developer_role": [
+  "OK",
+  ""
+ ],
+ "gemma-4/gemma4|13_consecutive_user": [
+  "OK",
+  ""
+ ],
+ "gemma-4/gemma4|14_consecutive_assistant": [
+  "OK",
+  ""
+ ],
+ "gemma-4/gemma4|15_orphan_tool_result": [
+  "DROP",
+  "t1"
+ ],
+ "gemma-4/gemma4|16_dangling_tool_call": [
+  "OK",
+  ""
+ ],
+ "gemma-4/gemma4|17_starts_with_assistant": [
+  "OK",
+  ""
+ ],
+ "gemma-4/gemma4|18_starts_with_tool": [
+  "DROP",
+  "t1"
+ ],
+ "gemma-4/gemma4|19_no_user_at_all": [
+  "OK",
+  ""
+ ],
+ "gemma-4/gemma4|20_tool_then_user": [
+  "OK",
+  ""
+ ],
+ "gemma-4/gemma4|21_ends_with_assistant": [
+  "OK",
+  ""
+ ],
+ "gemma-4/gemma4|22_partial_parallel": [
+  "OK",
+  ""
+ ],
+ "gemma-4/gemma4|23_reordered_results": [
+  "OK",
+  ""
+ ],
+ "gemma-4/gemma4|24_long_tool_id": [
+  "OK",
+  ""
+ ],
+ "gemma-4/gemma4|25_empty_assistant": [
+  "OK",
+  ""
+ ]
+}

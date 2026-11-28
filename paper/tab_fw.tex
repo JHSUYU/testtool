@@ -1,0 +1,29 @@
+\setlength{\tabcolsep}{1.5pt}
+\begin{tabular}{@{}lp{0.25\textwidth}ccccccccccccccccccccccccccc@{}}
+\toprule
+Inv. & Mechanism & LG & OA & PA & AG & LI & ST & HS & AN & ADK & SM & SK & MAF & CM & CR & GT & LR & AS & LC & A2 & QA & A0 & AR & PR & VA & OJ & LJ & ON \\
+\midrule
+\inv{log} & a reasoning-only model turn disappears from the stored history & 4$^\ddagger$ & 4$^\ddagger$ & 2$^\ddagger$ & 4$^\ddagger$ & 4$^\ddagger$ & 4$^\ddagger$ & 4$^\ddagger$ & 4$^\ddagger$ &  &  & 4$^\ddagger$ & 4$^\ddagger$ & 4$^\ddagger$ & 4$^\ddagger$ &  & 4$^\ddagger$ & 4$^\ddagger$ &  & 4$^\ddagger$ &  & 4$^\ddagger$ &  &  &  & 2$^\ddagger$ & 4$^\ddagger$ & 4$^\ddagger$ \\
+ & reasoning is not sent back within a tool loop & 8$^\ddagger$ & 4$^\ddagger$ &  & 4$^\ddagger$ & 4$^\ddagger$ & 4$^\ddagger$ & 4$^\ddagger$ & 4$^\ddagger$ &  &  & 4$^\ddagger$ & 4$^\ddagger$ & 4$^\ddagger$ & 4$^\ddagger$ &  & 4$^\ddagger$ & 4$^\ddagger$ &  & 4$^\ddagger$ &  & 4$^\ddagger$ &  &  &  &  & 4$^\ddagger$ & 4$^\ddagger$ \\
+ & stored history is not the log of the server's answers (tool-calls-changed) &  &  &  &  &  & 11$^\dagger$ &  &  & 10$^\dagger$ &  &  &  &  &  &  & 2$^\dagger$ &  &  &  &  &  &  &  &  &  &  &  \\
+ & cut-off tool-call arguments are replaced in the history that is sent back (the call is not run) &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  & 7 &  & 9 &  &  &  \\
+ & stored history is not the log of the server's answers (assistant-turn-missing) &  &  &  &  &  &  & 7$^\dagger$ &  &  &  &  &  & 3 &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
+ & text that the model wrote next to a tool call is dropped from the history &  &  &  &  &  &  &  &  &  &  & 8 &  &  & 9 &  &  &  &  &  &  &  &  &  &  &  &  &  \\
+ & tool calls without results stay in the stored history after a failure & 11$^\dagger$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  & 10 &  &  &  &  &  &  &  &  &  &  &  \\
+ & tool-call ids are replaced before the history is sent back & 4$^\dagger$ &  &  &  &  &  &  & 11$^\dagger$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
+ & a streamed assistant turn with text and tool calls is replayed as several messages &  &  &  &  &  &  &  &  &  &  &  & 5 &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
+ & a system message is inserted in the middle of the conversation &  &  & 8$^\dagger$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
+ & earlier tool rounds are sent in a different order than they happened &  &  &  &  &  &  &  &  &  &  &  &  & 11 &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
+ & stored history is not the log of the server's answers (assistant-turn-extra) &  &  &  &  &  & 10$^\dagger$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
+ & tool results are sent without the id of their call &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  & 3 &  &  &  &  &  &  &  \\
+ & tool-call arguments in history differ from what the server returned &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  & 11 &  &  &  &  &  &  &  &  &  &  &  \\
+\inv{closure} & own output is not reproduced in the next prompt (re-spelled) &  &  &  &  &  &  &  &  & 6$^\dagger$ &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
+\inv{act} & runs the tool calls of a response that was cut by the token limit & 3 & 3$^\dagger$ & 3 & 3 & 3 &  & 3 & 3 & 3 & 3 & 3$^\dagger$ & 3 & 3 & 3 & 3 & 3$^\dagger$ & 3$^\dagger$ & 3 & 3 &  & 3 &  & 3 &  & 3$^\dagger$ & 3 &  \\
+ & completes cut-off tool-call arguments itself and runs the tool & 9 &  &  &  & 9 &  &  &  &  & 5 &  &  &  &  &  &  & 9 &  &  &  &  &  &  &  &  & 9 &  \\
+\inv{delegate} & agent-as-tool hands a failed helper run (cut off, or empty) to the lead as an ordinary result &  & 11 &  & 11 &  & 11 & 11 & 11 & 11 &  & 10 & 11 &  & 11 & 11 & 11 &  &  & 11 &  &  &  & 11 &  & 11 &  &  \\
+ & delegation loses the task &  &  &  &  &  & 10 &  &  &  & 5 &  &  &  & 10 &  & 10$^\dagger$ &  &  &  &  &  &  &  &  &  &  &  \\
+\inv{end} & cut-off tool-call markup is returned as the final answer & 11 & 5 & 11$^\dagger$ & 6 & 11 &  & 8$^\dagger$ & 6 &  &  &  &  & 4 & 5 & 6 & 6 & 11 & 11 &  &  & 11 & 11$^\dagger$ & 2$^\dagger$ &  & 5 & 11 &  \\
+ & an extra model call after an empty model turn &  &  & 8$^\dagger$ &  &  &  & 8$^\dagger$ &  &  & 9$^\dagger$ &  &  &  & 8$^\dagger$ &  & 11$^\dagger$ & 2$^\dagger$ &  &  & 3 &  &  &  &  & 8$^\dagger$ &  &  \\
+ & after a failed turn, later turns of the session keep failing in the client &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  & 7 &  &  &  &  &  &  &  &  \\
+\bottomrule
+\end{tabular}

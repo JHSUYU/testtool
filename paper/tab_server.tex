@@ -1,0 +1,18 @@
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lp{0.47\columnwidth}rll@{}}
+\toprule
+Owner & Mechanism & \# & Dial. & Class \\
+\midrule
+format & own turn comes back with different white space & 18 & CRA & space \\
+format & part of the request is not rendered (assistant.content) & 4 & CRA & content \\
+format & own turn comes back re-spelled & 1 & CRA & content \\
+format & text emitted next to a tool call is missing from the next prompt & 1 & CRA & content \\
+format & part of the request is not rendered (tool.content) & 1 & CR & content \\
+endpoint (R) & own turn comes back re-spelled & 2 & R & content \\
+endpoint (R) & refuses: Kimi K3 tool messages need a resolvable tool name: carry `tool`/`name` & 1 & R & refusal \\
+endpoint (R) & text emitted next to a tool call is missing from the next prompt & 1 & R & content \\
+endpoint (R) & refuses: No tool calls but found tool output & 1 & R & refusal \\
+gateway & own turn comes back re-spelled & 2 & R & content \\
+contract & refuses a history built from server answers: This model only supports single tool-calls  & 1 & CRA & refusal \\
+\bottomrule
+\end{tabular}

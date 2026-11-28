@@ -1,0 +1,96 @@
+{
+ "_provenance": {
+  "KVer*": "importlib.metadata.version() in /bulk/agent-serving/venv (vllm, openai-agents, langchain) and venv2 (pydantic-ai-slim, autogen-agentchat, llama-index-core), 2026-11-25",
+  "KCpu": "lscpu on the node: Intel Xeon Gold 6142, nproc=64, 376 GB RAM",
+  "KWorkers": "worker processes of the final runs: 6 + 6 (frameworks) + 10 (faithful client)",
+  "KMemPerBackend": "mean RSS of the 66 puppet_vllm.py processes (ps), 2026-11-25",
+  "excluded_findings": "findings judged in the audit not to be defects; each entry is [kind, owner, mechanism, reason]",
+  "versions": "importlib.metadata.version() in /bulk/agent-serving/venv, venv2, venv3, venv4 on 2026-11-25"
+ },
+ "macros": {
+  "KVerVllm": "0.34.0",
+  "KVerAgents": "0.25.0",
+  "KVerLangchain": "1.5.2",
+  "KVerPydantic": "2.71.0",
+  "KVerAutogen": "0.7.5",
+  "KVerLlamaindex": "0.14.26",
+  "KCpu": "64-core Xeon Gold 6142",
+  "KWorkers": "22",
+  "KMemPerBackend": "1.3",
+  "KVerLitellm": "1.111.0"
+ },
+ "excluded_findings": [
+  [
+   "framework",
+   "autogen",
+   "an empty model turn makes the agent team loop until its message limit",
+   "A Swarm team runs until a termination condition; with an empty reply none of ours fires before the message limit. Design of team termination, not a defect."
+  ],
+  [
+   "backend",
+   "minicpmv",
+   "own output is not reproduced in the next prompt (re-spelled)",
+   "Puppet artefact: the scripted reasoning is spelled with a stray closing think tag in this format."
+  ],
+  [
+   "backend",
+   "hunyuana13b",
+   "earlier turns are rewritten between two prompts",
+   "Not analysed: this format's tool calls are not parsed in streaming mode, so the conversation is not the scripted one."
+  ],
+  [
+   "backend",
+   "gemma4",
+   "own output is not reproduced in the next prompt (whitespace)",
+   "Puppet artefact: reasoning after a tool result is emitted without the channel marker that the generation prompt carries only after a user message."
+  ],
+  [
+   "framework",
+   "langroid",
+   "stored history is not the log of the server's answers (assistant-turn-missing)",
+   "Not analysed: three formats only, cause not traced."
+  ],
+  [
+   "framework",
+   "lcclassic",
+   "completes cut-off tool-call arguments itself and runs the tool",
+   "Same code as the LangGraph finding (parse_partial_json in langchain_core, shared by both runtimes): counted once."
+  ],
+  [
+   "framework",
+   "anthropicsdk",
+   "tool calls without results stay in the stored history after a failure",
+   "The SDK's runner keeps no history between runs; the dangling call is in the list that our driver rebuilds, so it is the application's, not the SDK's."
+  ]
+ ],
+ "versions": {
+  "langgraph": "LangChain 1.5.2 / LangGraph 1.2.24",
+  "agents": "0.25.0",
+  "pydanticai": "2.71.0",
+  "autogen": "0.7.5",
+  "llamaindex": "0.14.26",
+  "strands": "1.66.0",
+  "haystack": "3.5.0",
+  "agno": "3.2.1",
+  "adk": "2.14.1",
+  "smolagents": "1.26.0",
+  "semantickernel": "1.47.0",
+  "msagent": "1.26.0",
+  "camel": "0.2.90",
+  "crewai": "1.15.45",
+  "griptape": "1.13.0",
+  "langroid": "0.70.4",
+  "agentscope": "2.0.7",
+  "lcclassic": "1.1.0",
+  "beeai": "0.1.86",
+  "ag2": "1.3.4",
+  "qwenagent": "0.0.34",
+  "autogen02": "0.2.35",
+  "anthropicsdk": "2.14.0",
+  "praisonai": "1.8.2",
+  "vercelai": "7.0.181",
+  "openaiagentsjs": "0.22.0",
+  "langgraphjs": "1.6.8",
+  "openainode": "7.64.0"
+ }
+}

@@ -1,0 +1,362 @@
+\section{Implementation}
+\label{sec:impl}
+
+\sys is \KLoc lines of Python.
+The puppet is a drop-in replacement for the engine client of vLLM~\cite{vllm} \KVerVllm; the frontend process is
+otherwise unmodified and serves its three API dialects---Chat Completions, Responses and Anthropic
+Messages---from the same templates and parsers.
+A puppet spells a scripted turn the way the model's own chat template prints an assistant turn that follows a user
+message, so an emission is, by construction, text in the format the model was trained on.
+
+\para{Clients.}
+Drivers exist for \KFrameworks agent frameworks (Table~\ref{tab:clients}); each is between a few dozen and some
+hundred lines, uses only documented entry points, and keeps the session with the framework's own mechanism.
+Where a framework has a protocol of its own, the script follows it instead of the driver bending the framework:
+tool names are scripted as the framework puts them on the wire, and where a framework ends a turn with a
+\code{final\_answer} tool call, final answers are scripted as that call.
+Where a library reports a failed run through a status field and not an exception, the driver raises.
+Four of the frameworks are also driven in the Responses or the Anthropic dialect, which gives \KClientVariants
+framework--dialect combinations.
+
+\begin{table}[t]
+\centering\footnotesize
+\input{tab_clients}
+\caption{Frameworks under test: dialects driven (C: Chat Completions, R: Responses, A: Anthropic Messages), whether
+agent-as-tool delegation is a library feature or written after the documented pattern, and conversations run.}
+\label{tab:clients}
+\end{table}
+
+\para{The faithful client.}
+Attribution needs a reference point, so \sys includes the smallest possible agent loop for each dialect: it sends
+back exactly what the server returned (the message object, the output items, the content blocks), runs the
+tools, and raises on an HTTP error, on an answer cut by the token limit and on arguments that are not JSON.
+What breaks an invariant with this client is the serving side's own doing; what breaks only with a framework is the
+framework's, or lies between the two (\S\ref{sec:eval-server}).
+
+\para{The gateway.}
+To cover the gateway hop of Figure~\ref{fig:loop}, the faithful client also runs through a LiteLLM~\cite{litellm}
+proxy (\KVerLitellm) placed in front of the same frontends, in all three dialects, and with the proxy's fallback
+routes: when the primary backend fails, the proxy sends the same request to a backend that serves another model
+format, and the next request goes to the primary again.
+A violation that appears behind the gateway on a format where the direct faithful client is clean is the
+gateway's.
+
+\para{Admission.}
+Scenarios are fitted to what a format can spell: reasoning is scripted only where the template has it, and a turn
+with several calls is reduced to one call where the template has no spelling for it.
+A conversation in which the puppet cannot spell an action is discarded.
+More generally, a combination of client, format and streaming mode enters the analysis only if plain single-agent
+conversations run on it exactly as scripted.
+Where they do not---a parser that does not return a scripted call as a call, a client that crashes on a streamed
+call whose first chunk has a name and no arguments field---the conversation is no longer the scripted one, and
+what follows would be consequences of defects in single responses, which are not our subject.
+
+% -----------------------------------------------------------------------------
+\section{Evaluation}
+\label{sec:eval}
+
+We ask what \sys finds in frameworks (RQ1) and on the serving side, in the gateway and between components (RQ2),
+which parts of the design the findings need (RQ3), whether they are real (RQ4), and what it costs (RQ5).
+
+\para{Setup.}
+The frameworks run on \KBackends model formats that cover the tool-call and reasoning conventions in current use
+(among them Hermes-style JSON, Llama~3 JSON, Gemma, Qwen3, Kimi~K2, DeepSeek-V3.1 and Harmony).
+For each framework and topology, every format is paired with itself and with three other formats as the helper's
+backend or as the backend after a switch or a fallback.
+The faithful client runs on all \KZoo formats for which vLLM \KVerVllm ships a tool-call or reasoning parser and for
+which the puppet calibrates.
+Every job runs with and without streaming.
+In total \KConvs conversations pass admission (\KExcludedConvs more, from \KExcludedCombos client--format--mode
+combinations, do not): \KEchoConvs with the faithful client and the rest with the frameworks
+(Table~\ref{tab:clients}); by topology, \KTopoSingle single (plus \KTopoBounded with history bounding), \KTopoTool
+tool, \KTopoHandoff hand-off, \KTopoSwitch switch and \KFallbackConvs fallback.
+All run on one \KCpu server without a GPU.
+
+\para{Counting.}
+We count findings as defined in \S\ref{sec:counting}, and we leave three groups out of every total.
+Behaviour that a library documents, or states as intended in its code, is listed but not counted
+(\KDocumented findings).
+Reasoning that is not sent back, inside a tool loop or after a turn that consisted of reasoning only, is an
+interface gap of the chat dialect, which has no field for it; it shows in \KGapFrameworks frameworks and is
+reported separately.
+And \KUnrobust candidate findings that show on a single format (for a framework) or with a single framework and
+not with the faithful client (for a format) are dropped.
+Several symptoms of one cause in one framework are one finding.
+
+\subsection{RQ1: Frameworks}
+\label{sec:eval-fw}
+
+\begin{table*}[t]
+\centering\scriptsize
+\input{tab_fw}
+\caption{Framework findings: mechanism by framework (abbreviations as in Table~\ref{tab:clients}). A cell gives the
+number of model formats (of \KBackends) on which the mechanism shows. $^\dagger$: documented or intended by the
+library, not counted. $^\ddagger$: interface gap of the chat dialect, not counted.}
+\label{tab:fw}
+\end{table*}
+
+\sys reports \KFwFindings framework findings, \KFwMechanisms distinct mechanisms over \KFrameworks frameworks
+(Table~\ref{tab:fw}).
+Three groups stand out; each sits where the study places it.
+
+\para{Incomplete turns are acted upon (\inv{act}, \inv{end}).}
+When the token limit cuts a model's output inside a tool call, every backend we tested still answers with the finish
+reason \emph{length}, but what accompanies it differs.
+Without streaming, \KTruncComplete of the \KBackends frontends return a syntactically complete call built from the cut
+text---\KTruncEmptyArgs of them with an empty argument object where the model had started to write arguments, one
+with a string argument that ends where the output ended.
+With streaming, \KTruncStreamPartial frontends have already delivered a prefix of the arguments.
+\KTruncExecFw of the \KFrameworks frameworks run a complete call that arrives with the finish reason \emph{length};
+where the code consults the finish reason at all, it does so only for a response without calls.
+\KRepairFw go further.
+LangGraph, LlamaIndex and AgentScope parse or repair the argument prefix leniently and run the tool with what that
+yields, so a call cut at \code{\{"city": "} executes as \code{get\_weather(city="")} in the first and
+\code{get\_weather(city=None)} in the second; LangGraph's JavaScript port does the same, and smolagents passes the
+unparsed fragment itself as the tool's argument.
+Where the frontend returns the cut markup as text instead, the run ends and the fragment is returned as the answer
+of the turn in \KCutAnswerFw frameworks.
+Three components are each lenient in a defensible way---the parser salvages a call, the SDK parses partial JSON for
+display, the loop runs what it is given---and their composition executes an action no model asked for.
+The exceptions show that it need not be so: Strands raises on a cut response and replaces the cut call in its
+history by a note, Google~ADK marks the response as an error and, when streaming, drops the calls of an
+incomplete batch, and the Vercel AI SDK and the tool runner of the OpenAI Node SDK refuse to execute the calls of
+a turn that ended with the finish reason \emph{length}.
+Not running a cut call is not enough, however: AG2 stores the fragment, and every later turn of the session then
+fails in the client when the fragment is serialised again, which is the study's wedge without any server
+involved.
+
+\para{Delegation has no way to fail (\inv{delegate}).}
+Of the \KFrameworks frameworks, \KBuiltinDeleg offer agent-as-tool delegation as a library feature.
+In \KLaunderFw of these, a helper whose answer was cut by the token limit, or that answered nothing, reaches the lead
+as an ordinary tool result; the lead's model is asked to continue and the user turn ends normally.
+With the frameworks in which the application writes the delegation after the documented pattern (call the helper,
+return its output), the outcome is the same, because the helper's run reports nothing: several frameworks do not
+expose the finish reason on the run result at all.
+A second weakness is concurrency.
+When the lead's model delegates two tasks in one turn, \KParallelDelegFw frameworks lose one of them: the helper
+object refuses a second concurrent run and the refusal comes back as the tool's result, or two threads share one
+helper.
+This is Finding~6 reproduced in a controlled setting: the boundary between two agents has no way to say ``did not
+finish'', and it was not built for more than one question at a time.
+
+\para{The stored history is not what was said (\inv{log}).}
+A tool that raises inside a round with parallel calls leaves LangGraph's checkpoint, and Langroid's history, with
+an assistant turn whose calls have no results; nothing repairs it, and every later request carries the dangling
+calls.
+CAMEL's model backend reorders history before sending it: after a user turn with several tool rounds, later rounds
+are placed behind the turn's final answer.
+The Microsoft Agent Framework replays one streamed assistant turn that contained text and tool calls as several
+assistant messages.
+Text that a model wrote next to a tool call is dropped by \KTextDropFw frameworks, one adds a field of its own
+to the arguments it sends back, and one sends tool results without the identifier of their call.
+In each case the model's next prompt shows a conversation that did not take place.
+
+\para{History bounding.}
+With the frameworks' own history bounding switched on, no additional finding appears: the four mechanisms we drove
+keep calls and results paired, and what they drop (in one, the user's request once a tool loop outgrows the
+window) is what they document.
+The study's largest situation is the one \sys says least about (\S\ref{sec:limits}).
+
+\para{Documented, and still a defect of the chain.}
+Of the candidates, \KDocumented are documented behaviour.
+The most instructive is a retry prompt that Pydantic~AI inserts after an empty model turn: it is sent with the role
+\emph{system} in the middle of the conversation and stays in the history.
+Replayed on the other formats (\S\ref{sec:eval-server}), such a history is refused by \KSysReject of them, whose
+templates accept a system message only at the start or no such role at all.
+An invariant of the chain can be broken by a component that behaves as specified.
+
+\subsection{RQ2: The serving side, the gateway, and between components}
+\label{sec:eval-server}
+
+\begin{table}[t]
+\centering\footnotesize
+\input{tab_server}
+\caption{Serving-side findings by mechanism: number of model formats on which the faithful client reproduces it,
+through which dialects (C: Chat Completions, R: Responses, A: Anthropic Messages), and whether content, white
+space or acceptance is affected.}
+\label{tab:server}
+\end{table}
+
+\para{Frontends are not fixpoints on their own output.}
+With the faithful client, \KBackendFormats of \KZoo formats break \inv{closure} or \inv{carry} on at least one
+scenario: the frontend's answer, sent back verbatim, does not render to the text the model emitted
+(\KBackendFindings findings, Table~\ref{tab:server}).
+In \KBackendContent of them the difference is more than white space.
+The Gemma frontend returns text that the model wrote next to a tool call and then drops it when the turn is rendered
+back, so the model's next prompt no longer contains what it said.
+Four templates, Hermes among them, print no text for a turn that has tool calls, which stays invisible as long as
+their own model never writes both and shows as soon as a history arrives from a format that does.
+The remaining \KBackendWhitespace are white space only: the parser keeps a separator that the template adds again,
+or the template indents a turn differently when tool results follow, so every round trip changes the prompt before
+the point where the model continued.
+We claim no behavioural effect for them; their certain cost is that the prompt prefix changes, which is what
+prefix caches key on.
+
+\para{Dialect endpoints.}
+A further \KAdapterFindings findings show only when the same frontend is reached through the Responses endpoint, on
+formats whose chat endpoint is clean: a turn with parallel calls is not rendered as the model emitted it, text next
+to a call or a tool output is missing from the prompt, and formats refuse a history made of the endpoint's own
+output items.
+They are counted once per endpoint and mechanism; the Anthropic Messages endpoint added none of its own.
+
+\para{The gateway.}
+Behind the LiteLLM proxy the faithful client reproduces what it shows without it, and little else: in the Chat
+Completions and Responses dialects the proxy passes histories through unchanged, and we count
+\KGatewayFindings finding against it.
+Its fallback works as intended for requests that fail before a stream has started, and in doing so it exercises
+exactly the cross-backend defects above inside one tool loop: a history with two calls in a turn falls back to
+Llama~3.3 and is refused, so the transient failure of the primary surfaces as an error of the secondary, and text
+next to a call vanishes when the fallback's template has no place for it.
+
+\para{Acceptance is relative to the backend.}
+A contract finding is a history that a backend refuses although every client built it from server answers.
+The conversation matrix has one, the example of \S\ref{sec:intro}:
+a turn with two tool calls, legitimate on the backend that
+produced it, makes the Llama~3.3 template raise; the request fails with HTTP~400, and since the turn stays in the
+history, so does every later request, with every framework and with the faithful client.
+Replaying captured requests on all \KReplayTargets formats (\KReplays replays, \S\ref{sec:replay}) generalises
+this.
+It yields \KReplayRaw (format, mechanism) pairs; \KReplayFindings are not already among the findings above
+(Table~\ref{tab:replay}): \KReplayAccept refuse a history that another format produced and accepted, and
+\KReplayCarry render it but silently leave out text or a tool call.
+In no case did a history change how a plain tool call emitted after it is parsed.
+
+\begin{table}[t]
+\centering\footnotesize
+\input{tab_replay}
+\caption{Cross-backend replay of histories built by the clients: (format, mechanism) pairs not already found by the
+conversation matrix, and histories affected.}
+\label{tab:replay}
+\end{table}
+
+\para{Between components.}
+A finding between two components would show with at least two frameworks, not with the faithful client, and
+without the client having changed the turn in the canonical view.
+After the audit none is left under this rule (\KInteropFindings): every candidate turned out to be reasoning that
+the client had not sent back, a client that rewrites earlier turns, or a single framework.
+One case that we describe but do not count, because the behaviour is documented, shows how a fix for one chain
+breaks another.
+Kimi~K2 writes tool-call identifiers of the form \code{functions.lookup:1}, and its template prints the
+identifier as the header of the call.
+Anthropic's API rejects identifiers with such characters, so LangChain's Anthropic client replaces them by a hash
+before sending history, and LiteLLM's Anthropic-compatible interface replaces the offending characters in what it
+returns.
+When the same model is served behind an Anthropic-compatible endpoint, either rewriting reaches the template, and
+the model's next prompt shows it calling a function that does not exist.
+A third library, Agno, renames every identifier to its own scheme on every request.
+A second case moves the state itself.
+The tool runner of Anthropic's SDK keeps the conversation in a server-side thread by default and sends only the new
+messages of each round; the Anthropic-compatible endpoint of the frontend accepts the request, ignores the thread
+field, and answers, so from the second round on the model is given a single tool result without system prompt,
+tools or history, and the loop goes on.
+Both sides behave as documented, and the conversation is gone.
+
+\subsection{RQ3: What the findings need}
+\label{sec:eval-need}
+
+For every finding we record the scenarios, topologies, turns and dialects in which it shows
+(Table~\ref{tab:need}).
+
+\begin{table}[t]
+\centering\footnotesize
+\begin{tabular}{@{}p{0.72\columnwidth}r@{}}
+\toprule
+Of \KMatrixFindings findings of the conversation matrix, \ldots & \\
+\midrule
+show only in scenarios with an injected event & \KNeedFault \\
+show only on a second or later user turn & \KLaterTurn \\
+show only with two agents & \KNeedTwoAgents \\
+show only after a reload or a switch of the backend & \KOnlySwitch \\
+show only when two different formats are involved & \KOnlyCross \\
+show only through a dialect other than Chat Completions & \KOnlyDialect \\
+\midrule
+are visible to the client as an error & \KLevelClient \\
+need wire records / the prompt / the script and probes & \KLevelWire{}/\KLevelPrompt{}/\KLevelScript \\
+\bottomrule
+\end{tabular}
+\caption{What it takes to see a finding.}
+\label{tab:need}
+\end{table}
+
+\para{Events and topologies.}
+Of the \KMatrixFindings findings, \KNeedFault never show in a conversation that merely runs, however many rounds it
+has; they need an injected event, which is what Finding~1 predicts.
+A second agent is needed for \KNeedTwoAgents and a second format for \KOnlyCross.
+
+\para{Observation.}
+Only \KLevelClient findings surface as an error that a client-side test could assert on.
+The other \KPctNotClientVisible\% end in a normal-looking answer and are visible only by comparing against what
+the models emitted and what the tools ran, which requires control of the model: the practical argument for
+puppets.
+
+\subsection{RQ4: Are the findings real?}
+\label{sec:eval-validity}
+
+None of the findings has been reported upstream, so none is confirmed by a maintainer.
+We give the evidence we have.
+
+\para{Determinism.}
+Every finding has a one-line reproduction (client, topology, scenario, formats, streaming).
+We ran \KDetJobs randomly chosen jobs (\KDetConvs conversations) a second time; \KDetSame produced the identical set
+of violations, and the \KDetDiff that did not are on a format that fails admission.
+
+\para{Attribution.}
+A serving-side finding is counted only if the faithful client reproduces it, a finding between components only if
+two independent frameworks do, a framework finding only on at least two formats, and a gateway finding only on two
+formats on which the direct faithful client is clean.
+\KUnrobust candidates failed these tests and were dropped, and \KExcludedAudit more were removed when we read their
+traces (artefacts of how the puppet spells reasoning, a consequence of a team's termination condition, a mechanism
+that two runtimes share through one library, bookkeeping of our own driver, and candidates we could not explain).
+In \KAnomalies (dialect, format, mechanism) combinations the faithful client itself ends a run early or loses a
+call; those we inspected are single responses in which a format's parser does not return a scripted call as a
+call, which is outside the scope of this paper, and none is counted.
+
+\para{Real model output.}
+A puppet says what the script says.
+For the findings that start with a tool call cut by the token limit we replaced the script by real models.
+For every client, and five formats for which small open weights exist, we captured the exact prompt that client and
+frontend produce for a request that asks for a tool call, generated on it with the real weights (greedy, offline),
+and replayed the first $n$ tokens of the real output, $n$ falling inside the call's arguments, which is what a
+server with these weights returns for a token limit of $n$.
+In \KRealReplays replays over \KRealClients clients the tokens that the frontend received equal the real ones, and
+\KRealConfirmed of the \KRealFamily token-limit findings reproduce; the others could not be replayed exactly or
+did not show on the available weights.
+
+\para{Independent reports.}
+We searched the public trackers of the affected projects, without posting anything, for prior reports of the
+framework, endpoint and gateway findings.
+Of \KUpChecked findings checked, \KUpReported in \KUpProjects projects had already been reported by others and
+were open at the time of writing, most with a proposed fix; \KUpNotFound had no report that we could find, and the
+rest had only related discussions.
+Two of the reports were produced with small public harnesses that script an OpenAI-compatible server for the
+cut-off case, which independently supports the method for this one event.
+The search also changed our counts.
+Running a complete call that arrives with the finish reason \emph{length} had been discussed in four projects and
+kept, in one of them pending evidence from a real provider, and the dangling calls after a tool error had been
+closed as an intended default in another; we moved these five findings to the documented group, and it is fair to
+expect the same answer elsewhere.
+
+\para{Source.}
+For the mechanisms of Table~\ref{tab:fw} we located the responsible code in the installed releases; the locations
+are part of the artifact.
+The lenient argument parsing, for instance, is \code{parse\_partial\_json} applied to the aggregated stream in
+\code{langchain\_core}, and in Strands and CrewAI the object that wraps a helper agent answers a second concurrent
+call with an error string that the caller treats as the tool's result.
+The tracing also corrected us.
+An HTTP~500 with an empty message that we had first attributed to a frontend was produced by our own puppet failing
+to spell a two-call turn in a format that has none; such conversations are now discarded
+(\S\ref{sec:impl}).
+A streaming entry point that we had used for one framework is documented to stop at the first text, and was
+replaced.
+And behaviour that the tracing showed to be documented was moved out of the counts.
+
+\para{What remains unverified.}
+Emissions are spelled as the template prints a turn; a real model may deviate in white space, which matters for
+the white-space class of serving-side findings only.
+
+\subsection{RQ5: Cost}
+\label{sec:eval-cost}
+
+A conversation takes \KSecPerConv seconds on average and a puppet frontend about \KMemPerBackend GB of memory; the
+whole matrix completes in about an hour on one CPU server.
+Adding a framework means writing a driver; adding a format means starting one more frontend.

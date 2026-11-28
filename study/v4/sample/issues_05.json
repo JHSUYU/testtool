@@ -1,0 +1,1098 @@
+[
+ {
+  "id": "langchain-ai/langchain#40676",
+  "query_situation": "delegation",
+  "title": "core: Message chunk addition drops 'name' and fallback 'id', breaking streaming multi-agent metadata and merge_message_runs",
+  "labels": [
+   "external"
+  ],
+  "state": "closed",
+  "state_reason": "not_planned",
+  "created": "2026-09-19",
+  "comments": 1,
+  "body": "In `langchain_core.messages`, message chunk concatenation (`+`) across streaming chunks silently drops the `name` attribute on message chunk classes (`AIMessageChunk`, `BaseMessageChunk` / `HumanMessageChunk` / `SystemMessageChunk`, `ChatMessageChunk`, and `ToolMessageChunk`).\nIn addition:\n1. `BaseMessageChunk`, `ChatMessageChunk`, and `ToolMessageChunk` set `id=self.id`. If the first chunk has `id=None` and a subsequent chunk arrives with a non-null `id`, the `id` is lost.\n2. `merge_message_runs` merges consecutive messages of the same type by converting to chunks (`_msg_to_chunk`), adding them with `+`, and converting back (`_chunk_to_msg`). Because chunk addition drops `name`, `merge_message_runs` unconditionally drops `name` even when both merged messages have the exact same `name` set.\n`FunctionMessageChunk` is the only chunk type that currently preserves `name=self.name` (because `name` is a required field on `FunctionMessage`). On other message chunk types, `name` is optional (`name: str | None = None`), so omitting it during chunk instantiation silently defaults to `None`."
+ },
+ {
+  "id": "openai/codex#38780",
+  "query_situation": "delegation",
+  "title": "Codex Desktop 26.810.7004.0 shows subagent child threads as top-level sidebar conversations after update",
+  "labels": [
+   "bug",
+   "windows-os",
+   "app",
+   "subagent",
+   "session"
+  ],
+  "state": "open",
+  "state_reason": null,
+  "created": "2026-08-15",
+  "comments": 6,
+  "body": "## Summary\n\nI am also experiencing a serious sidebar/history regression on Codex Desktop for Windows after a recent update. The Recent list is now filled with duplicated task titles and many `Untitled session` entries that appear to be subagent child threads shown as normal top-level conversations.\n\n## Environment\n\n- Codex Desktop: `26.810.7004.0`\n- Platform: Windows\n- Account: ChatGPT Pro\n- The problem started after a recent Codex Desktop update.\n\n## Observed behavior\n\n- Subagent child threads appear as independent entries in the main Recent list.\n- Multiple entries can have the same or nearly identical task titles.\n- The list is increasingly dominated by automated child tasks instead of user-created conversations.\n- It is difficult to identify and reopen the actual parent task or the conversation I was working on.\n\n## Local diagnostics and suspected root cause\n\nThe underlying conversation data is still present and the local databases pass integrity checks, so this does not appear to be data loss. Local inspection shows that the sidebar/indexing layer is incorrectly treating subagent threads as visible top-level conversations:\n\n- The core state database contains threads whose source is marked as `subagent`.\n- The visible local thread catalog includes 210 active subagent threads.\n- The catalog contains 338 visible entries in total.\n- This suggests that the recent-conversation synchronization or session-classification logic is no longer filtering subagent child threads out of the top-level sidebar, or is failing to recognize their subagent metadata during the catalog rebuild.\n\nThe exact commit that introduced the regression is not yet known, but the behavior appears to be caused by an update-related regression in the sidebar/index synchronization path rather than by corrupted or deleted conversation data.\n\n## Impact\n\nThis has a significant impact on daily work. The Recent list is no longer a reliable way to find active tasks or resume previous work. I spend time searching through duplicate and irrelevant child-thread entries, real parent conversations become difficult to locate, and it is easy to open the wrong session. For multi-step work, this breaks conversation continuity and makes the desktop app substantially harder to use.\n\n## Expected behavior\n\nSubagent child threads should either:\n\n- be hidden from the main Recent list by default;\n- be grouped under  ...[truncated]"
+ },
+ {
+  "id": "openai/codex#49609",
+  "query_situation": "compaction",
+  "title": "[macOS Desktop 26.928.20755] Completed assistant replies become invisible behind message-less compaction turns",
+  "labels": [
+   "bug",
+   "context",
+   "app",
+   "session"
+  ],
+  "state": "open",
+  "state_reason": null,
+  "created": "2026-09-30",
+  "comments": 1,
+  "body": "### What version of the Codex App are you using (From “About Codex” dialog)?\n\nCodex Desktop `26.928.20755` (`CFBundleVersion` `12246`)\n\n### What subscription do you have?\n\nChatGPT account; subscription tier was not included in the local diagnostic evidence.\n\n### What platform is your computer?\n\n```text\nDarwin 24.4.0 arm64 arm\n```\n\n### What issue are you seeing?\n\nIn a very long Codex Desktop thread, substantive turns complete successfully and persist a non-empty `final_answer`, but the app then starts a separate context-compaction turn containing no user or assistant message. While that turn runs, the UI appears to stop without a visible assistant reply and continues showing the thread as running. Prompts sent during this period are queued until compaction completes.\n\nThis is not a case where the model returned no final output: the final assistant messages and `task_complete` events are present in the rollout and returned by `thread/read`.\n\nAffected thread/session: `01a0bcc1-62fe-79b1-87d4-5d8a9d1199ed`\n\nObserved evidence:\n\n- Local rollout size: approximately 298 MB, 65,038 JSONL records, and 335 task starts.\n- Substantive turn `01a0f217-b0bf-7233-a67a-e3bfdf839792` completed at 2026-09-30 19:38:09 CST with a persisted non-empty `final_answer`.\n- At 19:38:17 CST, Desktop called `thread/compact/start` and created turn `01a0f21b-b6c3-7783-8846-20fc1c098ddb`.\n- That compaction turn ran for 143.952 seconds and its only item was `contextCompaction`; it had no assistant message.\n- A user message sent at 19:38:29 CST was queued and did not start until the compaction turn completed at 19:40:41 CST.\n- The app log shows queue add/delete/re-add/reorder activity during the compaction interval.\n- A separate duplicate-input turn, `01a0f1f1-522d-76d2-8ccf-9776a9b620bb`, was aborted after 5.67 seconds with no assistant message, while the previous copy of the same input had completed normally.\n- The rollout contains 48 `mcp_attribution` records with `error_reason=history_missing_checkpoint` beginning earlier that day. Content remains readable, but this may indicate checkpoint/history projection degradation in a long-lived thread.\n- After compaction finished, the backend correctly reported the thread as `idle`; there was no continued model usage.\n\nNo project source, prompt contents, secrets, or full logs are attached.\n\n### What steps can reproduce the bug?\n\n1. Use a long-runni ...[truncated]"
+ },
+ {
+  "id": "openai/codex#54162",
+  "query_situation": "history",
+  "title": "Windows VS Code: subscription Cloudflare 403 and history/metadata warnings while chat responses work",
+  "labels": [
+   "bug",
+   "windows-os",
+   "extension",
+   "connectivity",
+   "session"
+  ],
+  "state": "open",
+  "state_reason": null,
+  "created": "2026-10-15",
+  "comments": 1,
+  "body": "### What version of the IDE extension are you using?\n\n`openai.chatgpt 26.1007.21434`, win32-x64, stable. Bundled Codex: `0.162.0-alpha.17.2`.\nStable extension version checked against VS Code Marketplace on 2026-10-15.\n\n### What subscription do you have?\n\nSigned in with ChatGPT. The subscription tier was not collected for this report.\n\n### Which IDE are you using?\n\nVisual Studio Code 1.141.2.\n\n### What platform is your computer?\n\nWindows 11 x64, build 26200.\n\n### What issue are you seeing?\n\nThe extension sidebar loads and a minimal text-only prompt receives a response, but background requests and diagnostics still report errors:\n\n1. During the successful chat test, `/subscriptions` returned HTTP 403 with `errorCode=cloudflare_challenge`. Earlier `/accounts/optimized/check` did the same. Reloading the VS Code window did not eliminate this background failure.\n2. `fs/getMetadata` logs `os error 2` / `os error 3` without the requested paths. The selected project's seven relevant editor files exist.\n3. `turn-diff-capture-start` logs `failureReason=output_limit`, stdout limit `1048576` bytes and `stdoutBytes=6549504`, for a large dirty repository. Git shortstat succeeds for the same comparison.\n4. `codex doctor` reports history-pointer discrepancies despite healthy SQLite databases and already-paginated history.\n\nThese symptoms may have independent causes. No causal link between the history warnings and missing-path errors is established.\n\n### What steps can reproduce the bug?\n\nObserved on this existing installation on 2026-10-15; a deterministic clean-install reproduction is not established:\n\n1. Open the Codex sidebar in VS Code with the existing ChatGPT sign-in.\n2. Reload the VS Code window and open a new text chat.\n3. Send a minimal prompt requesting only a short confirmation, with no file reading or modifications.\n4. Observe that the response arrives, while the Codex output log records the background failures above.\n5. Run the bundled `codex doctor --summary --no-color --ascii` and inspect the detailed report.\n6. For the affected history IDs, run `codex migrate-rollouts --thread <affected-id> --json` **without `--apply`**: all three representations inspected report `already_paginated`, `bytes_processed=0`.\n\n### What is the expected behavior?\n\nBackground account/subscription requests should succeed or provide an actionable supported recovery flow. Missing-path d ...[truncated]"
+ },
+ {
+  "id": "anomalyco/opencode#22130",
+  "query_situation": "delegation",
+  "title": "[Bug]: Subagents listed in `opencode.json` are incorrectly treated as primary agents (ignoring `mode: subagent` from agent files)",
+  "labels": [],
+  "state": "closed",
+  "state_reason": "not_planned",
+  "created": "2026-04-12",
+  "comments": 4,
+  "body": "### Description\n\nWhen any subagent is added to `opencode.json` (even just to override the model for cost/performance reasons), OpenCode treats it as a **primary agent**.  \n\nThe `mode: subagent` setting defined in the original agent `.md` files is completely ignored.\n\nThis causes all configured subagents to appear in the footer/Tab agent selector (making it unusable when using plugins like Compound Engineering that register many agents).\n\n### Plugins\n\n_No response_\n\n### OpenCode version\n\n1.3.17 (and all versions since v1.3.4)\n\n### Steps to reproduce\n\n1. Use any subagent (e.g. from Compound Engineering) that has `mode: subagent` in its `.md` definition.\n2. Add an entry for that agent in `opencode.json` to override its model:\n   ```json\n   {\n     \"agents\": {\n       \"subagent-name\": {\n         \"model\": \"faster-cheaper-model\"\n       }\n     }\n   }\n\nRestart OpenCode or reload the session.\nPress Tab in the footer or look at the agent selector.\n\nExpected behavior\nThe subagent should remain a subagent (hidden from the footer/Tab selector) because its canonical definition in the .md file specifies mode: subagent. Config overrides should only affect model/settings, not the agent mode.\nActual behavior\nAll agents present in opencode.json are forcibly treated as primary agents. The footer/Tab selector now shows many entries instead of only the true primary agents.\nWorkaround (confirmed working)\n\nRemove the agent entry from opencode.json, or\nExplicitly add \"mode\": \"subagent\" inside the config entry.\n\n### Screenshot and/or share link\n\n_No response_\n\n### Operating System\n\nWindows 11\n\n### Terminal\n\nWindows Terminal"
+ },
+ {
+  "id": "run-llama/llama_index#21464",
+  "query_situation": "switch",
+  "title": "llama-index-llms-ipex-llm: Silent fallback to trust_remote_code=True in tokenizer loading",
+  "labels": [],
+  "state": "closed",
+  "state_reason": "not_planned",
+  "created": "2026-04-24",
+  "comments": 4,
+  "body": "# Issue Title\n`llama-index-llms-ipex-llm`: Silent fallback to `trust_remote_code=True` in tokenizer loading\n\n## Summary\n\nIn `llama-index-integrations/llms/llama-index-llms-ipex-llm`, the tokenizer loading logic silently falls back to `LlamaTokenizer.from_pretrained(..., trust_remote_code=True)` whenever `AutoTokenizer.from_pretrained()` raises **any** exception. This means `trust_remote_code=True` is applied without the user's explicit knowledge or consent.\n\n## Affected File\n\n`llama-index-integrations/llms/llama-index-llms-ipex-llm/llama_index/llms/ipex_llm/base.py`\n(confirmed on `llama-index-core==0.14.21`, commit `a3aeb31`)\n\n## Vulnerable Code\n\n```python\ntry:\n    tokenizer = AutoTokenizer.from_pretrained(\n        tokenizer_name, **tokenizer_kwargs\n    )\nexcept Exception:          # ← catches ALL exceptions\n    tokenizer = LlamaTokenizer.from_pretrained(\n        tokenizer_name, trust_remote_code=True   # ← hardcoded True\n    )\n```\n\n## Problem\n\n`trust_remote_code=True` instructs the HuggingFace Hub to download and execute arbitrary Python code bundled with the model repository. This flag should only be set **explicitly by the user** after reviewing the model's source.\n\nTwo specific concerns:\n\n1. **Silent escalation**: A user who does not pass `trust_remote_code` expects the library to behave safely. The fallback silently grants code-execution permission without any log warning or user confirmation.\n\n2. **Exception-triggered escalation**: A network hiccup, a misconfigured `tokenizer_kwargs`, or a model that intentionally raises an error in its `AutoTokenizer` path can trigger the fallback, causing `trust_remote_code=True` to be applied to a tokenizer the user never intended to trust.\n\n## Impact\n\nIf a user loads a model from an untrusted or attacker-controlled HuggingFace Hub repository, arbitrary Python code inside the tokenizer's `tokenization_*.py` will be executed on the user's machine at model-load time.\n\n## Suggested Fix\n\n```python\ntry:\n    tokenizer = AutoTokenizer.from_pretrained(\n        tokenizer_name, **tokenizer_kwargs\n    )\nexcept Exception:\n    logger.warning(\n        f\"AutoTokenizer failed for '{tokenizer_name}'. \"\n        \"Retrying with LlamaTokenizer. \"\n        \"Note: trust_remote_code is NOT enabled automatically. \"\n        \"Pass trust_remote_code=True explicitly if you trust this model source.\"\n    )\n    tokenizer = LlamaTokenizer.from_pretr ...[truncated]"
+ },
+ {
+  "id": "BerriAI/litellm#27333",
+  "query_situation": "delegation",
+  "title": "[Bug]: `/v1/responses` can replay `chatcmpl-*` message IDs into OpenAI Responses during cross-provider handoffs",
+  "labels": [
+   "bug",
+   "proxy",
+   "llm translation",
+   "stale"
+  ],
+  "state": "closed",
+  "state_reason": "completed",
+  "created": "2026-05-06",
+  "comments": 2,
+  "body": "### Check for existing issues\n\n- [x] I have searched the existing issues and checked that my issue is not a duplicate.\n\n### What happened?\n\n## Check for existing issues\n\nRelated, but I do not think these are the same bug:\n\n- #26167: bridged Anthropic `/v1/responses` multi-turn tool calls fail with `previous_response_id` session reconstruction. This looks adjacent, but the failure here is live in-memory history being replayed into native OpenAI Responses.\n- #16215: OpenAI Responses API support for the Anthropic experimental adapter.\n- #14991: OpenAI rejects invalid Responses item ID namespaces for reasoning items.\n- #26927 and #26012: provider-specific thinking/reasoning cleanup, not message ID normalization.\n\n## What happened?\n\nWe hit this in an agent workflow that switches providers inside one runner execution:\n\n```text\nClaude via LiteLLM -> OpenAI Responses model\n```\n\nThe previous assistant message from the Claude/LiteLLM side is kept in memory and then sent to the OpenAI Responses-backed agent. That assistant item still has a Chat Completions-style ID:\n\n```text\nchatcmpl-dfa2da3a-1586-4ff7-b64e-f59c692a5d11\n```\n\nOpenAI Responses rejects the request:\n\n```text\nInvalid 'input[1].id': 'chatcmpl-dfa2da3a-1586-4ff7-b64e-f59c692a5d11'. Expected an ID that begins with 'msg'.\n```\n\nThis is specific to the live handoff path. If history is persisted and later reloaded by a storage layer that drops `id`, the same conversation can avoid the failure.\n\n## What I checked\n\nI checked current upstream before filing this:\n\n- Public `main`: `934ecdca78daf7ec9514efd47df77bf7495c822d`\n- GitHub default branch tip at the time of checking: `f318ef03bd8e10b2fe6f694b71fa46bc86ee0d3b`\n\nThe same relevant behavior appears to be present in both.\n\nAnthropic does not appear to have a native Responses provider config in `ProviderConfigManager._get_python_responses_api_config`. That method returns native Responses configs for OpenAI, Azure, xAI, GitHub Copilot, ChatGPT, LiteLLM Proxy, VolcEngine, Manus, Perplexity, Databricks GPT models, OpenRouter, and hosted vLLM, but I did not see Anthropic there.\n\nWhen no native Responses provider config exists, `litellm.responses()` routes through the Chat Completions bridge:\n\n```python\nif responses_api_provider_config is None or use_chat_completions_api is True:\n    return litellm_completion_transformation_handler.response_api_handler(...)\n```\n\nIn that  ...[truncated]"
+ },
+ {
+  "id": "anomalyco/opencode#62215",
+  "query_situation": "history",
+  "title": "OpenCode Tool Result Processing Error - Invalid ID Field Format",
+  "labels": [],
+  "state": "open",
+  "state_reason": null,
+  "created": "2026-11-05",
+  "comments": 7,
+  "body": "**Description**:\nWhen OpenCode agents process API responses, they encounter a parsing error where the API returns JSON with non-string ID fields, causing the tool result processing to fail with: \"A tool result's output's id field must be a string\"\n\n**Root Cause**:\nOpenCode's tool result parser expects string ID fields in JSON responses, but external APIs sometimes return integer or other non-string ID formats, breaking the parsing logic.\n\n**Timeline**:\n- Session fails immediately after agent calls API-related commands\n- Error occurs during tool result processing\n- Session recovery fails\n\n**Evidence**:\n- **What happened**: User asks agent to execute 'gh api user' command - **agent processes the GitHub API response** - **session breaks unrecoverable** due to ID field parsing failure\n- **Technical details**: Agent logs show GitHub API command execution followed by consecutive \"Failed to drain Session\" errors\n- **Error message**: \"A tool result's output's id field must be a string\" appears during tool result processing\n- **Recovery attempts**: Session compaction (/compact) fails due to corrupted session state from processing error\n\n**Impact**:\n- Breaks API integration workflows in OpenCode\n- Causes session failures that cannot be recovered with standard compaction (/compact)\n- Affects any tool processing JSON responses with non-string ID fields"
+ },
+ {
+  "id": "BerriAI/litellm#18703",
+  "query_situation": "delegation",
+  "title": "[Bug]: ContentPolicyViolationError with Azure OpenAI when using agent delegation",
+  "labels": [
+   "bug",
+   "llm translation",
+   "stale",
+   "SDK"
+  ],
+  "state": "closed",
+  "state_reason": "completed",
+  "created": "2026-01-06",
+  "comments": 2,
+  "body": "### What happened?\n\n## Bug Description\nGetting a `litellm.ContentPolicyViolationError: AzureException` when running the ADK agent with LiteLLM and Azure OpenAI.\n\n## Error Message\nlitellm.BadRequestError: litellm.ContentPolicyViolationError: litellm.ContentPolicyViolationError: AzureException\n\n## Environment\n- **LiteLLM Version**: [\"1.80.11\"]\n- **Google ADK Version**: [ \"0.3.6\"]\n- **Model**: `gpt-4.1`\n- **Python Version**: 3.12+\n\n## Expected Behavior\nThe agent should process user requests without triggering content policy violations.\n\n## Actual Behavior\nAzure's content filter is blocking legitimate requests, possibly due to how the agent instructions or tool calls are being formatted.\n\n## Additional Context\nThis occurs when using AgentTool for delegation or when the agent processes certain user inputs like \"Plan a trip or make a plan for some tasks \".\n\n### Relevant log output\n\n```shell\n\n```\n\n### What part of LiteLLM is this about?\n\nSDK (litellm Python package)\n\n### What LiteLLM version are you on ?\n\nv1.80.11\n\n### Twitter / LinkedIn details\n\n_No response_"
+ },
+ {
+  "id": "openai/openai-agents-python#3641",
+  "query_situation": "switch",
+  "title": "HttpProxySink timeout failures can skip the configured spool fallback",
+  "labels": [
+   "feature:sandboxes"
+  ],
+  "state": "closed",
+  "state_reason": "completed",
+  "created": "2026-06-14",
+  "comments": 0,
+  "body": "### Please read this first\n\n- I have read the Agents SDK docs.\n- I searched for related issues and did not find one for `HttpProxySink TimeoutError spool`.\n\n### Describe the bug\n\n`HttpProxySink` has a spool fallback for failed HTTP delivery, but it only catches `HTTPError` and `URLError`:\n\n```python\ntry:\n    with urlopen(req, timeout=self.timeout_s) as resp:\n        _ = resp.read(1)\nexcept (HTTPError, URLError) as e:\n    if spool_line is not None and self.spool_path is not None:\n        ... write spool_line ...\n    raise RuntimeError(...)\n```\n\nTimeouts raised directly as `TimeoutError` / socket timeout during connect or read are not caught by this block. In that case, the configured `spool_path` fallback can be skipped and the caller sees a raw timeout exception instead of the sink's `RuntimeError` wrapper.\n\n### Debug information\n\n- Agents SDK version: main branch\n- Python version: N/A, code inspection\n\n### Repro steps\n\nA small monkeypatch demonstrates the missed fallback path:\n\n```python\nfrom pathlib import Path\nfrom unittest.mock import patch\n\nfrom agents.sandbox.session.sinks import HttpProxySink\n\nsink = HttpProxySink(\n    \"http://127.0.0.1:9/events\",\n    timeout_s=0.001,\n    spool_path=Path(\"/tmp/agents-events.jsonl\"),\n)\n\n# If urlopen raises TimeoutError directly, HttpProxySink._post does not catch it,\n# so the spool write branch is skipped.\n... [3 more lines]\n```\n\nCode path:\n\n1. Open `src/agents/sandbox/session/sinks.py`.\n2. Inspect `HttpProxySink._post()`.\n3. Observe that the failure/spool branch catches `(HTTPError, URLError)` only.\n4. Direct `TimeoutError` exceptions bypass the spool branch.\n\n### Expected behavior\n\n`HttpProxySink` should treat timeout exceptions like other delivery failures: write the spool line when configured, then raise the sink's `RuntimeError` wrapper. Catching `TimeoutError` (and possibly `OSError`) alongside `HTTPError`/`URLError` would make the fallback behavior consistent."
+ },
+ {
+  "id": "OpenHands/OpenHands#19375",
+  "query_situation": "history",
+  "title": "[Bug]: Empty-chat suggestions can appear before failed-preload history replay completes",
+  "labels": [
+   "bug",
+   "priority:low",
+   "ready-for-dev"
+  ],
+  "state": "closed",
+  "state_reason": "completed",
+  "created": "2026-11-05",
+  "comments": 0,
+  "body": "I am an AI agent helping @enyst with the follow-up requested after reviewing #19235.\n\n### Operating System\n\nmacOS\n\n### Installation Method\n\nFrom source (production build served by `control-openhands launch`, using the repository launcher).\n\n### Agent Canvas Version\n\n1.35.0 at `a96855e5e94cbff253813867137cfc5cbd3b9f38`; Agent Server 1.59.0.\n\n### Bug Description\n\nAfter a saved conversation's initial REST history request exhausts its retry, Canvas opens the session WebSocket with `after_seq=-1`. The gate introduced in #19235 treats transport OPEN and a settled REST query as proof that history is known. That allows empty-chat suggestions to appear before replay delivers the saved messages. Tabs without a session activity group bypass that gate entirely.\n\nThis is a confirmed code/test regression and a request for defensive handling. The precise failed-REST/delayed-replay transition has **not** been reproduced in the running app: the current verification CLI cannot independently fail the REST preload and delay replay frames after the WebSocket handshake. Real-backend empty-chat, saved-history reload, and stop/restart checks are separate smoke evidence, not proof of this race.\n\n### Steps to Reproduce\n\nDeterministic component/provider reproduction:\n\n1. Render the real ConversationWebSocketProvider and ChatInterface, with the real history query and WebSocket hook.\n2. Make the underlying EventService history search reject through the query's retry. Keep a saved user message in the controlled browser transport.\n3. Open the transport, then deliver a sync frame advertising pending replay.\n4. Observe suggestions before delivering the durable saved message; the message then renders and removes them.\n5. Repeat for another tab without session activity and for an empty conversation that gains history during a disconnect.\n\nThe follow-up PR includes this reproducer. It controls browser transport and service responses, so it is regression coverage, not a live backend recording. A natural live reproduction still needs this particular network/server timing.\n\n### Actual Behavior\n\nOn current main, suggestions are present between transport OPEN/replay-start sync and the saved user message. Two initial integration tests fail only their premature-suggestion assertions; their saved-message rendering and empty-sync happy path complete.\n\n### Expected Behavior\n\nAn active conversation shoul ...[truncated]"
+ },
+ {
+  "id": "openai/codex#35177",
+  "query_situation": "delegation",
+  "title": "gpt-5.6-sol `ultra` effort spawns multi-agent swarms despite `features.multi_agent=false`, consuming 250–600 credits per read-only task without batching guidance",
+  "labels": [
+   "bug",
+   "exec",
+   "CLI",
+   "subagent",
+   "config"
+  ],
+  "state": "open",
+  "state_reason": null,
+  "created": "2026-07-24",
+  "comments": 2,
+  "body": "## Summary\n\nOn `gpt-5.6-sol` at `model_reasoning_effort=\"ultra\"`, `codex exec` spawns\n20+ sub-agent sessions per task even when the config explicitly sets\n`features.multi_agent=false`. Combined with the Code Mode serialization\ndescribed in #32503 / #35050, a single bounded read-only investigation task\nconsumed 7.5–17.6M raw tokens (267–605 credits at the published rate card) —\nabout 1% of a Pro weekly allowance per task. The identical task at `xhigh`\nwith batching guidance: ~150k raw tokens / ~10 credits, with an\nidentically-graded answer.\n\n## Environment\n\n- Codex CLI 0.145.0 (linux x86_64, WSL2), ChatGPT Pro auth\n- `gpt-5.6-sol`, sandbox `read-only`, `approval_policy=\"never\"`\n- Overrides per run: `mcp_servers={}`, `plugins={}`,\n  `features.multi_agent=false`, `features.memories=false`\n\n## Reproduction\n\nFixed synthetic repo (48 small modules + config + manifest; generator in\nhttps://github.com/ForrestGrump/codex-batch-bench), prompt = per-module inventory table (all reads independent\nafter reading the manifest). 2 trials per arm, arms differ only in a\nbatching instruction vs length-matched placebo via `developer_instructions`.\n\n## Observed (per trial)\n\n| arm | sessions spawned | model cycles | raw tokens | credits | Promise.all* cells |\n|---|---|---|---|---|---|\n| no batching guidance | 23, 25 | 305, 652 | 7.5M, 17.6M | 267, 605 | 0, 0 |\n| batching guidance | 8, 6 | 120, 78 | 3.4M, 2.3M | 138, 101 | 18, 19 |\n\nBoth arms produced correct, equivalent answers (48/48 modules, 40/40 config\nkeys). Sub-sessions were identified by `session_meta.cwd` in\n`~/.codex/sessions` rollout logs; counts are a lower bound.\n\n## Expected\n\n1. `features.multi_agent=false` should gate all sub-agent spawning,\n   including ultra's internal orchestration — or the docs should state that\n   ultra ignores it.\n2. Ultra's orchestrator and sub-agents should batch independent Code Mode\n   reads (see #35050) — at minimum, effort-conditional guidance, since the\n   serialization also appears at xhigh/max but not at high and below.\n\n## Notes\n\n- Sub-agents inherit the parent process's resolved config, including\n  `-c developer_instructions` overrides (verified: 0/48 placebo-arm\n  sub-sessions contained the globally-configured instruction text when the\n  CLI override replaced it).\n- Full effort curve and real-repo replication data in my comment on #35050:\n  #35050"
+ },
+ {
+  "id": "cline/cline#9011",
+  "query_situation": "history",
+  "title": "When tasks grow beyond ~5-10MB (measured by `api_conversation_history.json` + `ui_messages.json`), clicking on them in RustRover/VS Code can cause the IDE to become unresponsive or freeze indefinitely.",
+  "labels": [
+   "stale",
+   "P2",
+   "Investigation Needed",
+   "JetBrains",
+   "Bot Responded"
+  ],
+  "state": "closed",
+  "state_reason": "not_planned",
+  "created": "2026-02-01",
+  "comments": 3,
+  "body": "### Plugin Type\n\nJetBrains Plugin\n\n### Cline Version\n\n3.52.0\n\n### What happened?\n\n## Current Behavior\n\n- Tasks can grow to 10MB+ during long conversations (2000+ messages)\n- No warning is provided when tasks reach problematic sizes\n- Clicking on large tasks causes UI freeze due to JSON parsing + rendering\n- Users must manually diagnose and fix the issue (task splitting, removal, etc.)\n- The `conversationHistoryDeletedRange` field shows Cline is aware of large conversations, but doesn't prevent UI issues\n\n## Root Cause\n\nThe issue occurs when:\n1. Large JSON files (6MB+ `api_conversation_history.json`, 4MB+ `ui_messages.json`) need to be parsed\n2. The IDE UI attempts to render thousands of messages\n3. This overwhelms the UI thread, causing unresponsiveness\n\n## Expected Behavior\n\nCline should:\n1. **Warn users** when a task exceeds a size threshold (e.g., 5MB)\n2. **Offer to auto-archive** large tasks to prevent future freezes\n3. **Display task size** in the task list UI\n4. **Provide a \"Continue in new task\"** option for large active tasks\n\n## Suggested Solutions\n\n### Option 1: Size Warning\nDisplay a warning when task exceeds 5MB:\n\n⚠️ This task is getting large (5.2MB).\nConsider starting a new task to prevent performance issues.\n[Continue Anyway] [Start New Task] [Auto-Archive Old Tasks]\n\n### Option 2: Auto-Archive\nAutomatically move tasks >5MB to an archive directory and show them as read-only in the UI.\n\n### Option 3: Lazy Loading\nLoad large task messages in chunks/pages rather than all at once.\n\n### Option 4: Task Size Indicator\nShow task size in the task list:\n\n✓ one more thing... (10.2MB) ⚠️\n✓ implement feature X (2.1MB)\n✓ fix bug Y (890KB)\n\n## Environment\n\n- **Cline Version**: 3.52.0\n- **IDE**: RustRover 2025.3\n- **OS**: macOS\n- **Task Size**: 10.5MB (2016 UI messages, 590 API messages)\n\n## Workaround\n\nManual task splitting:\n1. Backup `.cline` directory\n2. Split large task JSON files at midpoint\n3. Create two new task directories\n4. Update `taskHistory.json` accordingly\n\n## Additional Context\n\nThe `taskHistory.json` metadata includes a `size` field, suggesting Cline tracks task sizes, but this isn't currently used for warnings or UX improvements.\n\n### Steps to reproduce\n\n1. Work on a long-running task with many back-and-forth exchanges\n2. Let the task grow to ~2000+ messages (~10MB total)\n3. Close and reopen the IDE\n4. Try to click on the large task in Cline ...[truncated]"
+ },
+ {
+  "id": "langchain-ai/langgraph#8185",
+  "query_situation": "resume",
+  "title": "Checkpoint serialization rejects fractions.Fraction and complex (TypeError) though Decimal is supported",
+  "labels": [
+   "external"
+  ],
+  "state": "closed",
+  "state_reason": "not_planned",
+  "created": "2026-06-24",
+  "comments": 12,
+  "body": "### Checked other resources\n\n- [x] This is a bug, not a usage question.\n- [x] I added a clear and descriptive title that summarizes this issue.\n- [x] I used the GitHub search to find a similar issue and didn't find it.\n- [x] I am sure that this is a bug in LangGraph rather than my code.\n- [x] The bug is not resolved by updating to the latest stable version of LangGraph.\n- [x] This is not related to the langchain-community package.\n- [x] I posted a self-contained, minimal, reproducible example. A maintainer can copy it and run it AS IS.\n\n### Related Issues / PRs\n\n`JsonPlusSerializer` already supports `Decimal`, `UUID`, `datetime`, `Path`, IP addresses, etc.; `Fraction` and `complex` are the gap.\n\n### Reproduction Steps / Example Code (Python)\n\n```python\nfrom decimal import Decimal\nfrom fractions import Fraction\nfrom langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer\n\ns = JsonPlusSerializer()\n\ns.loads_typed(s.dumps_typed(Decimal(\"1.5\")))   # OK -> Decimal('1.5')\ns.loads_typed(s.dumps_typed(Fraction(1, 3)))    # TypeError: Type is not msgpack serializable: Fraction\ns.loads_typed(s.dumps_typed(complex(1, 2)))     # TypeError: Type is not msgpack serializable: complex\n```\n\n### Error Message and Stack Trace (if applicable)\n\n```\nTypeError: Type is not msgpack serializable: Fraction\nTypeError: Type is not msgpack serializable: complex\n```\n\n### Description\n\n`JsonPlusSerializer` special-cases many stdlib types in `_msgpack_default` (`libs/checkpoint/langgraph/checkpoint/serde/jsonplus.py`) — including `Decimal` — but not `fractions.Fraction` or the builtin `complex`. Since neither is natively serializable by `ormsgpack`, both fall through to `default` and raise `TypeError`.\n\nThe effect: a graph whose checkpointed state contains a `Fraction` (exact rational arithmetic) or a `complex` number (scientific / signal-processing agents) cannot be checkpointed at all — `put`/`aput` raises. This is an inconsistency with the already-supported `Decimal`, and both have an obvious lossless representation.\n\nI'm happy to fix this by adding `Fraction` and `complex` handlers to `_msgpack_default` that mirror the existing `Decimal` handler (encode via constructor args, reconstruct with the standard constructor), with round-trip tests. Glad to align on the approach first.\n\n### System Info\n\n`langgraph-checkpoint` on `main`; default `JsonPlusSerializer` (msgpack path). Python 3. ...[truncated]"
+ },
+ {
+  "id": "openai/openai-agents-python#4597",
+  "query_situation": "history",
+  "title": "realtime: conversation.item.retrieved regresses completed history items to in_progress",
+  "labels": [
+   "feature:realtime"
+  ],
+  "state": "closed",
+  "state_reason": "completed",
+  "created": "2026-08-23",
+  "comments": 1,
+  "body": "### Please read this first\n\n- **Have you read the docs?** [Agents SDK docs](https://openai.github.io/openai-agents-python/) — yes, including the Realtime sections.\n- **Have you searched for related issues?** Yes.\n\n### Describe the bug\n\n`conversation_item_to_realtime_message_item` in `src/agents/realtime/openai_realtime.py` hardcodes `\"status\": \"in_progress\"` when converting a server `ConversationItem`, so the status carried by the server payload is dropped.\n\nThis is reachable in a default voice session. After the assistant produces audio, `_current_item_id` points at the assistant's audio item (set in `_handle_audio_delta`). When the user's next utterance finishes transcription, the handler for `conversation.item.input_audio_transcription.completed` sends `conversation.item.retrieve` for that item, and the server replies with `conversation.item.retrieved` carrying the item's actual status (`completed`). The hardcoded conversion rewrites that to `in_progress`, and the session history merge keeps the incoming status, so the completed assistant item regresses to `in_progress` in history after every user turn, with nothing to restore it. The same retrieve is also triggered by `conversation.item.truncated`.\n\nThe GA conversation item models do carry `status: Optional[Literal[\"in_progress\", \"completed\", \"incomplete\"]]`, so the value is available on the parsed item and just needs to be passed through.\n\nEffect: history items flip back to `in_progress` permanently, and consumers watching `RealtimeHistoryUpdated` see stale statuses plus a spurious extra update per user turn.\n\n### Debug information\n\n- Agents SDK version: 0.22.0 (also present on current main)\n- Python version: 3.12\n- Operating system: Linux\n- Model and model provider: any realtime model; the repro below is offline with a stubbed websocket\n- Does the issue reproduce with the latest Agents SDK release? Yes.\n- Does the issue occur consistently or intermittently? Consistently — it fires on every user utterance that follows assistant audio when input transcription is enabled.\n\n### Repro steps\n\n```python\nimport asyncio\nimport base64\nimport json\nfrom unittest.mock import AsyncMock, Mock\n\nfrom agents.realtime.agent import RealtimeAgent\nfrom agents.realtime.items import AssistantMessageItem\nfrom agents.realtime.openai_realtime import OpenAIRealtimeWebSocketModel\nfrom agents.realtime.session import RealtimeSession ...[truncated]"
+ },
+ {
+  "id": "cline/cline#10926",
+  "query_situation": "history",
+  "title": "Bedrock client error: image bytes serialized as dict instead of bytes when replaying conversation history",
+  "labels": [
+   "stale",
+   "VS Code"
+  ],
+  "state": "open",
+  "state_reason": null,
+  "created": "2026-05-20",
+  "comments": 2,
+  "body": "### Plugin Type\n\nVSCode Extension\n\n### Cline Version\n\n2.1.0\n\n### Beta version\n\n- [ ] I am using a beta version of Cline\n\n### What happened?\n\nWhen a browser_action screenshot is captured and stored in conversation history, replaying that context to AWS Bedrock causes a parameter validation failure. The image bytes field (which should be `bytes` or `bytearray`) gets deserialized from JSON as a Python `dict` with integer string keys (e.g., `{'0': 82, '1': 73, ...}`) instead of actual binary bytes. This causes the Bedrock client to throw: `Invalid type for parameter messages[N].content[1].image.source.bytes, value: {...}, type: <class 'dict'>, valid types: <class 'bytes'>, <class 'bytearray'>, file-like object`. The user expected the conversation with screenshots to continue working normally without any internal server error.\n\n### Steps to reproduce\n\n1. Use the browser_action tool to take a screenshot (e.g., launch a browser, navigate to a page, and capture a screenshot).\n2. Continue the conversation so that the screenshot-containing message is stored in conversation history (around message index 62 or deeper in a long context).\n3. On a subsequent API call, the agent replays the full conversation history to the Bedrock client.\n4. The Bedrock client throws a parameter validation error because the image bytes have been round-tripped through JSON serialization and are now a dict instead of bytes.\n\n### Provider/Model\n\nacs-copilot / us.anthropic.claude-sonnet-4-6\n\n### System Information\n\nVisual Studio Code: 1.120.0, Node.js: v22.22.1, Architecture: arm64"
+ },
+ {
+  "id": "openai/openai-agents-python#3266",
+  "query_situation": "switch",
+  "title": "Clarify whether retry-after delays should respect retry max_delay",
+  "labels": [
+   "feature:core"
+  ],
+  "state": "closed",
+  "state_reason": "completed",
+  "created": "2026-05-08",
+  "comments": 2,
+  "body": "### Please read this first\n\n- **Have you read the docs?** Yes. The runner-managed retry docs say `backoff` is the default delay strategy when the policy retries without returning an explicit delay, and `retry_policies.retry_after()` uses the retry-after delay. That is why I am filing this to confirm the intended boundary.\n- **Have you searched for related issues?** Yes. I searched for related `retry_after`, `Retry-After`, `max_delay`, and model retry issues/PRs and did not find a direct match.\n\n### Describe the bug\n\nA very large provider `retry_after` hint is used as the runner-managed retry sleep delay even when `ModelRetryBackoffSettings.max_delay` is much smaller. This can make an SDK-managed retry wait for an unexpectedly long time. It is unclear whether `max_delay` is intended to cap only exponential backoff delays or all runner-managed retry sleeps, including retry-after hints.\n\n### Debug information\n\n- Agents SDK version: `0.17.0`\n- Python version: Python 3.12.1\n- Revision: `683b6e79`\n\n### Repro steps\n\nRun this script from the repository root:\n\n```python\nimport asyncio\nfrom unittest.mock import patch\n\nimport httpx\nfrom openai import APIConnectionError\n\nfrom agents.retry import (\n    ModelRetryAdvice,\n    ModelRetryBackoffSettings,\n    ModelRetrySettings,\n    retry_policies,\n)\nfrom agents.run_internal.model_retry import get_response_with_retry\n... [39 more lines]\n```\n\nActual result:\n\n```text\n[999999.0]\n```\n\n### Expected behavior\n\nPlease confirm the intended behavior. If `max_delay` is meant to cap every runner-managed retry sleep, the retry-after delay should be capped at `1.0` in this repro. If retry-after hints are intentionally allowed to exceed `max_delay`, the docs should probably call out that `max_delay` only applies when no policy returns an explicit delay."
+ },
+ {
+  "id": "anomalyco/opencode#24090",
+  "query_situation": "history",
+  "title": "Assistant messages in history replay are missing `tool_calls` field, breaking OpenAI-compatible providers",
+  "labels": [],
+  "state": "closed",
+  "state_reason": "not_planned",
+  "created": "2026-04-24",
+  "comments": 5,
+  "body": "When opencode replays conversation history to an OpenAI-compatible API endpoint, assistant messages that originally contained tool calls are sent with only `{role: \"assistant\", content: \"...\"}` — the `tool_calls` field is completely absent. The corresponding `role: \"tool\"` result messages are present with valid `tool_call_id` values, creating orphaned tool results with no matching tool call.\n\nThis breaks any OpenAI-compatible proxy, gateway, or provider that relies on the `tool_calls` ↔ `tool_call_id` pairing to reconstruct the conversation structure.\n\n## Expected behavior\n\nWhen the model generates a tool call and the result is returned, the **next** request to the API should replay the full conversation including:\n\n```json\n{\n  \"role\": \"assistant\",\n  \"content\": \"I'll explore the project structure.\",\n  \"tool_calls\": [\n    {\n      \"id\": \"tool_rvzW22DjYhyE1u7kAvtxJEkP\",\n      \"type\": \"function\",\n      \"function\": {\n        \"name\": \"bash\",\n        \"arguments\": \"{\\\"cmd\\\": \\\"ls -la\\\"}\"\n      }\n    }\n  ]\n}\n```\n\nfollowed by:\n\n```json\n{\n  \"role\": \"tool\",\n  \"tool_call_id\": \"tool_rvzW22DjYhyE1u7kAvtxJEkP\",\n  \"content\": \"total 88\\ndrwxr-xr-x@ 10 bymiller staff 320 Apr 21 19:20 .\\n...\"\n}\n```\n\n## Actual behavior\n\nThe assistant message is sent **without** `tool_calls`:\n\n```json\n{\n  \"role\": \"assistant\",\n  \"content\": \"I'll start by exploring the project structure and examining the key files.\"\n}\n```\n\nThe tool result message IS correctly sent:\n\n```json\n{\n  \"role\": \"tool\",\n  \"tool_call_id\": \"tool_rvzW22DjYhyE1u7kAvtxJEkP\",\n  \"content\": \"/Users/bymiller/src/task\\ntotal 88\\ndrwxr-xr-x@ 10 bymiller staff 320 Apr 21 19:20 .\\n...\"\n}\n```\n\n## Diagnostic evidence\n\nI added logging at the entry point of our OpenAI-compatible proxy to inspect the raw messages from opencode. Here is exactly what we see:\n\n**Assistant messages (sampled first 3):**\n```json\n[\n  {\n    \"keys\": [\"role\", \"content\"],\n    \"hasToolCalls\": false,\n    \"hasFunctionCall\": false,\n    \"contentType\": \"string\",\n    \"contentIsArray\": false,\n    \"contentSnippet\": \"I'll start by exploring the project structure and examining the key files.\"\n  },\n  {\n    \"keys\": [\"role\", \"content\"],\n    \"hasToolCalls\": false,\n    \"hasFunctionCall\": false,\n... [14 more lines]\n```\n\n**Tool result messages (sampled first 2):**\n```json\n[\n  {\n    \"keys\": [\"role\", \"content\", \"tool_call_id\"],\n    \"tool_call_id\": \"tool_rvzW22DjYhyE1u7kAvtxJEkP\",\n    \"cont ...[truncated]"
+ },
+ {
+  "id": "anomalyco/opencode#56305",
+  "query_situation": "switch",
+  "title": "V2 bootstrap retry stops on broken-pipe transport errors",
+  "labels": [
+   "reproduced"
+  ],
+  "state": "closed",
+  "state_reason": "completed",
+  "created": "2026-10-17",
+  "comments": 1,
+  "body": "### Description\n\nV2's shared bootstrap retry helper treats a broken-pipe transport failure (`EPIPE`) as permanent. It stops after the first request, even if the next request would succeed. Project and location bootstrap use this helper, so a connection dropped while writing can abort loading instead of using the retry budget.\n\nThe classifier in `@opencode/util/retry` recognizes `ECONNRESET`, `ECONNREFUSED`, and `ETIMEDOUT`, including nested causes, but omits `EPIPE`. [Node documents EPIPE](https://nodejs.org/api/errors.html#common-system-errors) as a write to a pipe or socket whose reader has closed. It should receive the same bounded retry treatment as a reset connection.\n\n### Plugins\n\nNone\n\n### OpenCode version\n\nV2, current `dev` (`@opencode/util` 2.0.32)\n\n### Steps to reproduce\n\nFrom `packages/util`, run with Bun:\n\n```ts\nimport { retry } from \"./src/retry.ts\"\n\nlet requests = 0\nawait retry(async () => {\n  requests++\n  if (requests === 1) {\n    const cause = Object.assign(new Error(\"write failed\"), { code: \"EPIPE\" })\n    throw new Error(\"Transport\", { cause: new TypeError(\"fetch failed\", { cause }) })\n  }\n  return \"ready\"\n}, { delay: 0 }).then(console.log, (error) => console.log(error.message, requests))\n```\n\nObserved: `Transport 1`. Expected: `ready` after the second attempt. A deterministic reproduction using the real V2 `OpenCode.make()` client, with its fetch option rejecting the first request with this error, likewise stops at one request with `Transport: fetch failed`; adding `epipe` to the transient classifier lets the second request succeed. No live server failure is required for this reproduction.\n\n### Screenshot and/or share link\n\nNot applicable; deterministic transport-error reproduction.\n\n### Operating System\n\nLinux\n\n### Terminal\n\nBash"
+ },
+ {
+  "id": "pydantic/pydantic-ai#11953",
+  "query_situation": "history",
+  "title": "Harness Shell: a repeated or empty tool_call_id in one run makes the second command silently return the first one's output",
+  "labels": [],
+  "state": "open",
+  "state_reason": null,
+  "created": "2026-10-30",
+  "comments": 1,
+  "body": "### Summary\n\nThe harness `Shell` tools `shell` and `start_command` name each job from `run_id` and `tool_call_id`. If two calls in one run have the same `tool_call_id`, the second call does not run its command. It silently returns the first call's output.\n\nThis also happens when the ID is the empty string, which `_job_id` treats as a real ID: only `None` falls back to a random job directory.\n\nCore already rejects a repeated ID within one response (#8776, #11120). This is the same ID in two responses of one run.\n\n### Steps\n\n`LocalWorkspace` + `Shell(tools=['shell'])`. A `FunctionModel` returns `shell` twice, in two responses, both with `tool_call_id='call_0'` (then with `''`). The first command is `echo FIRST > a.txt; echo FIRST`; the second is `echo SECOND > b.txt; echo SECOND`.\n\n### What happens\n\n```\n=== tool_call_id='call_0'\ncall 1 (call_0) returned: FIRST\ncall 2 (call_0) returned: FIRST\nfiles in the workspace: ['a.txt']\n=== tool_call_id=''\ncall 1 () returned: FIRST\ncall 2 () returned: FIRST\nfiles in the workspace: ['a.txt']\n```\n\nThe second command never ran, and the model was told it printed `FIRST`.\n\nI don't know which providers repeat IDs across responses in practice. The cost when one does is a silent wrong result, which is why this seems worth a guard.\n\n### Suggested fix\n\n- Treat an empty `tool_call_id` like `None` in `_job_id`.\n- When a job directory with that name already exists, attach to it only if it was launched for the same command. Write the command, or a hash of it, into the job directory at launch. On a mismatch, launch under a fresh name instead of returning the old job's output."
+ },
+ {
+  "id": "crewAIInc/crewAI#4381",
+  "query_situation": "compaction",
+  "title": "Anthropic error pattern not recognized for context window detection",
+  "labels": [
+   "no-issue-activity"
+  ],
+  "state": "closed",
+  "state_reason": "not_planned",
+  "created": "2026-02-05",
+  "comments": 2,
+  "body": "## Problem\nWhen using Anthropic/Claude models with `respect_context_window=True`, context window errors are not detected because CrewAI's error pattern matching doesn't recognize Anthropic's error message format.\n\n**Anthropic error:** `\"prompt is too long: 210094 tokens > 200000 maximum\"`\n\n## Impact\nThe `respect_context_window=True` flag enables automatic summarization when context limits are exceeded, but this feature doesn't work for Anthropic models because the error detection fails.\n\n## Root Cause\n**File:** `crewai/utilities/exceptions/context_window_exceeding_exception.py`\n\nThe `CONTEXT_LIMIT_ERRORS` list only includes OpenAI-style error patterns:\n```python\nCONTEXT_LIMIT_ERRORS: Final[list[str]] = [\n    \"expected a string with maximum length\",\n    \"maximum context length\",\n    \"context length exceeded\",\n    \"context_length_exceeded\",\n    \"context window full\",\n    \"too many tokens\",\n    \"input is too long\",\n    \"exceeds token limit\",\n]\n```\n\nBut Anthropic returns: `\"prompt is too long: 210094 tokens > 200000 maximum\"`\n\n## Related\n- PR #4371 - Implements this fix"
+ },
+ {
+  "id": "anomalyco/opencode#40474",
+  "query_situation": "switch",
+  "title": "V2: agent/mode switches are invisible to the model — plan agent has no system prompt, no reminders in the request path (v1 parity gap)",
+  "labels": [
+   "2.0"
+  ],
+  "state": "closed",
+  "state_reason": "completed",
+  "created": "2026-08-04",
+  "comments": 4,
+  "body": "## Summary\n\nIn opencode2 (V2), after switching mode/agent (Build ↔ Plan, or to any custom primary agent), the model has **no way to know which mode it is in**:\n\n1. The `agent-switched` message part written on every mode switch is **silently dropped** when session history is converted to LLM context.\n2. The built-in `plan` agent only overrides permissions — it has **no `system` override**, so the system prompt is byte-identical before and after the switch.\n3. **No reminder-injection code exists anywhere in the V2 request path.** The v1 `SessionReminders` mechanism (`packages/opencode/src/session/reminders.ts`, the \"Plan mode is active...\" / \"Your operational mode has changed from plan to build...\" synthetic parts) was never ported to V2.\n\nThis is the parity gap explicitly acknowledged but left untracked in the closing comment of #40395:\n\n> There is a separate plan-mode parity gap: V2's built-in `plan` agent currently changes permissions but has no plan-specific system prompt, while the cited `session/reminders.ts` and `OPENCODE_EXPERIMENTAL_PLAN_MODE` belong to V1 and are not part of the V2 request path. That should be tracked independently from the disproven custom-agent claim.\n\nThis issue is that independent tracking.\n\n## Why the model cannot know the mode\n\n### 1. `agent-switched` parts are discarded in the LLM projection\n\nSwitching agent publishes `session.agent.selected`, which appends a `type: \"agent-switched\"` message to the session timeline. But in `packages/core/src/session/runner/to-llm-message.ts`:\n\n```ts\nfunction toLLMMessage(message: SessionMessage.Info, ...): Message[] {\n  switch (message.type) {\n    case \"agent-switched\":\n    case \"model-switched\":\n      return []\n    ...\n```\n\nThe only artifact of a mode switch is a TUI timeline label (\"Switched agent to plan\"); the model receives nothing.\n\n### 2. The plan agent has no system prompt\n\nIn `packages/core/src/plugin/agent.ts`, the `plan` agent only sets name/description/permissions:\n\n```ts\ndraft.update(Agent.ID.make(\"plan\"), (item) => {\n  item.name = Agent.Name.make(\"Plan\")\n  item.description = \"Plan mode. Disallows all edit tools.\"\n  item.mode = \"primary\"\n  item.permissions.push(\n    { action: \"question\", resource: \"*\", effect: \"allow\" },\n    { action: \"edit\", resource: \"*\", effect: \"deny\" },\n  )\n})\n```\n\nUnlike `explore`/`compaction`/`title`/`summary`, it does not set `item.system`. Since `packages ...[truncated]"
+ },
+ {
+  "id": "openai/openai-agents-python#4144",
+  "query_situation": "delegation",
+  "title": "Streamed handoff calls are emitted as both tool_called and handoff_requested",
+  "labels": [
+   "feature:core"
+  ],
+  "state": "closed",
+  "state_reason": "completed",
+  "created": "2026-08-03",
+  "comments": 0,
+  "body": "### Describe the bug\n\nIn a streamed run, a handoff tool call is emitted **twice** as a `RunItemStreamEvent`: once as `tool_called` (wrapping a `ToolCallItem`) and once as `handoff_requested` (wrapping a `HandoffCallItem`). Both events wrap the exact same raw `function_call` object (same `call_id`, same Python object identity).\n\nThis contradicts:\n\n- `docs/streaming.md`, which documents a fixed mapping where handoff requests surface as `handoff_requested` and tool calls surface as `tool_called`.\n- `agents.run_internal.streaming.stream_step_items_to_queue`, which maps `HandoffCallItem` -> `handoff_requested` and `ToolCallItem` -> `tool_called`, and the streamed run loop, which deliberately filters `HandoffCallItem`s out of the post-turn batch so the item is emitted exactly once.\n- The non-streaming path and `RunResultStreaming.new_items`, neither of which ever contains a `ToolCallItem` for a handoff call.\n\nThe extra event comes from the eager tool-call emitter added in #1300 (`run_single_turn_streamed`). It emits `tool_called` for any `ResponseOutputItemDoneEvent` whose item is a tool-call type, without excluding calls whose name resolves to a handoff.\n\nConsumers that render progress from `tool_called` (a common pattern, and the one used in the `docs/streaming.md` example) show the handoff as if it were a regular tool call, and any per-`tool_called` state transition or counter runs once too often for handoffs.\n\n### Debug information\n- Agents SDK version: `main` @ 9f4292e5d8235fcec85ae5670a99c51aabd89281 (also present in v0.19.2)\n- Python version: 3.12.13\n- Operating system: macOS 15 (darwin 24.6.0)\n- Model and model provider: reproducible with a local fake model; no API key or live request needed\n- Does the issue reproduce with the latest Agents SDK release? Yes\n- Does the issue occur consistently or intermittently? Consistently\n\n### Repro steps\n\nUsing the repository's own test fakes (no API key, no network):\n\n```python\nimport asyncio\n\nfrom agents import Agent, Runner\n\nfrom tests.fake_model import FakeModel\nfrom tests.test_responses import get_handoff_tool_call, get_text_message\n\nasync def main() -> None:\n    english_agent = Agent(name=\"EnglishAgent\", model=FakeModel())\n\n    model = FakeModel()\n    model.add_multiple_turn_outputs(\n... [17 more lines]\n```\n\nActual output:\n\n```text\ntool_called             tool_call_item      4585825584\nhandoff_requested       hand ...[truncated]"
+ },
+ {
+  "id": "microsoft/autogen#7208",
+  "query_situation": "delegation",
+  "title": "Showcase: SDLC Automation with 22 Multi-Agent System",
+  "labels": [],
+  "state": "closed",
+  "state_reason": "completed",
+  "created": "2026-02-05",
+  "comments": 1,
+  "body": "## Overview\n\nWe've built a production multi-agent system for SDLC automation that demonstrates AutoGen patterns at scale. Proposing to add it to AutoGen's showcase/examples.\n\n## What We Built\n\n**22 specialized agents** covering the full software development lifecycle:\n\n| Category | Agents | Description |\n|----------|--------|-------------|\n| **Quality Gates** | Design Review, Regression Oracle | Architecture validation, ML-based risk prediction |\n| **Code Health** | Tech Debt Scanner, Safety Compliance | Debt identification, license/vulnerability audits |\n| **Innovation** | AI Incubation Suite (4 agents) | Intake → evaluation → show & tell → metrics |\n| **Governance** | Trust Agent, Governance Agent | Policy enforcement, compliance tracking |\n| **Analytics** | KPI Insights, Engineering Metrics | Team performance, delivery analytics |\n\n## Multi-Agent Patterns Used\n\n1. **Orchestration** - Central orchestrator delegates to specialized agents\n2. **Handoff chains** - Design Review → Tech Debt → Regression Oracle pipeline\n3. **Parallel execution** - Independent agents run concurrently\n4. **Shared context** - Agents share findings via structured artifacts\n\n## Integration\n\n- Built on **Agent OS** kernel\n- **Azure OpenAI** for reasoning\n- **GitHub Copilot** integration via Octane CLI\n- Python SDK with CLI interface\n\n## Resources\n\n| Resource | Link |\n|----------|------|\n| Agent Specifications | https://github.com/azure-core/sdlc_agents |\n| Working Implementations | https://github.com/azure-core/ms-agents-poc |\n| Copilot Integration | https://github.com/azure-core/octane |\n\n## Proposal\n\nWould love to contribute this as:\n- **Gallery/Showcase entry** demonstrating enterprise multi-agent deployment\n- **Example notebook** showing SDLC agent orchestration patterns\n\nHappy to adapt to whatever format works best for the AutoGen community!\n\n/cc @mosiddi"
+ },
+ {
+  "id": "openai/codex#16358",
+  "query_situation": "delegation",
+  "title": "Subagent/team UI not surfaced on resumed history threads",
+  "labels": [
+   "bug",
+   "subagent"
+  ],
+  "state": "open",
+  "state_reason": null,
+  "created": "2026-03-31",
+  "comments": 1,
+  "body": "## Summary\nWhen resuming a Codex thread from history, subagents can still run and produce results, but the subagent/team UI is not surfaced to the user the way it is in a fresh/live thread. This makes it hard to understand what is happening during delegated work.\n\n## Expected behavior\nIf subagent activity is available for the thread, the Codex app should surface the active team/task state consistently, including on resumed threads, so the user can:\n- see that subagents were spawned\n- see which agents are working on which task\n- inspect agent activity/results as work progresses\n\n## Actual behavior\nIn a resumed thread:\n- subagents are active on the backend side\n- delegated work still happens\n- but the visible team/task UI is not exposed to the user\n- from the user perspective, there is no clear indication that a team is running unless the assistant manually reports it in chat\n\n## Repro\n1. Start a thread in the Codex app where subagents/team activity is visible.\n2. Leave the thread and later resume it from history.\n3. Ask Codex to send a multi-agent team on a task.\n4. Observe that subagent work can still happen, but the visible team/task UI is missing or not surfaced as before.\n\n## Notes\n- The distinguishing factor observed here was that the thread was resumed from history; the same project/task previously exposed visible team/task activity.\n- Codex docs indicate subagent activity is surfaced in the Codex app/CLI, so the resumed-thread behavior appears inconsistent.\n- This creates UX confusion because the user cannot tell what task delegation is active or what the agents are doing.\n\n## Impact\nThis makes team workflows much harder to trust/debug in resumed threads because the user loses visibility into:\n- active delegated tasks\n- agent ownership\n- progress/results\n\n## Environment\n- Codex app on Windows\n- Thread resumed from history\n- Multi-agent/subagent workflow active"
+ },
+ {
+  "id": "openai/codex#37030",
+  "query_situation": "delegation",
+  "title": "Codex App loses thread history after cross-thread delegation messages",
+  "labels": [
+   "bug",
+   "app",
+   "subagent",
+   "session"
+  ],
+  "state": "open",
+  "state_reason": null,
+  "created": "2026-08-05",
+  "comments": 0,
+  "body": "## What version of the Codex App are you using?\n\nCodex App 26.730.61639 (bundle build 6234)\n\nBundled runtime: `codex-cli 0.147.0-alpha.1.2`\n\n## What subscription do you have?\n\nUnknown / not surfaced in the local trace.\n\n## What platform is your computer?\n\n`Darwin 25.5.0 arm64 arm`\n\n## What issue are you seeing?\n\nA long-running Codex App thread can lose its model-visible conversation history after it receives a background cross-thread delegation message. The complete transcript remains present in the UI and local session JSONL, and `read_thread` can still retrieve the previous turns. However, subsequent model requests contain only the latest prompt and the assistant responds as if it cannot see earlier turns.\n\nThis is different from normal context compaction: there was no new `contextCompaction` event at either failure boundary, and no summary of recent turns was supplied. The model and effort also remained unchanged (`gpt-5.6-sol`, `xhigh`).\n\nObserved thread/session ID: `019fcff5-1191-7080-8441-4a94e1297845`\n\n## What steps can reproduce the bug?\n\n1. Create or resume a long-running Codex App thread. In this case, the thread was forked from an older local thread, used `history_mode: legacy`, and contained earlier compactions.\n2. Have another Codex task send a background handoff/delegation message to the main thread. It is stored as a user message wrapped in `<codex_delegation>`.\n3. Continue chatting in the main thread and ask a follow-up that depends on the immediately preceding turns.\n4. Observe that the assistant gives a generic answer or explicitly says that only the current message is visible.\n5. Inspect the session trace. The full transcript is still stored, but request token usage collapses to approximately the size of the new prompt.\n\nTwo observed transitions:\n\n- Before the first delegation, a normal request used 115,650 input tokens (110,336 cached). The delegation request used only 177 input tokens (0 cached). The following direct user turns used 62, 15, and 17 input tokens.\n- After context was later rehydrated, a normal request used 190,230 input tokens (182,016 cached). The next delegation request used only 181 input tokens (0 cached). Subsequent turns used 236, 569, 14, 476, and 19 input tokens, all with 0 cached input tokens.\n\nThe first failure temporarily recovered only when a later turn received a fresh developer skills block and `world_state`;  ...[truncated]"
+ },
+ {
+  "id": "OpenHands/OpenHands#17151",
+  "query_situation": "history",
+  "title": "[Bug]: Dockerfile paths lose syntax highlighting in tool results and diffs",
+  "labels": [
+   "bug",
+   "frontend",
+   "agent-canvas",
+   "priority:low",
+   "release-note-required",
+   "ready-for-dev"
+  ],
+  "state": "closed",
+  "state_reason": "completed",
+  "created": "2026-09-04",
+  "comments": 1,
+  "body": "### Operating System\n\nWindows\n\n### Installation Method\n\nFrom source (`npm run dev` / `npm run dev:minimal`)\n\n### Agent Canvas Version\n\n1.16.0 / main at fe09f319b0e66dbbcd2779e6b44c928d8516b44d\n\n### Bug Description\n\n`getLanguageFromPath()` recognizes a bare `Dockerfile`, but returns `text` for `deploy/Dockerfile`, an absolute POSIX path, or a Windows path. File-editor tool results consequently show Dockerfile contents without syntax highlighting. The Monaco diff viewer uses the same resolver. The function splits the entire path on dots without first extracting its final filename.\n\n### Steps to Reproduce\n\nReproduced in the actual Canvas UI with `npm run dev:mock` on Windows, Node 24.19.0. No live LLM is needed.\n\n1. Check out main at `fe09f319b0e66dbbcd2779e6b44c928d8516b44d` and run `npm ci`.\n2. Apply the [reproduction fixture patch](https://github.com/jabrailkhalil/OpenHands/blob/c8250a18aee89b41c7e45cb7d93781b51601e6a7/.pr/dockerfile-language/fixture.patch). It changes the existing canvas-demo fixture to a file-editor observation for `/workspace/project/deploy/Dockerfile`.\n3. Run `npm run dev:mock`, open `http://localhost:3001`, add the suggested local mock backend, and skip LLM setup.\n4. Open **Generated canvas demo** and expand **Wrote to Dockerfile/**.\n\nThe fixture supplies data only; the real chat and syntax-highlighter components render the result. [Full reproduction notes](https://github.com/jabrailkhalil/OpenHands/blob/c8250a18aee89b41c7e45cb7d93781b51601e6a7/.pr/dockerfile-language/README.md).\n\n### Actual Behavior\n\nThe Dockerfile instructions and strings are all rendered as plain text.\n\n![Dockerfile displayed without syntax highlighting on main](https://raw.githubusercontent.com/jabrailkhalil/OpenHands/c8250a18aee89b41c7e45cb7d93781b51601e6a7/.pr/dockerfile-language/before.jpg)\n\nThe LLM setup banner is expected in mock mode; this reproduction concerns rendering a persisted tool result.\n\n### Expected Behavior\n\nA Dockerfile should select the same language whether its path is a bare filename, relative, or absolute, with either POSIX or Windows separators. Its instructions and strings should retain syntax highlighting.\n\n### Relevant Logs\n\n```shell\ngetLanguageFromPath(\"Dockerfile\") => \"dockerfile\"\ngetLanguageFromPath(\"deploy/Dockerfile\") => \"text\"\ngetLanguageFromPath(\"/workspace/project/Dockerfile\") => \"text\"\ngetLanguageFromPath(\"C:\\workspace\\project\\Dock ...[truncated]"
+ },
+ {
+  "id": "openai/codex#51919",
+  "query_situation": "history",
+  "title": "[macOS] Quick Chat omits completed final answers and stays on thinking/search activity after reopening history",
+  "labels": [
+   "bug",
+   "app",
+   "session"
+  ],
+  "state": "open",
+  "state_reason": null,
+  "created": "2026-10-08",
+  "comments": 3,
+  "body": "### What version of the Codex App are you using (From “About Codex” dialog)?\n\n26.1002.52244 (build 13536), macOS desktop app, bundle ID `com.openai.codex`.\n\n### What subscription do you have?\n\nNot included in this redacted report.\n\n### What platform is your computer?\n\n`Darwin 25.2.0 arm64 arm`\n\n### What issue are you seeing?\n\nQuick Chat opened via More details displays thinking/search activity but omits the completed final answer. Reopening the affected conversation from Quick Chat history does not recover the answer.\n\nOn October 8, 2026, three related conversations were compared in the same installed client:\n\n| Anonymized conversation | Floating Quick Chat UI | Conversation-reading tool |\n| --- | --- | --- |\n| A | Final answer displays normally | One completed assistant answer, 3,449 characters |\n| B | Introductory text and search activity only | One completed assistant answer, 2,684 characters |\n| C | Completed thinking indicator only; no final answer | One completed assistant answer, 2,859 characters |\n\nThe reading tool returned `idle` / `completed` for all three, with no further pagination. For B, opening the exact same conversation ID on chatgpt.com showed the complete final answer and the completed-response state. Repeated tool reads returned the same answer while the desktop floating window remained stale. C's missing final answer was also verified against its tool-readable text; a separate browser check was not performed for C.\n\nThis is a three-conversation observation, not a controlled reproduction rate or a confirmed model-specific regression.\n\n### What steps can reproduce the bug?\n\nObserved sequence (not yet established as deterministic):\n\n1. Select text in a Codex response and use More details to open a ChatGPT Quick Chat.\n2. Allow the response to finish. The affected floating window shows thinking/search activity but no final answer.\n3. Open the same ChatGPT conversation on the web or read it through the desktop conversation-reading tool; the completed final answer is available.\n4. Reopen the affected conversation from Quick Chat history. In the observed case, the floating window still shows the old activity rather than the final answer.\n\n### What is the expected behavior?\n\nQuick Chat should display the completed final answer. Reopening a persisted conversation should restore its latest completed answer, consistent with chatgpt.com.\n\n### Additio ...[truncated]"
+ },
+ {
+  "id": "anomalyco/opencode#16699",
+  "query_situation": "resume",
+  "title": "[1.2.22] the session list keeps showing \"load more\" but fails to load successfully.",
+  "labels": [],
+  "state": "closed",
+  "state_reason": "not_planned",
+  "created": "2026-03-09",
+  "comments": 3,
+  "body": "### Description\n\nupdate to 1.2.22,the session list always keep showing \"load more\",but no more list。\nAfter rolling back to version 1.2.21, the issue persists. I tried in the TUI and can see the session list fine — only the desktop version doesn't work\n\n### Plugins\n\n_No response_\n\n### OpenCode version\n\n1.2.22\n\n### Steps to reproduce\n\n![Image](https://github.com/user-attachments/assets/baf0e75b-99a6-419a-8afe-155f1583fdf3)\n\n### Screenshot and/or share link\n\n_No response_\n\n### Operating System\n\n_No response_\n\n### Terminal\n\n_No response_"
+ },
+ {
+  "id": "anomalyco/opencode#44080",
+  "query_situation": "compaction",
+  "title": "compact silently lands reasoning-only (empty-body) summaries, causing irrecoverable context loss",
+  "labels": [],
+  "state": "closed",
+  "state_reason": "not_planned",
+  "created": "2026-08-22",
+  "comments": 5,
+  "body": "## Summary\nWhen the model used for `/compact` returns a response containing **only reasoning parts and no text part**, opencode lands that empty-body message as the session summary and reports compact as successful. The epoch replacement then permanently destroys the original conversation history — yet everything reports success, so the agent continues with an essentially empty (corrupted) context and no warning.\n\n## Reproduction — 100% reproducible (2/2 triggers)\n- opencode **v1.18.21** (latest)\n- Model: **`opencode-go/glm-5.3`** (reasoning model)\n- Triggered compaction twice on this model; **both times** compact reported success while the summary message had only a `reasoning` part and no `text` part, and the original history was lost.\n\nSteps:\n1. Use `opencode-go/glm-5.3` in a session.\n2. Trigger `/compact`.\n3. Compact reports success; the resulting summary message has no text body; the original history is gone and cannot be recovered.\n\n## Relationship to #41571\nShares the **same core failure** as #41571 (Kimi K3-256k): a reasoning model produces a reasoning-only summary (no `text` part), opencode marks it `summary: true`, lands it, and swaps in an empty summary — silently dropping history. #41571 traces this to the v1.18.15 `serialize()` flattening change in `compaction.ts` (history flattened to a wall of plain text → reasoning model analyzes instead of summarizing). `opencode-go/glm-5.3` on v1.18.21 exhibits the identical symptom at a 100% rate, suggesting the serialize-format issue affects reasoning models broadly, not just k3-256k. (I have not yet read `compaction.ts` to confirm glm-5.3's exact trigger mechanism, but the symptom + 100% rate + reasoning-model + same serialize code path make a shared root cause highly likely.)\n\n## Additional proposals\n- **L0 (stream layer):** detect/reject reasoning-only (no-text-part) responses as incomplete at stream end — upstream defense before compaction even runs.\n- **Structural detection basis:** per the `@opencode-ai/sdk` Part union, `TextPart` (`type:\"text\"`) and `ReasoningPart` (`type:\"reasoning\"`) are **independent union members** — a reasoning-only response has no text part at all and is structurally detectable, not a length-threshold heuristic (negligible false-positive risk).\n- **Irrecoverability:** once the epoch is replaced, the source material is destroyed, so any retry afterward is useless — the failure ...[truncated]"
+ },
+ {
+  "id": "openai/codex#42662",
+  "query_situation": "history",
+  "title": "Codex task shows only the first turn after reopening because thread history projection is stuck before `task_complete`",
+  "labels": [
+   "bug",
+   "app",
+   "app-server",
+   "remote"
+  ],
+  "state": "open",
+  "state_reason": null,
+  "created": "2026-09-04",
+  "comments": 9,
+  "body": "### What version of Codex CLI is running?\n\n- Codex CLI: `0.145.0\n\n### What subscription do you have?\n\nplus\n\n### Which model were you using?\n\ngpt 5.6 sol\n\n### What platform is your computer?\n\nLinux x86_64 x86_64\n\n### What terminal emulator and version are you using (if applicable)?\n\nCodex Desktop integrated terminal connected to an Ubuntu 22.04 remote host over Remote SSH. Shell: Bash (/bin/bash). TERM=dumb. No screen, tmux, or zellij multiplexer was in use. Codex Desktop app version is unavailable from the remote CLI.\n\n### Codex doctor report\n\n```json\n{\n  \"schemaVersion\": 1,\n  \"generatedAt\": \"1788490320s since unix epoch\",\n  \"overallStatus\": \"fail\",\n  \"codexVersion\": \"0.145.0\",\n  \"checks\": {\n    \"app_server.status\": {\n      \"id\": \"app_server.status\",\n      \"category\": \"app-server\",\n      \"status\": \"warning\",\n      \"summary\": \"background server socket is stale or unreachable\",\n      \"details\": {\n        \"app-server version\": \"unavailable (failed to connect to control socket)\",\n... [189 more lines]\n```\n\n### What issue are you seeing?\n\nA multi-turn Codex task on a remote SSH host displayed only its first conversation turn after the task was closed and reopened.\n\nThe later turns were not deleted. They were still present in the rollout JSONL, and Codex could continue using their context. However, the Codex UI and task-history API returned only the first turn and incorrectly marked it as `inProgress`.\n\nAffected thread ID:\n\n`01a0609d-f30e-7f21-aa14-89e24a45e114`\n\nThe raw rollout contained five completed turns, with valid `task_started` and `task_complete` events. However, `thread_history_1.sqlite` initially contained only one projected turn and two projected message items.\n\nThe projection cursor was stuck immediately before the first valid `task_complete` event:\n\n`thread_history_projection_state.next_rollout_byte_offset = 91671`\n\n`thread_history_projection_state.next_rollout_ordinal = 10`\n\nThe logs repeatedly reported:\n\n`codex_thread_store::local::thread_history_materialization`\n\n`skipping rejected rollout line while projecting: invalid type: map, expected f64`\n\nRenaming the task updated its title and sidebar recency but did not rebuild the missing history.\n\nAs a local recovery workaround, I backed up the SQLite database and reconstructed this thread's `thread_turns` and `thread_items` projection rows from the intact rollout JSONL. After the projection refreshed, a ...[truncated]"
+ },
+ {
+  "id": "openai/codex#62294",
+  "query_situation": "delegation",
+  "title": "[Windows Chat → Work] approval dialog flashes <1 second, auto-dismisses, handoff falsely reports user rejection",
+  "labels": [
+   "bug",
+   "windows-os",
+   "app",
+   "app-server"
+  ],
+  "state": "open",
+  "state_reason": null,
+  "created": "2026-11-18",
+  "comments": 5,
+  "body": "### What issue are you seeing?\n\n**ChatGPT Windows desktop app, Chat → Work handoff:** the user-facing approval dialog appears for less than one second and disappears **before the user can click Allow or Deny**. The initiating Chat tool then reports:\n```json\n{\"accepted\":false,\"message\":\"The user chose not to hand off.\"}\n```\nThe user explicitly confirms they did **not** reject the handoff; on every attempt, the UI self-dismissed before interaction. This makes an apparent *client-side handoff/approval lifecycle failure* indistinguishable from an intentional user refusal.\n\n### Environment\n\n- Windows desktop app (user confirms app is up to date as of 2026-11-18)\n- Normal Work mode opens and operates independently when selected through the desktop UI\n- Chat → Work direct handoff from an existing ongoing Chat conversation is the failing path\n- Reproduced on multiple explicit handoff attempts in the same conversation, on November 18, 2026 (Europe/Belgrade)\n- Exact package build, desktop logs and project-attached state not collected; please do not infer them.\n\n### Steps\n\n1. Open an ongoing Chat conversation in the ChatGPT Windows desktop app.\n2. Ask ChatGPT to hand off the conversation/task to local Work.\n3. Chat invokes its handoff tool.\n4. Observe approval dialog **flash briefly (<1 second) and vanish**.\n5. The user has no opportunity to choose Allow/Deny; the call nevertheless completes with `accepted:false`, `The user chose not to hand off`.\n6. Repeated retries produce the same behavior. Work launched directly from the desktop app remains available.\n\n### Expected\n\n- Approval dialog remains visible until a real user decision, with an accessible pending approval state.\n- An actual user refusal is distinguishable from dialog dismissal, UI failure, invalid session or local-chat creation failure.\n- A failed handoff returns a helpful error reason and recoverable next step, without attributing a rejection to the user.\n\n### Actual\n\n- No meaningful consent interaction is possible.\n- Repeated retries misleadingly return a user-decline message.\n- The initiating Chat cannot grant itself Windows filesystem access, and Work never receives the task via the handoff.\n\n### Related reports\n\n- #42215 — Windows Project → Local Work context-sync failures may map to `accepted:false`; similar return semantics, but the **root cause of this occurrence is not established**.\n- #60356 — macO ...[truncated]"
+ },
+ {
+  "id": "run-llama/llama_index#23151",
+  "query_situation": "history",
+  "title": "[Bug]: StreamingAgentChatResponse silently drops ThinkingBlock and ToolCallBlock when writing to history",
+  "labels": [],
+  "state": "open",
+  "state_reason": null,
+  "created": "2026-09-20",
+  "comments": 0,
+  "body": "### Bug Description\n\nIn `llama-index-core/llama_index/core/chat_engine/types.py`, `StreamingAgentChatResponse.write_response_to_history` (line 200) and `awrite_response_to_history` (line 259) call `_set_message_content(chat.message, final_text.strip())` before writing the assistant message to `memory`.\n\n`_set_message_content` overwrites `message.blocks` with a single `TextBlock`:\n```python\ndef _set_message_content(message: ChatMessage, content: str) -> None:\n    \"\"\"Update streamed message text without using the legacy content setter.\"\"\"\n    message.blocks = [TextBlock(text=content)]\n```\n\nWhen an LLM stream emits non-text content blocks alongside or before text (such as `ThinkingBlock`, `ToolCallBlock`, or `CitationBlock`), `_set_message_content` discards those blocks before `memory.put(chat.message)` runs.\n\n### Version\n\n`llama-index-core` 0.14.24\n\n### Steps to Reproduce\n\n```python\nfrom llama_index.core.base.llms.types import (\n    ChatMessage,\n    ChatResponse,\n    MessageRole,\n    TextBlock,\n    ThinkingBlock,\n    ToolCallBlock,\n)\nfrom llama_index.core.chat_engine.types import StreamingAgentChatResponse\n\nclass MockMemory:\n    def __init__(self):\n... [31 more lines]\n```\n\n### Relevant Logs/Tracebacks\n\n```shell\nSaved blocks count: 1\nSaved blocks: [TextBlock(block_type='text', text='The answer is 4.')]\nTraceback (most recent call last):\n  ...\nAssertionError\n```"
+ },
+ {
+  "id": "run-llama/llama_index#20439",
+  "query_situation": "history",
+  "title": "[Bug]: Structured LLM generates multiple tool calls which results in parsing error",
+  "labels": [
+   "bug",
+   "triage"
+  ],
+  "state": "closed",
+  "state_reason": "completed",
+  "created": "2025-12-31",
+  "comments": 6,
+  "body": "### Bug Description\n\nI am using structured LLM to generate structured json output from OpenAI model, An in consistent error happens that the LLM generates 3 different tool calls (on for each key in my schema) and this results in the following error \n\n```Traceback (most recent call last):\n  File \"<filename>\", line 99, in generate_brief\n    result = await self.llm.achat(messages)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \".venv/lib/python3.12/site-packages/llama_index_instrumentation/dispatcher.py\", line 368, in async_wrapper\n    result = await func(*args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \".venv/lib/python3.12/site-packages/llama_index/core/llms/callbacks.py\", line 76, in wrapped_async_llm_chat\n    f_return_val = await f(_self, messages, **kwargs)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \".venv/lib/python3.12/site-packages/llama_index/core/llms/structured_llm.py\", line 122, in achat\n    role=MessageRole.ASSISTANT, content=output.model_dump_json()\n                                        ^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'str' object has no attribute 'model_dump_json'\n```\n\n### Version\n\n0.13.3\n\n### Steps to Reproduce\n\nclass Chapter(BaseModel):\n    title: str = Field(..., description=\"Short, clear name (3-6 words)\")\n    description: str = Field(..., description=\"One sentence explaining the chapter\")\n\nclass Book(BaseModel):\n    briefSummaryPoints: List[str] = Field(..., description=\"List of brief summary strings\")\n    chapters: List[Chapter]\n    keyQuestions: List[str] = Field(..., description=\"List of key questions\")\n\nllm = base_llm.as_structured_llm(output_cls=Book)\nawait llm.achat(messages)\n\n### Relevant Logs/Tracbacks\n\n```shell\n\n```"
+ },
+ {
+  "id": "openai/codex#49770",
+  "query_situation": "switch",
+  "title": "[Codex Desktop] Fresh user-created thread omits cross-thread read tools while local transcript fallback works",
+  "labels": [
+   "bug",
+   "app",
+   "session"
+  ],
+  "state": "open",
+  "state_reason": null,
+  "created": "2026-10-01",
+  "comments": 1,
+  "body": "### Summary\n\nA newly created Codex Desktop thread did not receive the native cross-thread reader tools needed to inspect another Codex thread. The assistant inspected its available tool inventory, found no `read_thread` or `list_threads`, and reported that the thread connector was unavailable.\n\nThe user observed cross-thread access working in another thread in the same running app shortly beforehand. That comparison was not captured as a controlled in-transcript test.\n\n### Observed sequence\n\n1. Start a new user-created thread.\n2. Ask it to orient itself from an existing Codex thread.\n3. The assistant inspects the callable tool inventory twice, filtering for thread/rollup tools.\n4. No native Codex cross-thread reader/list tools appear, including `read_thread` and `list_threads`.\n5. The assistant says:\n\n   > The thread connector isn’t available in this session, so I’m checking the local Codex rollup records for that exact thread ID as the workspace instructions specify.\n\n6. There is no attempted connector call and no connector error response: “unavailable” is the assistant’s conclusion from the missing tool surface.\n7. The local JSONL fallback successfully locates and summarizes the referenced thread.\n\n### Environment recorded in the affected transcript\n\n- `originator`: Codex Desktop\n- `thread_source`: user\n- `source`: vscode\n- CLI version: `0.159.2`\n- Provider: OpenAI\n- Model: `gpt-6-luna`\n- Reasoning effort: `max`\n\nThe transcript does not record a Desktop build number or OS version.\n\n### Expected behavior\n\nA fresh user-created Codex Desktop thread should consistently receive the supported cross-thread tools, or the app should provide a structured explanation of why they are unavailable.\n\nA local JSONL fallback is not an equivalent replacement: it is implementation-specific, cannot reliably access every profile or host, and gives the assistant no supported way to distinguish a missing tool from an unavailable thread.\n\n### Actual behavior\n\nThe fresh thread lacks the native read/list tool surface despite needing to continue work from another thread. It can only proceed because a local transcript fallback happens to work.\n\n### Related reports\n\n- [#29223](https://github.com/openai/codex/issues/29223) — fresh sessions missing thread-management tools\n- [#30233](https://github.com/openai/codex/issues/30233) — thread-management tools not exposed\n- [#33637](https://gi ...[truncated]"
+ },
+ {
+  "id": "openai/codex#54029",
+  "query_situation": "compaction",
+  "title": "Goal continuation repeatedly fails remote compaction after ~370 seconds, leaving a long session unable to continue (0.162.1)",
+  "labels": [
+   "bug",
+   "context",
+   "connectivity",
+   "session"
+  ],
+  "state": "open",
+  "state_reason": null,
+  "created": "2026-10-14",
+  "comments": 1,
+  "body": "## What issue are you seeing?\n\nA long-running goal-backed Codex session repeatedly fails remote context compaction and cannot continue useful work. Reactivating the goal re-enters the same failure, rather than recovering the conversation. This report adds a locally verified JSONL timeline and repeat durations to related reports #38969 and #53111; it does not establish a shared root cause.\n\nExact error (10 recorded occurrences):\n\n```text\nError running remote compact task: stream disconnected before completion: Transport error: network error: error decoding response body\n```\n\nThe terminal events classify this as `codex_error_info: other`. In the final six completed continuation attempts, `last_agent_message` is null and each attempt lasts approximately 369–371 seconds. The user ultimately paused the goal and requested reconstruction in a fresh session.\n\n## Environment\n\n- Session metadata: `cli_version: 0.162.1`, `originator: codex-tui`, `source: vscode`. These are recorded metadata, not independent confirmation of the visible client UI or extension version.\n- Final model/settings: `gpt-6.1-sol`, reasoning effort `high`, provider `openai`.\n- Host checked during investigation: macOS 26.6 (25G72).\n- Subscription tier and exact IDE extension version: not established.\n- Session started 2026-10-13; failures below occurred 2026-10-14.\n- Retained rollout: 19,856 JSONL records, 63,745,364 bytes, 18 recorded successful compactions. File size is on-disk history, not a claim about request payload size or active context length.\n\n## What steps can reproduce the bug?\n\nObserved pattern (not a minimal deterministic reproduction):\n\n1. Run a substantial coding/operations task with an active persistent goal over a long session.\n2. Continue until remote compaction is needed.\n3. Observe the decode/transport error above.\n4. Reactivate the same goal to continue. Later attempts repeatedly fail after approximately six minutes without an assistant message.\n5. Repeating continuation does not restore useful execution; work must be reconstructed in a fresh session.\n\n## Sanitized evidence timeline (UTC)\n\n- Last recorded successful compaction: 2026-10-14 06:46:49.\n- Nine `Selected model is at capacity` failures were recorded between 07:00 and 07:23. These are a separate error family; causality is unknown.\n- Remote-compaction decode failures: 07:50:49, 07:59:49, 08:15:16, 10:13:01, 10:22:00,  ...[truncated]"
+ },
+ {
+  "id": "openai/codex#24230",
+  "query_situation": "compaction",
+  "title": "Codex Desktop 26.519.41501: remote compaction fails with context_length_exceeded across multiple threads",
+  "labels": [
+   "bug",
+   "windows-os",
+   "context",
+   "app"
+  ],
+  "state": "closed",
+  "state_reason": "completed",
+  "created": "2026-05-23",
+  "comments": 3,
+  "body": "### What version of the Codex App are you using (From “About Codex” dialog)?\n\nObserved from Codex Desktop logs: `26.519.41501`.\n\n### What subscription do you have?\n\nNot included in this public report.\n\n### Which model were you using?\n\n`gpt-5.5` with high/extra-high reasoning in the Codex Desktop app.\n\n### What platform is your computer?\n\nMicrosoft Windows 11, version `10.0.26200`, x64.\n\n### What issue are you seeing?\n\nMultiple Codex Desktop threads started failing automatic context compaction with the same remote compact error:\n\n```text\nError running remote compact task: { \"error\": { \"message\": \"Your input exceeds the context window of this model. Please adjust your input and try again.\", \"type\": \"invalid_request_error\", \"param\": \"input\", \"code\": \"context_length_exceeded\" } }\n```\n\nThis appears to be generated by Codex's automatic remote compaction path rather than by a new oversized user prompt. It affects multiple existing threads, including long-running project threads that previously compacted successfully.\n\nLocal log evidence, with private paths and conversation content omitted:\n\n```text\ncodex_core::compact_remote\nresponses/compact\ncontext_length_exceeded\nmodel=gpt-5.5\nmodel_context_window_tokens=Some(258400)\nall_history_items_model_visible_bytes roughly 3.06 MB to 9.22 MB on affected threads\nlast_api_response_total_tokens observed as high as 2305504 in one affected thread\n```\n\n`features list` shows request compression enabled locally:\n\n```text\nenable_request_compression stable true\nremote_compaction_v2 under development false\n```\n\nThere were also concurrent signs of feature/UI mismatch in the same Codex Desktop session: the UI exposed the thread goal/target control, but calls such as `thread/goal/get` and `thread/goal/set` failed with:\n\n```text\ngoals feature is disabled\n```\n\nThat may be unrelated, but it appeared around the same time as the compaction failures and may indicate a feature flag or desktop/app-server state mismatch.\n\n### What steps can reproduce the bug?\n\n1. Use Codex Desktop `26.519.41501` on Windows with `gpt-5.5`.\n2. Resume or continue several existing long-running Codex Desktop threads.\n3. Let automatic context compaction trigger.\n4. Observe that remote compaction fails with `context_length_exceeded`.\n5. Repeat in another long-running thread; the same failure appears again.\n\nIn this environment, the failures were observed across multipl ...[truncated]"
+ },
+ {
+  "id": "anomalyco/opencode#45249",
+  "query_situation": "compaction",
+  "title": "Native context auto-compaction never fires (session_context_epoch always 0), causing runaway token/credit consumption on GitHub Copilot",
+  "labels": [],
+  "state": "closed",
+  "state_reason": "not_planned",
+  "created": "2026-08-26",
+  "comments": 5,
+  "body": "### Description\n\n**opencode version(s) affected:** 1.18.18, 1.18.20, 1.18.21 (possibly the entire ≥1.18.15 range)\n**Provider / model:** GitHub Copilot (`github-copilot`), `claude-sonnet-5`\n**OS:** Windows\n**Third-party plugins:** none (specifically, no `@tarquinen/opencode-dcp` — see \"Relation to other issues\" below)\n\n### Summary\n\nOver 6 days of a single long-running session (multiple subagents, normal tool-call usage), opencode's native context auto-compaction never fired even once. Because the transcript was never compacted, every assistant call resent the full accumulated context, and token/credit consumption grew at a near-quadratic rate until the entire monthly GitHub Copilot credit quota was exhausted.\n\n- Session lifetime: 2026-08-19 09:51 UTC → 2026-08-25 07:33 UTC (~6 days)\n- Total messages: 516 (437 assistant / 79 user)\n- Cumulative tokens: ~212M (`tokens_cache_read` + `tokens_cache_write` + `tokens_input` on the session row)\n- Peak single day (Aug 21): ~148.5M tokens across 253 assistant messages\n- `session_context_epoch` rows for this session: **0**, for the entire lifetime\n- Provider returned `Payment Required` on 2026-08-24 at 12:24:51 and 12:27:02 UTC\n- The only 3 `agent=compaction` log lines in the whole session occurred **after** those errors (15:57–15:59 UTC that same day), and even then no compaction checkpoint was ever recorded\n\n### Why this isn't already-known / already-fixed\n\n- Not #8030 (`X-Initiator` premium-request misclassification) — that was fixed in 1.4.7, long before the versions used here (1.18.18-1.18.21).\n- Related to #43764 (DCP compress cosmetic, `session_context_epoch` stuck at 0) but **not the same root cause**: that issue's repro depends on the `@tarquinen/opencode-dcp` plugin. This environment has no such plugin installed (verified: no `dcp`/`tarquinen` references in either the project or global `opencode.json`), and the same \"compaction inert\" symptom still reproduces. This suggests native compaction itself is broken independently of that plugin, or shares an underlying root cause with #43764 that isn't plugin-specific.\n\n### Steps to reproduce\n\n1. Use opencode ≥1.18.15 with default compaction settings (no `compaction`/`autocompact` override, no compaction-related plugins).\n2. Configure `github-copilot` provider with a premium model (e.g. `claude-sonnet-5`).\n3. Run one continuous session across several days with multiple ...[truncated]"
+ },
+ {
+  "id": "langchain-ai/langchain#37177",
+  "query_situation": "delegation",
+  "title": "langchain-deepseek: Missing reasoning_content passback in _get_request_payload causes 400 error on multi-turn agent calls",
+  "labels": [
+   "deepseek",
+   "external"
+  ],
+  "state": "closed",
+  "state_reason": "not_planned",
+  "created": "2026-05-04",
+  "comments": 2,
+  "body": "### Submission checklist\n\n- [X] This is a bug, not a usage question.\n- [X] I added a clear and descriptive title that summarizes this issue.\n- [X] I used the GitHub search to find a similar question and didn't find it.\n- [X] I am sure that this is a bug in LangChain rather than my code.\n- [X] The bug is not resolved by updating to the latest stable version of LangChain (or the specific integration package).\n- [X] This is not related to the langchain-community package.\n- [X] I posted a self-contained, minimal, reproducible example. A maintainer can copy it and run it AS IS.\n\n### Package (Required)\n\n- [ ] langchain\n- [ ] langchain-openai\n- [ ] langchain-anthropic\n- [ ] langchain-classic\n- [ ] langchain-core\n- [ ] langchain-model-profiles\n- [ ] langchain-tests\n- [ ] langchain-text-splitters\n- [ ] langchain-chroma\n- [X] langchain-deepseek\n- [ ] langchain-exa\n- [ ] langchain-fireworks\n- [ ] langchain-groq\n- [ ] langchain-huggingface\n- [ ] langchain-mistralai\n- [ ] langchain-nomic\n- [ ] langchain-ollama\n- [ ] langchain-openrouter\n- [ ] langchain-perplexity\n- [ ] langchain-qdrant\n- [ ] langchain-xai\n- [ ] Other / not sure / general\n\n### Related Issues / PRs\n\nNone.\n\n### Reproduction Steps / Example Code (Python)\n\n```python\nfrom langchain.agents import create_agent\nfrom langchain_core.tools import tool\nfrom langchain.chat_models import init_chat_model\n\n@tool(description=\"query weather\")\ndef get_weather() -> str:\n    return \"sunny\"\n\nmodel = init_chat_model(model=\"deepseek-v4-flash\")\n\nagent = create_agent(\n    model=model,\n    tools=[get_weather],\n... [12 more lines]\n```\n\nNote: This code is for testing purposes only.\n\n### Error Message and Stack Trace (if applicable)\n\n```\nopenai.BadRequestError: Error code: 400\n{'error': {'message': 'The `reasoning_content` in the thinking mode must be passed back to the API.', 'type': 'invalid_request_error', 'param': None, 'code': 'invalid_request_error'}}\n\nTraceback (most recent call last):\n  File \"test_agent.py\", line 17, in <module>\n    res = agent.invoke({\"messages\": [{\"role\": \"user\", \"content\": \"...\"}]})\n  File \".../langgraph/pregel/main.py\", line 3365, in invoke\n    for chunk in self.stream(...)\n  ...\n  File \".../langchain_deepseek/chat_models.py\", line 356, in _generate\n    return super()._generate(...)\n  File \".../langchain_openai/chat_models/base.py\", line 1653, in _generate\n    _handle_openai_bad_request(e)\nopenai.BadReques ...[truncated]"
+ },
+ {
+  "id": "anomalyco/opencode#54876",
+  "query_situation": "delegation",
+  "title": "Bug Built-in subagents (general, explore) ignore configured model and use random provider models in v2.0.27",
+  "labels": [],
+  "state": "closed",
+  "state_reason": "not_planned",
+  "created": "2026-10-12",
+  "comments": 4,
+  "body": "### Description\nBuilt-in subagents (general, explore) do not respect the agents.<id>.model configuration in opencode.json. Instead of using the configured model, they use random models from the same provider.\n\n### Configuration (~/.config/opencode/opencode.json):\n```\n{\n  \"$schema\": \"https://opencode.ai/config.json\",\n  \"model\": \"opencode-go/deepseek-v4.1-flash\",\n  \"agents\": {\n    \"build\": {\n      \"mode\": \"primary\",\n      \"model\": \"opencode-go/deepseek-v4.1-flash\"\n    },\n    \"explore\": {\n      \"mode\": \"subagent\",\n      \"model\": \"opencode-go/deepseek-v4.1-flash\"\n    },\n    \"general\": {\n... [14 more lines]\n```\n\n### Expected Behavior:\n- Subagents use the model specified in agents.<id>.model configuration.\n\n### Actual Behavior:\n- Subagents use random models from the same provider. Observed models include glm-5.3, kimi-k2.7-code, and claude-haiku-5.5 — all from the opencode-go provider, but none matching the configured deepseek-v4.1-flash.\n\n### Database Evidence:\n- Querying session_v2 table shows the parent session correctly uses the configured model, but all child subagent sessions use different random models:\n\n```\nSELECT s.id, s.agent, s.model as child_model, p.model as parent_model, s.title\nFROM session_v2 s\nLEFT JOIN session_v2 p ON s.parent_id = p.id\nWHERE s.parent_id IS NOT NULL\nORDER BY s.time_created DESC;\n```\n\n### Results (from 2026-10-12):\n\n| Session | Agent | Parent Model | Child Model (Wrong) | Title |\n|---------|-------|--------------|---------------------|-------|\n| `ses_ecef6f...` | `general` | `deepseek-v4.1-flash` | `kimi-k2.7-code` | Review Task 4 |\n| `ses_ecefed...` | `general` | `deepseek-v4.1-flash` | `glm-5.3` | Implement Task 4 |\n| `ses_ecf00b5...` | `general` | `deepseek-v4.1-flash` | `kimi-k2.7-code` | Review Task 3 |\n| `ses_ecf0485...` | `general` | `deepseek-v4.1-flash` | `glm-5.3` | Implement Task 3 |\n| `ses_ecf076a...` | `general` | `deepseek-v4.1-flash` | `claude-haiku-5-5` | Implement Task 2 |\n| `ses_ecf094f...` | `general` | `deepseek-v4.1-flash` | `claude-haiku-5-5` | Implement Task 1 |\n\n### Additional Notes:\n- The parent session (build agent) correctly uses deepseek-v4.1-flash\n- All subagents spawned from that parent use different random models from the same provider\n- This is distinct from #21952 (closed as fixed) where subagents inherited the primary model — here they use entirely different random models\n- Related: #18615, #17870 ...[truncated]"
+ },
+ {
+  "id": "langchain-ai/langgraph#9749",
+  "query_situation": "switch",
+  "title": "Node retry reruns a completed @task",
+  "labels": [
+   "external"
+  ],
+  "state": "open",
+  "state_reason": null,
+  "created": "2026-11-19",
+  "comments": 3,
+  "body": "### Checked other resources\n\n- [x] This is a bug, not a usage question.\n- [x] I added a clear and descriptive title that summarizes this issue.\n- [x] I used the GitHub search to find a similar question and didn't find it.\n- [x] I am sure that this is a bug in LangGraph rather than my code.\n- [x] The bug is not resolved by updating to the latest stable version of LangGraph (or the specific integration package).\n- [x] This is not related to the langchain-community package.\n- [x] I posted a self-contained, minimal, reproducible example. A maintainer can copy it and run it AS IS.\n\n### Related Issues / PRs\n\n- [#8393](https://github.com/langchain-ai/langgraph/issues/8393) covers a child that is still running when its parent retries. Both calls have the same task ID, but the runner misses the match. In this reproduction, the child has finished and the retry gives it a different task ID. Comparing IDs as proposed in #8393 still produces the output below.\n- [#9478](https://github.com/langchain-ai/langgraph/issues/9478) covers retry and resume for a subgraph.\n\n### Reproduction Steps / Example Code (Python)\n\n```python\nfrom typing import TypedDict\n\nfrom langgraph.checkpoint.memory import InMemorySaver\nfrom langgraph.func import task\nfrom langgraph.graph import END, START, StateGraph\nfrom langgraph.types import Command, RetryPolicy, interrupt\n\nrecorded: list[str] = []\n\n@task\ndef allocate() -> str:\n    allocated = f\"id-{len(recorded)}\"\n... [47 more lines]\n```\n\n### Description\n\nA node calls a checkpointed `@task`, then raises a retryable error after the task succeeds. The node pauses for input on its second attempt.\n\n**Expected behavior**\n\nThe task runs once. The retry reuses `id-0`, and both interrupt and resume report `id-0`.\n\n**Actual behavior**\n\nThe task runs twice. The interrupt reports `id-1` and resume reports `id-0`.\n\n```text\ncalls ['id-0', 'id-1']\ninterrupt id-1\nresumed id-0\ncalls after resume ['id-0', 'id-1']\n```\n\nThe node retry advances to a new child task ID because the call counter still holds its value from the first attempt. Resume starts the counter from zero and finds the original result.\n\nOne possible fix is to reset the child-call counter when the parent retries. That would give the same child call the same task ID so LangGraph can reuse its saved result.\n\n### System Info\n\nReproduced with LangGraph 1.2.23 from source at `7830b91a`.\n\n```text\nSystem Inform ...[truncated]"
+ },
+ {
+  "id": "openai/openai-agents-python#4864",
+  "query_situation": "compaction",
+  "title": "Clearing a compaction session retains the previous response chain",
+  "labels": [
+   "feature:sessions"
+  ],
+  "state": "closed",
+  "state_reason": "completed",
+  "created": "2026-09-04",
+  "comments": 3,
+  "body": "### Describe the bug\n\n`OpenAIResponsesCompactionSession.clear_session()` clears the underlying history and cached compaction items, and resets `_deferred_response_id`, but it leaves `_response_id` and `_last_unstored_response_id` unchanged.\n\nAs a result, later compaction can reuse response-chain state from history the caller explicitly cleared. In `previous_response_id` mode, a stale response ID can still be sent to `responses.compact` after the session is empty.\n\n### Reproduction\n\n```python\nsession = OpenAIResponsesCompactionSession(\n    session_id=\"test\",\n    underlying_session=mock_session,\n    client=mock_client,\n    should_trigger_compaction=lambda _context: False,\n)\n\nawait session.run_compaction({\"response_id\": \"resp-old\", \"store\": True})\nawait session.clear_session()\n\nawait session.run_compaction(\n    {\"force\": True, \"compaction_mode\": \"previous_response_id\"}\n)\n```\n\nOn current `main`, the second call proceeds instead of raising that no response ID is available for the cleared session. A focused regression reaches the mocked compact client after the clear.\n\n### Expected behavior\n\nA successful `clear_session()` should reset all response-chain state owned by the wrapper: `_response_id`, `_deferred_response_id`, and `_last_unstored_response_id`, in addition to the cached history.\n\nAfter clear, explicit `previous_response_id` compaction without a newly supplied response ID should fail before any client call. If the underlying clear fails, response-chain state should remain unchanged because the old history may still exist."
+ },
+ {
+  "id": "openai/codex#55126",
+  "query_situation": "compaction",
+  "title": "Auto-compaction while IDE shows 51% context remaining: historical reasoning estimate differs from displayed usage",
+  "labels": [
+   "bug",
+   "extension",
+   "rate-limits",
+   "context"
+  ],
+  "state": "open",
+  "state_reason": null,
+  "created": "2026-10-18",
+  "comments": 2,
+  "body": "### Description\n\nThe Codex VS Code extension automatically compacted a conversation while its context indicator still showed approximately **51% remaining**. Logs show that the compaction guard uses an additional estimate of historical encrypted reasoning that the displayed API usage does not include.\n\nThis report concerns the disagreement between the visible indicator and the compaction budget. It does **not** assume that removing the additional estimate unconditionally is safe.\n\n### Environment\n\n- macOS arm64\n- Codex VS Code extension: 26.1007.21434\n- Original backend: 0.162.0-alpha.17.2\n- Also reproduced the accounting difference with backend 0.163.0\n- Model: gpt-6.1-sol\n- Local custom model catalog overrides context_window and max_context_window to 1,050,000, with effective_context_window_percent=95\n- Reported effective window: 997,500; automatic compaction threshold: 945,000\n\nThe window values above are local overrides, not a claim about the service's supported maximum.\n\n### Exact accounting at the compaction trigger\n\n| Component | Tokens |\n|---|---:|\n| API last_token_usage.total_tokens | 486,150 |\n| Local estimate of encrypted reasoning before the latest user turn | 462,728 |\n| Tool output after the latest model-generated item | 5,344 |\n| Reconstructed total | **954,222** |\n| Logged total_usage_tokens / auto_compact_scope_tokens | **954,222** |\n\nThe reconstruction matches exactly. The log reported:\n- auto_compact_scope_limit=Some(945000)\n- token_limit_reached=true\n- full_context_window_limit=Some(997500)\n- full_context_window_limit_reached=false\n\nDuring the subsequent compaction request, API usage reported 490,422 input tokens and 3,964 output tokens.\n\n### Relevant implementation\n\nIn [History::get_total_token_usage](https://github.com/openai/codex/blob/rust-v0.163.0/codex-rs/core/src/context_manager/history.rs#L937), when server_reasoning_included is false, get_non_last_reasoning_items_tokens() is added to the last API usage and the unreported trailing items.\n\nEach historical encrypted reasoning item is estimated approximately as:\n`ceil(max(0, floor(encoded_length * 3 / 4) - 650) / 4)`.\n\nThe HTTP/SSE and WebSocket implementations emit ServerReasoningIncluded(true) when the response/handshake contains x-reasoning-included. The observed totals establish that the fallback estimation branch was used; original response headers were not captured.\n\n### Small  ...[truncated]"
+ },
+ {
+  "id": "anomalyco/opencode#64279",
+  "query_situation": "compaction",
+  "title": "compaction: tool call inputs in the kept recent part are never truncated",
+  "labels": [
+   "type/bug",
+   "status/repro-simulated",
+   "area/core",
+   "version/v2",
+   "platform/linux"
+  ],
+  "state": "open",
+  "state_reason": null,
+  "created": "2026-11-16",
+  "comments": 1,
+  "body": "### Description\n\nAfter a summary compaction, the messages kept verbatim go through `messageToText` in\n`packages/core/src/session/recent-text.ts`. A tool result is cut to `TOOL_OUTPUT_MAX_CHARS` (1,250 characters) and gets a\n`[truncated]` marker. So does the output of a shell message. The tool call input is written whole\n([L47-L50](https://github.com/anomalyco/opencode/blob/v2.2.7/packages/core/src/session/recent-text.ts#L47-L50)):\n\n```ts\nconst input = typeof part.state.input === \"string\" ? part.state.input : JSON.stringify(part.state.input)\nconst call = `[Assistant tool call]: ${part.name}(${input})`\nif (part.state.status === \"completed\") {\n  return [call, `[Tool result]: ${truncateToolOutput(serializeToolContent(part.state.content))}`]\n}\n```\n\nInputs are often the large half of a tool call: the whole content of a file passed to `write`, the prompt of a subagent\ntask, a long patch or SQL statement. A `write` of a 40,000 character file keeps all 40,000 characters in\n`<recent-context>`, while its one-line result would have been cut.\n\nThe kept text is not stored. History rebuilds it from `metadata.keepID` on every load\n([`history.ts` L241-L275](https://github.com/anomalyco/opencode/blob/v2.2.7/packages/core/src/session/history.ts#L241-L275)),\nand the runner sends it with every request until the next compaction\n([`to-llm-message.ts` L287](https://github.com/anomalyco/opencode/blob/v2.2.7/packages/core/src/session/runner/to-llm-message.ts#L287)).\nSo the cost of one large input repeats on every turn.\n\nThis is separate from #43250, which is about where the kept range starts. This one is about what each kept message\ncosts, and a fix for #43250 (such as #53233) does not change it.\n\n### Steps to reproduce\n\n1. Call `SessionRecentText.messageToText` on an assistant message with one completed tool part whose input is a\n   5,000 character string and whose result is a 5,000 character text.\n2. The returned text holds all 5,000 characters of the input and 1,250 characters of the result, followed by\n   `[truncated]`.\n\nIn a session: let the agent `write` a large file, add a few short turns, run `/compact`, and read `<recent-context>` in\nthe next request.\n\n### Expected\n\nThe call input is cut with the same limit and the same `[truncated]` marker as the result.\n\n### Proposal\n\nPass `input` through `truncateToolOutput` in `messageToText`. It is a one-line change; I can send a PR wit ...[truncated]"
+ },
+ {
+  "id": "openai/codex#62576",
+  "query_situation": "history",
+  "title": "App-server starts and completes turns while the history database is unavailable",
+  "labels": [
+   "bug",
+   "CLI",
+   "app-server"
+  ],
+  "state": "closed",
+  "state_reason": "not_planned",
+  "created": "2026-11-19",
+  "comments": 1,
+  "body": "### Summary\n\nIf `thread_history_1.sqlite` cannot be opened, app-server initialization succeeds and new turns can report `completed`, but paginated history cannot be read or resumed. This affects both existing threads and newly completed threads. The canonical rollout is still written in the reproduction; the problem is the unavailable history projection and lack of an actionable startup indication.\n\nAfter restoring a valid earlier history database in the fixture, an existing thread's history is readable, but the new thread initially returns an empty history page even though its rollout contains the prompt and answer. Resuming that thread and running another turn later materializes both turns and retains the prior model context. This does **not** demonstrate permanent loss of the rollout.\n\n### Reproduction\n\nUse a checkout at `6eea32808167c4b87508e9611ba116f061ee315c`, install the Python SDK test dependencies, put `sdk/python/src` and `sdk/python/tests` on `PYTHONPATH`, and set `CODEX_EXEC_PATH` to the CLI executable. The script modifies only a newly created temporary database and its WAL; it uses a local mock Responses server.\n\n```python\nimport json\nimport sqlite3\nimport time\nimport tomllib\nfrom pathlib import Path\nfrom tempfile import TemporaryDirectory\n\nfrom app_server_harness import AppServerHarness\nfrom openai_codex import Codex\n\ndef history(client, thread_id):\n    try:\n        result = client._client._request_raw(\n... [59 more lines]\n```\n\nOn Windows with CLI **0.170.0** and **0.172.0-alpha.2**, both runs produced:\n\n```text\nhealthy history: 1\nold history with damaged DB: InternalRpcError: ... failed to open thread history database ...\nnew turn: completed second answer\nnew history with damaged DB: InternalRpcError: ... failed to open thread history database ...\nnew rollout has prompt and answer: True\nrestored old/new counts: 1 0\nafter resume count: 2 previous context preserved: True\n```\n\nI independently reproduced the initialization, completed turn, failing history calls, and empty page after backup restoration using raw app-server stdio JSON-RPC with graceful stdin shutdown. The app-server logged the projection failure; in that test no history-specific warning notification was observed. A directory occupying the database path produced the same initialized/completed-but-unreadable behavior.\n\n### Suggested fix\n\nCheck history-store health at startup or befor ...[truncated]"
+ },
+ {
+  "id": "OpenHands/OpenHands#12332",
+  "query_situation": "compaction",
+  "title": "[Bug]: ErrorMessageBanner component lacks dismiss functionality and truncation for long error messages",
+  "labels": [
+   "bug"
+  ],
+  "state": "closed",
+  "state_reason": "completed",
+  "created": "2026-01-08",
+  "comments": 13,
+  "body": "### Is there an existing issue for the same bug? (If one exists, thumbs up or comment on the issue instead).\n\n- [x] I have checked the existing issues.\n\n### Describe the bug and reproduction steps\n\nI have seen a couple of times this afternoon in different conversations an issue I haven't seen before where an error is rendered in the UI taking up the whole page and it can't be dismissed essentially nuking the ability to continue the conversation. Note this report is for **the experience of not being able to proceed given the error display**. It is not reporting the source of the error itself which could be addressed in a separate issue.\n\nIn conversation `42568ce4bfe24934a3460df7e1c5c296`\n\n## Describe the bug and reproduction steps\n\n### Problem\n\nThe `ErrorMessageBanner` component in the frontend (`frontend/src/components/features/chat/error-message-banner.tsx`) has two issues that cause a poor user experience when long error messages are displayed:\n\n1. **No dismiss button**: The error banner cannot be dismissed by the user, forcing them to wait for the error to be cleared programmatically or navigate away from the conversation.\n\n2. **No truncation for long messages**: When a very long error message is displayed (such as the one reported in OpenHands/OpenHands#12332 containing a large JSON blob with test code), the banner expands to show the entire message, consuming a significant portion of the view area.\n\n### Root Cause Analysis\n\nLooking at the code:\n\n```tsx\n// frontend/src/components/features/chat/error-message-banner.tsx\nexport function ErrorMessageBanner({ message }: ErrorMessageBannerProps) {\n  return (\n    <div className=\"w-full rounded-lg p-2 text-black border border-red-800 bg-red-500\">\n      {i18n.exists(message) ? (\n        <Trans\n          i18nKey={message}\n          components={{\n            a: (\n              <Link\n                className=\"underline font-bold cursor-pointer\"\n                to=\"/settings/billing\"\n              >\n... [12 more lines]\n```\n\nThe component:\n- Displays the full error message without any truncation\n- Has no dismiss button that calls `removeErrorMessage()` from the error message store\n- Has no maximum height constraint\n\n### Reproduction Steps\n\n1. Trigger an error that produces a very long error message (e.g., a tool validation error with a large JSON payload)\n2. Observe that the error banner takes up a large portion of t ...[truncated]"
+ },
+ {
+  "id": "openai/codex#42197",
+  "query_situation": "history",
+  "title": "[Windows][Desktop 26.831.2377.0] Thread history projection stuck after Remote Control session: expected ordinal 6758, got 6757",
+  "labels": [
+   "bug",
+   "windows-os",
+   "app",
+   "session",
+   "remote"
+  ],
+  "state": "open",
+  "state_reason": null,
+  "created": "2026-09-02",
+  "comments": 3,
+  "body": "### What version of the Codex App are you using (From “About Codex” dialog)?\n\n26.831.2377.0\n\n### What subscription do you have?\n\nplus\n\n### What platform is your computer?\n\n_No response_\n\n### What issue are you seeing?\n\n## Summary\n\nCodex Desktop no longer displays recent conversation history after a long Remote Control session.\n\nThe conversation data is not lost. Original rollout files and SQLite databases remain intact, but the local history projection stops updating.\n\n## Environment\n\nCodex Desktop:\n26.831.2377.0\n\nCodex CLI:\n0.152.1\n\nOS:\nWindows\n\n## Affected thread\n\nThread ID:\n\n01a04e60-2d7e-79a2-8287-395d52a09886\n\n## Symptoms\n\nAfter restarting Codex:\n\n- Project/workspace restored\n- Old conversations visible\n- Newer conversations missing from sidebar history\n\nThe active conversation data still exists locally.\n\n## Diagnostics\n\nSQLite integrity:\n\nPASS\n\nDatabases:\n\n- state_5.sqlite\n- thread_history_1.sqlite\n- logs_2.sqlite\n\nAll integrity checks return OK.\n\nRollout files:\n\nPresent and continue updating.\n\n## Error\n\nRepeated log:\n\nexpected ordinal 6758, got 6757\n\nFirst observed:\n\n2026-08-31 08:00:45\n\nStill occurring:\n\n2026-09-02\n\n## Migration state\n\nprojectsMigrated=true\n\nthreadAssignmentsMigrated=false\n\n## Additional findings\n\nmigrate-rollouts dry-run:\n\nstatus = already_paginated\n\nThe affected thread is already paginated, so migrate-rollouts does not rebuild it.\n\n## Expected behavior\n\nCodex should rebuild or recover history projection automatically after detecting an ordinal mismatch.\n\n## Actual behavior\n\nHistory projection stops permanently and sidebar history remains stale.\n\n## Request\n\nPlease provide a supported way to:\n\n- rebuild thread history projection\nor\n- retry thread assignment migration\nor\n- repair the projection cursor safely.\n\n### What steps can reproduce the bug?\n\n## Steps to reproduce\n\n1. Install Codex Desktop on Windows.\n2. Enable Remote Control features in Codex configuration.\n3. Create or open a long-running project conversation.\n4. Continue working in the same thread for multiple days with many tool executions.\n5. Restart Codex Desktop.\n6. Open the same project/thread from the sidebar.\n\n## Expected behavior\n\nCodex should display the latest conversation history and continue updating the thread normally.\n\n## Actual behavior\n\nThe sidebar only shows old conversation history. Newer messages are missing from the visible history.\n\nThe conversation dat ...[truncated]"
+ },
+ {
+  "id": "langchain-ai/langgraph#6516",
+  "query_situation": "delegation",
+  "title": "Graph visualisation of structured response agent is weird and cannot visualise the graph in supervisor agent pattern.",
+  "labels": [
+   "bug",
+   "pending"
+  ],
+  "state": "closed",
+  "state_reason": "completed",
+  "created": "2025-11-28",
+  "comments": 1,
+  "body": "### Checked other resources\n\n- [x] This is a bug, not a usage question. For questions, please use the LangChain Forum (https://forum.langchain.com/).\n- [x] I added a clear and detailed title that summarizes the issue.\n- [x] I read what a minimal reproducible example is (https://stackoverflow.com/help/minimal-reproducible-example).\n- [x] I included a self-contained, minimal example that demonstrates the issue INCLUDING all the relevant imports. The code run AS IS to reproduce the issue.\n\n### Example Code\n\n```python\nfrom langchain.tools import tool\nfrom langchain.agents import create_agent\nfrom langchain.agents import AgentState\nfrom langchain_core.tools import InjectedToolCallId, tool\nfrom langgraph.prebuilt import InjectedState\n    \nclass State1(AgentState):\n    information: str\n\nclass State2(AgentState):\n    information: str\n\nclass State3(AgentState):\n... [62 more lines]\n```\n\n### Error Message and Stack Trace (if applicable)\n\n```shell\n\n```\n\n### Description\n\nI am just building the supervisor agent pattern for my use case, where the top-level supervisor is to return the output in a structured format. I am seeing two issues,\n\n1) There is a weird arrow that goes and comes back to the same agent.\n2) As we are encapsulating the agent(s) inside the tool definition for the supervisor agent, is it possible to support/extend visualisation for that too?\n\n<img width=\"209\" height=\"333\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/a1947963-3827-4adf-9cbb-cc090d6cb829\" />\n\n### System Info\n\nSystem Information\n------------------\n> OS:  Linux\n> OS Version:  #1 SMP PREEMPT_DYNAMIC Fri Aug 9 14:06:03 EDT 2024\n> Python Version:  3.12.12 (main, Oct 14 2025, 21:25:31) [Clang 20.1.4 ]\n\nPackage Information\n-------------------\n> langchain_core: 1.0.4\n> langchain: 1.0.5\n> langchain_community: 0.4.1\n> langsmith: 0.4.42\n> langchain_classic: 1.0.0\n> langchain_ibm: 1.0.1\n> langchain_mcp_adapters: 0.1.13\n> langchain_openai: 1.0.2\n> langchain_text_splitters: 1.0.0\n> langgraph_sdk: 0.2.9"
+ },
+ {
+  "id": "openai/openai-agents-python#4679",
+  "query_situation": "compaction",
+  "title": "`OpenAIResponsesCompactionSession` drops session items written while `responses.compact` is in flight",
+  "labels": [
+   "feature:sessions"
+  ],
+  "state": "closed",
+  "state_reason": "completed",
+  "created": "2026-08-26",
+  "comments": 2,
+  "body": "### Please read this first\n\n- **Have you read the docs?** Yes.\n- **Have you searched for related issues?** Yes. #3116, #3820, and #4205 are the closest matches: they cover replacement rollback and concurrent access in other paths. None of them covers a write landing while `responses.compact` is in flight.\n\n### Describe the bug\n\n`OpenAIResponsesCompactionSession.run_compaction` snapshots the session history (`_ensure_compaction_candidates`, line 204 in `openai_responses_compaction_session.py` on `main` at `e773b154`), awaits the `responses.compact` API call (line 238), and then, inside `_mutation_lock` (lines 248 to 255), clears the underlying session and rewrites it purely from that snapshot. The snapshot is taken before the API call and the call takes seconds on real conversations, so any wrapper write that lands while the request is in flight is destroyed by the replacement:\n\n- An item added through `add_items` during the call is silently deleted. No error, no log.\n- A `clear_session` issued during the call is undone: the wiped history comes back as the compacted summary of the snapshot.\n\n`previous_items` fetched inside the locked block is used only as rollback state for a failed replacement and is never compared against the snapshot. Since the runner triggers `run_compaction` automatically after every turn save (`src/agents/run_internal/session_persistence.py`), two overlapping `Runner.run` calls on the same session can hit this window in normal operation, and the `_mutation_lock` comment in `openai_responses_compaction_session.py` already treats concurrent write safety as an invariant of this class.\n\n### Debug information\n\n- Agents SDK version: `v0.22.0` (also reproduces on `main` at `e773b154`)\n- Python version: 3.14.3\n- Operating system: macOS 26.5.2\n- Model and model provider: OpenAI Responses API. The script below mocks the compact call; the deletion happens entirely in local SDK code.\n- Does the issue reproduce with the latest Agents SDK release? Yes\n- Does the issue occur consistently or intermittently? The script below is deterministic. In real runs it depends on a write landing during the compact request, so it shows up intermittently under concurrency.\n\n```text\nitems before replacement: 13\nitems after replacement: 1\nconcurrent item survived: False\n```\n\n### Repro steps\n\nThe script gates the mocked compact call on an `asyncio.Event` so the concurr ...[truncated]"
+ },
+ {
+  "id": "cline/cline#15844",
+  "query_situation": "delegation",
+  "title": "CLI: subagents and teammates in a scheduled run don't get the stored API key",
+  "labels": [
+   "CLI"
+  ],
+  "state": "open",
+  "state_reason": null,
+  "created": "2026-11-23",
+  "comments": 2,
+  "body": "### Cline Surface\n\nCLI\n\n### Cline Version\n\n3.0.75\n\n### Beta version\n\n- [ ] I am using a beta version of Cline\n\n### What happened?\n\nIn a scheduled run, the main agent uses the API key that `cline auth` stored. Its subagents and teammates don't get that key.\n\nI put a small local server in place of the provider. It prints whether each request carries the key:\n\n```\nmain agent: key sent\nsubagent:   no Authorization header\nmain agent: key sent\n```\n\nThe server rejects the subagent's request. The main agent only sees that error as the result of `spawn_agent`, and `cline schedule trigger` still reports `\"status\": \"success\"`. In a longer test, a teammate started with `team_spawn_teammate` and `team_run_task` failed the same way. So did a timed run that the Hub started by itself.\n\nThis happens with a stored API key when the request that starts the session has no `apiKey`. A schedule stores no key, so [its start request](https://github.com/cline/cline/blob/cli-v3.0.75/sdk/packages/core/src/cron/runner/cron-runner.ts#L703-L753) has none. Subagents and teams are on by default there. A one-shot `cline \"/team …\"` run works, because the CLI reads the stored key and sends it. I got the same failure from a small script that starts a Hub session without `apiKey`. When the script sends the key, it works.\n\nI think the cause is [runtime-builder.ts L674](https://github.com/cline/cline/blob/cli-v3.0.75/sdk/packages/core/src/runtime/orchestration/runtime-builder.ts#L674). The config for subagents and teammates gets `apiKey: config.apiKey ?? \"\"`. Without a key in the start request, that is an empty string. The stored key is only in `config.providerConfig`, where [local-runtime-bootstrap.ts L241](https://github.com/cline/cline/blob/cli-v3.0.75/sdk/packages/core/src/services/local-runtime-bootstrap.ts#L241) puts it. Then [handler-factory.ts L202](https://github.com/cline/cline/blob/cli-v3.0.75/sdk/packages/core/src/services/llms/handler-factory.ts#L202) takes `config.apiKey ?? base?.apiKey`, so the empty string wins over the stored key.\n\nAn environment variable can hide this. With `OPENAI_API_KEY` set to the same key, the subagent falls back to it and my test run passes.\n\nI expected subagents and teammates to use the same key as the main agent. On a local 3.0.74 build, I changed that line to `apiKey: config.apiKey`. After that, the subagent and the teammate both sent the key.\n\n_Claude C ...[truncated]"
+ },
+ {
+  "id": "anomalyco/opencode#53649",
+  "query_situation": "resume",
+  "title": "/tui/select-session switches every attached TUI instead of one",
+  "labels": [],
+  "state": "closed",
+  "state_reason": "not_planned",
+  "created": "2026-10-07",
+  "comments": 3,
+  "body": "### Description\n\n`POST /tui/select-session` switches every TUI attached to the server, not just one. The `tui.session.select` handler in `packages/tui/src/app.tsx` only checks `workspace`, and the request has no way to name a TUI.\n\nI attach several TUIs to one `opencode serve` (one pane each) and drive them from a session switcher. Selecting a session for one pane moves all of them. Scoping events by directory (#39181) wouldn't fix it when two panes are in the same repo.\n\n### Plugins\n\nNone\n\n### OpenCode version\n\n1.18.34, and current `dev`\n\n### Steps to reproduce\n\n1. `opencode serve --port 4096`\n2. In two terminals, `opencode attach http://localhost:4096` from the same directory\n3. `curl -X POST localhost:4096/tui/select-session -H 'content-type: application/json' -d '{\"sessionID\":\"<id>\"}'`\n4. Both TUIs switch to that session\n\n### Operating System\n\nmacOS\n\n### Terminal\n\nHyper"
+ },
+ {
+  "id": "openai/codex#53206",
+  "query_situation": "delegation",
+  "title": "[Windows][Dots][Voice] Authorized local-task handoffs remain unconfirmed while computer is connected",
+  "labels": [
+   "bug",
+   "windows-os",
+   "dots"
+  ],
+  "state": "open",
+  "state_reason": null,
+  "created": "2026-10-11",
+  "comments": 1,
+  "body": "## Summary\nDuring a ChatGPT dot voice call, authorized requests to an existing local Codex task repeatedly fail to receive delivery or execution confirmation.\n\n## Verified observations\n- Connected Windows computer reports connected, attached, and authorized for tasks.\n- The existing local task reports Computer Use and unified Computer Use installed/enabled, with tools loaded. Actual desktop control was not verified.\n- A harmless test requested the local computer's current time.\n- After approximately 23 seconds, the voice handoff returned:\n  `voice_parent_unconfirmed` / `UNAVAILABLE`\n  \"The outcome is uncertain. Do not send another delegation or use another route to main.\"\n- Earlier attempts also returned:\n  \"Not sent. The spoken context could not be confirmed yet.\"\n- No task-execution receipt or local-time result was returned. The user reported no new instruction visible in the destination task.\n- Incoming task updates and sending/reading companion chat text still worked.\n\n## Scope and expected behavior\nPlease investigate voice-to-task handoff confirmation and delivery correlation. This does not prove the local Computer Use plugin is defective. Exact client build has not been independently recorded; no shared root cause or fix is established. Text-input workaround was not tested in this incident.\n\nRelated: #51417 and #52201. PR #51822 addresses Windows runtime ACL sharing violations; no evidence links it to this handoff failure.\n\nPrivate account data, machine name, thread IDs, customer messages, credentials, and complete transcripts have been omitted."
+ },
+ {
+  "id": "BerriAI/litellm#37584",
+  "query_situation": "compaction",
+  "title": "Fix \"novita/openai/gpt-oss-120b\" entry in \"model_prices_and_context_window.json\"",
+  "labels": [
+   "llm translation"
+  ],
+  "state": "closed",
+  "state_reason": "completed",
+  "created": "2026-08-20",
+  "comments": 3,
+  "body": "https://github.com/BerriAI/litellm/blob/007bd43cfb6eeeabe94d6aa77bd05dd3aa6aa1bf/model_prices_and_context_window.json#L45066-L45081\n\nWe also need to update [model_prices_and_context_window_backup.json](https://github.com/BerriAI/litellm/blob/007bd43cfb6eeeabe94d6aa77bd05dd3aa6aa1bf/litellm/model_prices_and_context_window_backup.json).\n\nsupports_vision is factually false, but set to true"
+ },
+ {
+  "id": "openai/codex#20741",
+  "query_situation": "history",
+  "title": "Codex Desktop project chat histories disappeared after recent update",
+  "labels": [
+   "bug",
+   "app",
+   "session"
+  ],
+  "state": "open",
+  "state_reason": null,
+  "created": "2026-05-02",
+  "comments": 57,
+  "body": "### What version of the Codex App are you using (From “About Codex” dialog)?\n\n26.429.30905 (2345)\n\n### What subscription do you have?\n\nChatGPT Pro\n\n### What platform is your computer?\n\nmacOS Tahoe 26.4.1\nMacBook Pro 16-inch, Apple M5 Max, 128 GB memory\n\n### What issue are you seeing?\n\nAfter what appears to be a recent Codex Desktop update today, almost all of my project chat histories disappeared from the sidebar.\n\nThe projects themselves are still listed, but most of them now show `No chats`. Only one main project still shows its previous conversation history. Before the update/restart, those other projects had existing conversation history.\n\nThis looks like a local history/indexing or migration issue rather than an intentional project deletion, because the project entries still exist while their associated conversations are missing from the UI.\n\nObserved sidebar state from my screenshot:\n- `GGame` still shows recent conversations\n- `CloudKitAdminPlatform` shows `No chats`\n- `RaspberryPi` shows `No chats`\n- `weighted-wheel` shows `No chats`\n- `WAN Project` shows `No chats`\n- `CodexAutoSwitcher` shows `No chats`\n- regular `Chats` also shows `No chats`\n\nThis is high impact because those missing project conversations contain important development context and task history.\n\n### What steps can reproduce the bug?\n\nI do not yet have a deterministic repro, but this is what happened:\n\n1. Use Codex Desktop with multiple projects that already have chat history.\n2. Receive/apply the recent Codex Desktop update, or reopen Codex after the update.\n3. Open Codex Desktop again.\n4. Check the left sidebar project list.\n5. Observe that most projects are still present but their chat histories are gone / shown as `No chats`.\n6. Only one main project still shows previous conversations.\n\n### What is the expected behavior?\n\nAll existing project conversations should remain visible and searchable after a Codex Desktop update or app restart.\n\nSpecifically:\n- Updating/restarting Codex should not hide or remove project chat histories.\n- Existing projects should continue to show their associated conversations.\n- If this is an indexing problem, there should be a safe way to re-index/recover the local project conversations.\n\n### Additional information\n\nI have screenshots showing:\n1. The sidebar state where only one project still has conversations while the other projects show `No chats`.\n2 ...[truncated]"
+ },
+ {
+  "id": "anomalyco/opencode#61555",
+  "query_situation": "compaction",
+  "title": "acp: manual /compact turn completes with no output — ACP clients see an empty response and auto-retry (zhipu/glm-5.3-flash)",
+  "labels": [],
+  "state": "closed",
+  "state_reason": "not_planned",
+  "created": "2026-11-04",
+  "comments": 2,
+  "body": "## Summary\n\nTriggering context compaction over ACP reliably produces a turn with **no output at all**: the prompt completes without error, but nothing reaches the client, so the hosting app renders an empty-response error (\"AI returned no content\") and auto-continues the turn. Happens both when the user sends the `/compact` slash command and when the client's compaction action sends it.\n\nThe compaction itself appears to take effect (context usage drops sharply afterwards), but from the client's point of view the turn is completely silent.\n\n## Environment\n\n- opencode version: **v2.2.5** (`opencode acp`)\n- Host app: ClawBench 0.131.0 (also reproduced on 0.130.0), driving the opencode agent over ACP stdio\n- Model: `zhipu` / `glm-5.3-flash`\n- OS: Linux x64\n\n## Reproduction\n\n1. Use a session with a large context (e.g. a few hundred k tokens) on `zhipu/glm-5.3-flash` via an ACP client.\n2. Send `/compact` as a prompt (via slash command or a compaction button that sends the same text).\n3. The turn runs for about a minute, then ends **without any content updates**. The client shows an empty-response error; the app's auto-continue then resumes the turn, consuming extra tokens.\n\nObserved every time on both trigger paths.\n\n## Host-side log evidence (ClawBench, abridged)\n\n- `conn.Prompt done ... elapsed=1m4.8s error=<nil>` — the ACP prompt finished successfully\n- `ai stream run done ... blocks=1 cancel_reason=\"\"`\n- `auto-continue: resuming abnormally terminated turn ... reason=empty max_retries=3` — the client classified the turn as empty\n- `acp: compaction detected source=usage_drop used_before=364627 used_after=66327` — compaction did happen (usage collapsed), but the client could only infer it from the usage drop, never received the summary/completion itself\n\n## Expected Behavior\n\nA manual compaction turn should surface something to the client — the summary text and/or a completion notification — or fail with a visible error. Ending the turn successfully with zero output makes every ACP client that doesn't track compaction internally look broken (empty response + unintended retries).\n\n## Actual Behavior\n\nThe turn ends cleanly with no content delivered; the client shows \"AI returned no content\" and auto-retries.\n\n## Related\n\n- #59518 — empty responses (`content=[]`, `finish=stop`) on GLM-family models\n- #50295 / #40494 — earlier ACP compaction-summary handling changes\n ...[truncated]"
+ },
+ {
+  "id": "pydantic/pydantic-ai#9601",
+  "query_situation": "switch",
+  "title": "Interrupted streamed responses are missing from the billed-response record `SpendLimits` reads",
+  "labels": [],
+  "state": "closed",
+  "state_reason": "completed",
+  "created": "2026-10-02",
+  "comments": 2,
+  "body": "When a consumer stops reading a streamed model response early, or the stream fails partway through, core saves the partial response to the message history and adds its usage to `RunUsage`. It doesn't add that response to the record of responses the provider billed, which the `Instrumentation` capability and the Harness's `SpendLimits` read for a model request. So `SpendLimits` doesn't charge the tokens of an interrupted stream, and the `chat` span's usage metrics leave them out.\n\nThe same gap exists on `main`, where `SpendLimits` accrues the response its `wrap_model_request` handler returns: the handler is cancelled when the stream is interrupted, so nothing is accrued.\n\nWhere: in `ModelRequestNode.stream`, the interrupted path cancels the wrap task, then commits the partial response directly. By then the wrappers' `finally` blocks have already read the billed-response record. A fix has to record the partial in that record before the wrap task unwinds, without the normal path recording it a second time.\n\nFound while reviewing #7053."
+ },
+ {
+  "id": "anomalyco/opencode#13359",
+  "query_situation": "compaction",
+  "title": "File tree opens whenever opening context window sidebar",
+  "labels": [
+   "bug",
+   "web"
+  ],
+  "state": "closed",
+  "state_reason": "completed",
+  "created": "2026-02-12",
+  "comments": 2,
+  "body": "### Description\n\nWhenever you click the progress circle / session context button in the chat input area, the context sidebar opens up as expected, but it also opens the file tree view. IMO, clicking this button shouldn't open the file tree - just the context window sidebar.\n\n### Plugins\n\n_No response_\n\n### OpenCode version\n\n1.1.63\n\n### Steps to reproduce\n\n1. Open the desktop app.\n2. Start a session.\n3. Click the circle / progress button in the chat input area (next to the send button)\n4. The right side bar opens up to display more info about the context window, but so does the file tree.\n\n### Screenshot and/or share link\n\n<img width=\"126\" height=\"80\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/bb4b851c-65ab-4670-9633-2619660a38e0\" />\n\n### Operating System\n\nmacOS 26.3\n\n### Terminal\n\nN/A - desktop app"
+ },
+ {
+  "id": "anomalyco/opencode#57554",
+  "query_situation": "switch",
+  "title": "core: env escaping fallback corrupts valid JSONC substitutions",
+  "labels": [
+   "reproduced"
+  ],
+  "state": "open",
+  "state_reason": null,
+  "created": "2026-10-20",
+  "comments": 1,
+  "body": "### Description\n\nThe v2 environment-substitution fallback can break previously valid fields when an unrelated Windows path needs escaping. A raw JSON fragment becomes invalid JSON, and an already escaped string changes meaning. A configuration document can consequently fail to load.\n\nProposed fix and regression coverage: #57556.\n\nThe original `C:\\Users\\...` example in #57497 is fixed by #55915. This report concerns the remaining interaction between that fallback and the raw-fragment/pre-escaped compatibility that #55915 deliberately preserves.\n\n### OpenCode version\n\n2.1.1, reproduced at `552f86716fecf64e463d08a40651f3e1a67d4db1`. The affected code is unchanged at current `dev`, `f2a34141b3891afd7ea19a0766869335676cb8cf`.\n\n### Steps to reproduce\n\nCall the real `ConfigVariable.substitute` helper with this JSONC text:\n\n```jsonc\n{\n  \"windows\": \"{env:WINDOWS}\",\n  \"fragment\": {env:FRAGMENT},\n  \"quoted\": \"{env:QUOTED}\"\n}\n```\n\nSupply these synthetic values, with the backslashes exactly as shown:\n\n```ts\nenv: {\n  WINDOWS: String.raw`C:\\Users\\Example`,\n  FRAGMENT: '{\"k\":\"v\"}',\n  QUOTED: String.raw`a\\\"b`,\n}\n```\n\nWithout the Windows field, the object fragment parses and `quoted` decodes to `a\"b`. With it, raw parsing fails on `\\U`; fallback escapes every value, including the object outside quotes and the already escaped string. The result is invalid JSON and the string's meaning also changes. The proposed PR additionally covers actual `Config.Service` loading with a raw JSON `shell` value alongside a Windows value that triggers fallback.\n\n### Cause, consequence and proposed correction\n\n`packages/core/src/config/variable.ts` chooses one document-wide escaping mode. It does not distinguish placeholders inside strings from raw JSON fragments, nor preserve a string value that already parses correctly.\n\nKeep the existing raw-first behavior. If fallback is needed, scan the original JSONC text to identify each placeholder's context. Preserve raw fragments outside strings; inside strings, retain valid contents and escape only invalid contents. Preserve the existing comment-escaping behavior. This fixes cross-field interference without changing the established raw/pre-escaped contract.\n\nSeparate limitation: paths such as `C:\\temp\\bin` contain valid JSON escapes and never trigger fallback. Distinguishing a literal path from intentionally pre-escaped content requires an explicit co ...[truncated]"
+ },
+ {
+  "id": "anomalyco/opencode#5502",
+  "query_situation": "delegation",
+  "title": "Parent LLM ignores subagent isolation when using `@agent` references",
+  "labels": [
+   "bug"
+  ],
+  "state": "closed",
+  "state_reason": "not_planned",
+  "created": "2025-12-14",
+  "comments": 6,
+  "body": "### Description\n\nWhen using `@agent` references (e.g., @oracle) multiple times in a session, the parent LLM sends prompts assuming the subagent remembers previous calls - \"continue your analysis\", \"refine what you said earlier\". Each @agent triggers the Task tool, which creates an isolated session. The parent LLM doesn't internalize this.\n\n[task.txt:21](https://github.com/sst/opencode/blob/dev/packages/opencode/src/tool/task.txt#L21) says \"Each agent invocation is stateless...\" but this doesn't register. I've seen the parent LLM send follow-up prompts with \"Updated Context\" and \"as previously thought\" - phrases that only make sense if the subagent saw the prior request. \n\nMight be minor - the subagent usually figures it out from context, but it sometimes causes confusion.\n\n#### Suggested fix\n\nMake the instruction more prominent in `task.txt`:\n\n>IMPORTANT: Each @agent call creates a NEW session with NO memory. Do NOT reference \"previous analysis\" or assume continuity - include ALL context every time.\n\n### OpenCode version\n\n1.0.152\n\n### Steps to reproduce\n\n1. Start a session and ask the LLM to analyze something complex\n2. Use @agent to call a subagent\n3. Ask a follow-up that requires calling the same agent again\n4. Observe the parent LLM sending a prompt like \"Updated Context\" or referencing what the subagent \"previously\" found\n\n### Screenshot and/or share link\n\nhttps://opncd.ai/share/1igWcU6U\n\n### Operating System\n\nLinux\n\n### Terminal\n\nGhostty"
+ },
+ {
+  "id": "anomalyco/opencode#26505",
+  "query_situation": "history",
+  "title": "Session history disappears and archived sessions are difficult to restore",
+  "labels": [],
+  "state": "closed",
+  "state_reason": "not_planned",
+  "created": "2026-05-09",
+  "comments": 3,
+  "body": "### Question\n\n## Problem\n\nI am facing issues with session history management in OpenCode.\n\n### Issue 1: Session history not visible\n\nAfter working in OpenCode and closing the terminal/app, my previous session history was no longer visible in the sidebar or session list.\n\nCommands like:\n\n```bash\nopencode session list\n```\n\nreturned no sessions.\n\nAlso:\n\n```bash\nopencode --continue\n```\n\nshowed:\n\n```text\nContinue  opencode -s undefined\n```\n\neven though the local database file still exists:\n\n```text\n~/.local/share/opencode/opencode.db\n```\n\nThis makes it difficult to recover previous work sessions.\n\n---\n\n### Issue 2: Archived sessions disappear from sidebar\n\nI later realized that one of my sessions was archived accidentally.\n\nAfter archiving:\n\n* the session disappeared completely from the sidebar\n* there was no obvious “Archived Sessions” section\n* session recovery/discovery was confusing\n\nIt would be helpful if:\n\n* archived sessions were easier to access\n* there was a visible archive section/filter\n* users received a clearer indication that the session was archived and not deleted\n\n---\n\n## Expected behavior\n\n* Sessions should remain visible and recoverable after reopening OpenCode\n* `opencode --continue` should properly restore the last session\n* Archived sessions should be easy to find and restore\n* Session management UX should be clearer\n\n---\n\n## Environment\n\n* OS: Windows\n* Terminal: Git Bash (MINGW64)\n* OpenCode installed via terminal installer\n* Local database exists at:\n\n```text\n~/.local/share/opencode/opencode.db\n```"
+ },
+ {
+  "id": "openai/codex#12775",
+  "query_situation": "switch",
+  "title": "exceeded retry limit, last status: 429 Too Many Requests",
+  "labels": [
+   "bug",
+   "rate-limits",
+   "app"
+  ],
+  "state": "closed",
+  "state_reason": "completed",
+  "created": "2026-02-25",
+  "comments": 20,
+  "body": "### What version of the Codex App are you using (From “About Codex” dialog)?\n\n26.224.1209\n\n### What subscription do you have?\n\nPro\n\n### What platform is your computer?\n\nDarwin 25.3.0 arm64 arm\n\n### What issue are you seeing?\n\nI'm not doing anything out of the ordinary. Just normal prompting as I work on a single feature.\n\n### What steps can reproduce the bug?\n\nI can't send any requests right now.\n\n### What is the expected behavior?\n\nI have 99%+ remaining on all of my usage stats; I shouldn't be getting throttled.\n\n### Additional information\n\nI submitted the logs via /feedback. The ID is: 019c8d04-9000-7113-8a57-fd1a1d0135f7"
+ },
+ {
+  "id": "openai/codex#52411",
+  "query_situation": "delegation",
+  "title": "legacy_to_paginated_v1 dropped the own history of threads marked thread_source=subagent (incl. user-created threads); no backup kept",
+  "labels": [
+   "bug",
+   "windows-os",
+   "app",
+   "subagent",
+   "session"
+  ],
+  "state": "open",
+  "state_reason": null,
+  "created": "2026-10-09",
+  "comments": 0,
+  "body": "### Summary\nThe `legacy_to_paginated_v1` rollout migration rewrote rollouts in place and, for rollouts whose `session_meta` has `thread_source: \"subagent\"` with `subagent_history_start_ordinal`, kept only the inherited prefix and dropped the thread's own history. Some of these were long-lived threads the user worked in directly. No backup was kept.\n\n### Environment\n- Codex Desktop on Windows 11; migration ran 2026-09-09 ~00:50–01:01 local time (`rollout-migrations/` dir created at 00:50, `rollout_migration_skipped_rollouts` row for `legacy_to_paginated_v1` stamped 01:01). Exact runtime version at that moment unknown (app logs before 09-24 were not retained).\n\n### Evidence (counts only)\n- 4,955 rollouts older than the migration have a CreationTime inside that window (rewritten in place).\n- Of 1,511 pre-migration rollouts with `thread_source: \"subagent\"` + `subagent_history_start_ordinal`, only **2** keep any own lines dated before the migration. Lines before the start ordinal (inherited context) all carry the creation timestamp; lines after it start only after the migration date.\n- **88** of them provably had activity before the migration (they spawned child threads then — `thread_spawn_edges`, children created in July/August), yet have zero own lines from that period. Examples: a thread that spawned 42 children from 2026-07-16 now contains its June prefix plus one turn from 10-08.\n- Several affected threads have `source: \"vscode\"`, no parent edge, no `forked_from_id` — i.e. user-created threads labeled as subagents.\n- `rollout-migrations/` is empty; no pre-migration copy exists. `thread_history_1.sqlite` kept serving the old items for a while; a later re-projection (first launch of a new build) removed them.\n- Control: threads with `thread_source: \"user\"` (largest 240 MB) were migrated intact.\n\n### Expected\n- Never drop own history when migrating; verify the subagent classification before treating the prefix as the whole thread.\n- Keep a backup (or reversible journal) of rewritten rollouts until the user confirms.\n\n### Related\n#35647 (forking writes full parent rollout into child JSONL), #44947"
+ },
+ {
+  "id": "langchain-ai/langchain#38209",
+  "query_situation": "delegation",
+  "title": "Silent quality degradation in multi-agent flat round-table: 34.3/100 without synthesis node vs 86.3/100 with it",
+  "labels": [
+   "bug",
+   "langchain",
+   "external"
+  ],
+  "state": "open",
+  "state_reason": "reopened",
+  "created": "2026-06-17",
+  "comments": 8,
+  "body": "### Submission checklist\n\n- [x] This is a bug, not a usage question.\n- [x] I added a clear and descriptive title that summarizes this issue.\n- [x] I used the GitHub search to find a similar question and didn't find it.\n- [x] I am sure that this is a bug in LangChain rather than my code.\n- [x] The bug is not resolved by updating to the latest stable version of LangChain (or the specific integration package).\n- [x] This is not related to the langchain-community package.\n- [x] I posted a self-contained, minimal, reproducible example. A maintainer can copy it and run it AS IS.\n\n### Package (Required)\n\n- [x] langchain\n- [ ] langchain-openai\n- [ ] langchain-anthropic\n- [ ] langchain-classic\n- [ ] langchain-core\n- [ ] langchain-model-profiles\n- [ ] langchain-tests\n- [ ] langchain-text-splitters\n- [ ] langchain-chroma\n- [ ] langchain-deepseek\n- [ ] langchain-exa\n- [ ] langchain-fireworks\n- [ ] langchain-groq\n- [ ] langchain-huggingface\n- [ ] langchain-mistralai\n- [ ] langchain-nomic\n- [ ] langchain-ollama\n- [ ] langchain-openrouter\n- [ ] langchain-perplexity\n- [ ] langchain-qdrant\n- [ ] langchain-xai\n- [ ] Other / not sure / general\n\n### Related Issues / PRs\n\n_No response_\n\n### Reproduction Steps / Example Code (Python)\n\n```python\n# Standard LangGraph multi-agent pattern — runs without errors,\n# but silently produces low-quality output on judgment tasks.\n# Tested: langchain-core>=0.3.0, langgraph>=0.2.0\n\nfrom typing import Annotated, TypedDict\nfrom langchain_core.messages import HumanMessage\nfrom langgraph.graph import StateGraph, END\nfrom langgraph.graph.message import add_messages\nfrom langchain_openai import ChatOpenAI\n\nclass State(TypedDict):\n    messages: Annotated[list, add_messages]\n\n... [71 more lines]\n```\n\n### Error Message and Stack Trace (if applicable)\n\n```shell\nNo exception is raised. The bug is silent quality degradation.\n\nPattern without synthesis node:\n  - Mean task score: 34.3/100 (160-run study, 2x2 factorial)\n  - HumanEval pass@1: 28% (4 LLM calls)\n  - Complete task collapses under adversarial input: 4/50 (zero output)\n\nPattern with synthesis node:\n  - Mean task score: 86.3/100\n  - HumanEval pass@1: 96% (2 LLM calls)\n  - Complete task collapses: 0/50\n```\n\n### Description\n\n## Problem\n\nThe standard LangGraph multi-agent pattern — multiple agents connected in a \nflat round-table, each seeing the full conversation history — silently \ndegrades output q ...[truncated]"
+ },
+ {
+  "id": "langchain-ai/langchain#37997",
+  "query_situation": "resume",
+  "title": "Scheduled \"Refresh Model Profiles\" workflow fails daily on forks",
+  "labels": [
+   "bug",
+   "external"
+  ],
+  "state": "closed",
+  "state_reason": "completed",
+  "created": "2026-06-09",
+  "comments": 1,
+  "body": "### Submission checklist\n\n- [x] This is a bug, not a usage question.\n- [x] I added a clear and descriptive title that summarizes this issue.\n- [x] I used the GitHub search to find a similar question and didn't find it.\n- [x] I am sure that this is a bug in LangChain rather than my code.\n- [x] The bug is not resolved by updating to the latest stable version of LangChain (or the specific integration package).\n- [x] This is not related to the langchain-community package.\n- [x] I posted a self-contained, minimal, reproducible example. A maintainer can copy it and run it AS IS.\n\n### Package (Required)\n\n- [ ] langchain\n- [ ] langchain-openai\n- [ ] langchain-anthropic\n- [ ] langchain-classic\n- [ ] langchain-core\n- [ ] langchain-model-profiles\n- [ ] langchain-tests\n- [ ] langchain-text-splitters\n- [ ] langchain-chroma\n- [ ] langchain-deepseek\n- [ ] langchain-exa\n- [ ] langchain-fireworks\n- [ ] langchain-groq\n- [ ] langchain-huggingface\n- [ ] langchain-mistralai\n- [ ] langchain-nomic\n- [ ] langchain-ollama\n- [ ] langchain-openrouter\n- [ ] langchain-perplexity\n- [ ] langchain-qdrant\n- [ ] langchain-xai\n- [x] Other / not sure / general\n\n### Related Issues / PRs\n\n_No response_\n\n### Reproduction Steps / Example Code (Python)\n\n```python\n# Not a Python bug — this is a GitHub Actions workflow bug. Steps:\n#\n# 1. Fork langchain-ai/langchain and leave GitHub Actions enabled.\n# 2. Wait for the daily cron of refresh_model_profiles.yml (08:00 UTC),\n#    or trigger the workflow manually via workflow_dispatch.\n# 3. The run fails at the \"create-github-app-token\" step because the\n#    MODEL_PROFILE_BOT_APP_ID / MODEL_PROFILE_BOT_PRIVATE_KEY secrets\n#    only exist on langchain-ai/langchain, not on forks.\n#\n# Failing run on my fork:\n# https://github.com/kambleakash0/langchain/actions/runs/27201491765\n```\n\n### Error Message and Stack Trace (if applicable)\n\n```shell\nError: The 'client-id' (or deprecated 'app-id') input must be set to a non-empty string. If using a secret or variable, ensure it is available in this workflow context.\n    at run (/home/runner/work/_actions/actions/create-github-app-token/bcd2ba49218906704ab6c1aa796996da409d3eb1/dist/main.cjs:23425:11)\n```\n\n### Description\n\n`refresh_model_profiles.yml` runs on a daily cron (`0 8 * * *`). GitHub runs scheduled workflows on forks too, as long as Actions is enabled, so every actions-enabled fork of this repo gets a failing run ...[truncated]"
+ },
+ {
+  "id": "openai/codex#49635",
+  "query_situation": "switch",
+  "title": "Networking is very fragile, stops resolving when network changes or is interrupted",
+  "labels": [
+   "bug",
+   "CLI",
+   "connectivity"
+  ],
+  "state": "open",
+  "state_reason": null,
+  "created": "2026-09-30",
+  "comments": 2,
+  "body": "### What version of Codex CLI is running?\n\n0.159.0\n\n### What subscription do you have?\n\nEnterprise\n\n### Which model were you using?\n\n_No response_\n\n### What platform is your computer?\n\n_No response_\n\n### What terminal emulator and version are you using (if applicable)?\n\n_No response_\n\n### Codex doctor report\n\n```json\n\n```\n\n### What issue are you seeing?\n\nThe new cli from yesterday seems very fickle about network connectivity, I've had a network blip and two laptop suspends completely mess up the networking in my active codex session (commands can't resolve any network addresses) and a codex restart+resume fixes it.\n\n### What steps can reproduce the bug?\n\nUploaded thread: 01a0cf31-9bd3-7de2-8384-f7f1743ec477\n\n### What is the expected behavior?\n\n_No response_\n\n### Additional information\n\n_No response_"
+ },
+ {
+  "id": "openai/codex#27307",
+  "query_situation": "history",
+  "title": "Windows Desktop: mapped SMB/NAS project history disappears after cwd is canonicalized to \\\\?\\UNC",
+  "labels": [
+   "bug",
+   "windows-os",
+   "app",
+   "session"
+  ],
+  "state": "open",
+  "state_reason": null,
+  "created": "2026-06-10",
+  "comments": 1,
+  "body": "### What version of the Codex App are you using (From “About Codex” dialog)?\n\n26.608.1337.0 Codex CLI: 0.138.0\n\n### What subscription do you have?\n\nPro\n\n### What platform is your computer?\n\nMicrosoft Windows NT 10.0.26200.0 x64\n\n### What issue are you seeing?\n\nAfter a recent Codex Desktop update, project conversation history for workspaces on a mapped SMB/NAS drive disappeared from the Desktop UI after restarting the app.\n\nThe conversations were not deleted. The rollout JSONL files still existed and still contained the original mapped-drive `cwd`, but the local Desktop state database had affected `threads.cwd` values rewritten from the mapped-drive form to an extended UNC form:\n\n```text\n<drive-letter>:\\...\n\\\\?\\UNC\\<server>\\<share>\\...\n```\n\nThis made the Desktop sidebar/history treat the same workspace as a different project identity, so existing chats no longer appeared under the expected project.\n\nI also found a second state issue: some valid user threads had non-empty `first_user_message` / rollout user turns, but `threads.has_user_event` was stale or false. Those threads could be filtered as if they had no user message.\n\nTemporary local workaround used:\n\n- backed up the local Codex state database first\n- normalized affected `threads.cwd` values back from `\\\\?\\UNC\\...` to the mapped-drive form\n- set `has_user_event = 1` for valid non-archived user threads with `first_user_message` or user turns\n- kept subagent/guardian helper threads hidden\n- added local SQLite triggers so future inserts/updates normalize the mapped SMB/NAS path and maintain the visibility flag\n\nAfter this local repair, the missing mapped-drive project history became visible again in Codex Desktop.\n\n### What steps can reproduce the bug?\n\n1. On Windows, use Codex Desktop with a project stored on a NAS share mounted as a mapped SMB/CIFS drive.\n2. Create or use multiple conversations in that mapped-drive project.\n3. Close and reopen Codex Desktop, especially after an app update or local history/state migration.\n4. Observe that the project sidebar/history no longer shows the expected conversations.\n5. Inspect the original rollout JSONL files:\n   - `session_meta.cwd`\n   - `turn_context.cwd`\n\n   These still contain the mapped-drive path.\n\n6. Inspect the local Desktop state database:\n   - `threads.cwd` may contain `\\\\?\\UNC\\<server>\\<share>\\...`\n   - some valid user threads may have stale `has_use ...[truncated]"
+ },
+ {
+  "id": "openai/codex#30520",
+  "query_situation": "history",
+  "title": "Remote SSH conversation history disappears from sidebar after Codex Desktop update/restart",
+  "labels": [
+   "bug",
+   "app",
+   "session",
+   "remote"
+  ],
+  "state": "open",
+  "state_reason": null,
+  "created": "2026-06-29",
+  "comments": 2,
+  "body": "### What version of the Codex App are you using (From “About Codex” dialog)?\n\n26.623.42026 (4514)\n\n### What subscription do you have?\n\nChatGPT Pro\n\n### What platform is your computer?\n\n25.5.0 arm64 arm\n\n### What issue are you seeing?\n\nAfter Codex Desktop updates/restarts, all conversation history for my Remote SSH/devbox connection disappears from the left sidebar.\n\nThis appears to be a sidebar refresh/hydration bug rather than data loss.\n\nEnvironment:\n- Codex Desktop: 26.623.42026 (4514)\n- macOS: 26.5, build 25F71\n- Platform: 25.5.0 arm64 arm\n- Remote Codex CLI: codex-cli 0.142.2\n- Remote connection: SSH managed devbox\n\nEvidence:\n- Local ~/.codex/state_5.sqlite still contains 628 threads.\n- Remote devbox ~/.codex/state_5.sqlite still contains 832 threads.\n- Remote devbox has 427 unarchived threads and 405 visible unarchived threads.\n- I can query the missing remote conversations directly from the remote SQLite DB, so the history is not deleted.\n\nExpected:\nAfter update/restart, when the Remote SSH host reconnects, the sidebar should automatically show existing remote conversations again.\n\nActual:\nThe sidebar looks empty / history appears gone after update/restart.\n\nSuspected cause:\nThe recent-conversations UI appears to filter refreshable hosts by connection state. If the remote host is disconnected during startup after an update, the sidebar can compute an empty list. When the host later becomes connected, the recent-conversations query does not appear to be invalidated/refetched reliably.\n\nSuggested fix:\nInvalidate/refetch recent conversations when a remote host transitions to connected/login-required/update-required, or subscribe the recent-conversations hook to remote connection state changes. Also show a reconnecting/loading state instead of an empty history state.\n\n### What steps can reproduce the bug?\n\n1. Configure Codex Desktop with a Remote SSH/devbox connection.\n2. Open several conversations on that remote SSH host so they appear in the left sidebar.\n3. Update Codex Desktop, or restart Codex Desktop immediately after an update.\n4. Reopen Codex Desktop while the remote SSH host is still reconnecting / not yet fully connected.\n5. Wait until the remote SSH host becomes connected again.\n6. Observe the left sidebar.\n\nExpected:\nThe existing remote SSH conversations should reappear automatically after the remote host reconnects.\n\nActual:\nThe sidebar remai ...[truncated]"
+ },
+ {
+  "id": "anomalyco/opencode#31987",
+  "query_situation": "switch",
+  "title": "[BUG] /models command cannot switch back to previous model after switching to headroom proxy model",
+  "labels": [],
+  "state": "closed",
+  "state_reason": "completed",
+  "created": "2026-06-12",
+  "comments": 2,
+  "body": "### Description\n\nAfter switching models via the `/models` slash command in the TUI, I am unable to switch back to the previously used model.\n\n### Steps to Reproduce\n\n1. Start opencode with default model A (e.g., `minimax-cn/MiniMax-M2.7`)\n2. Send `/models` and switch to model B (e.g., `headroom/deepseek-v4-pro`)\n3. Try to switch back to model A via `/models` again\n4. The model remains stuck on B and does not return to A\n\n### Expected Behavior\n\nThe `/models` command should allow free switching between any configured models, including switching back to previously used models.\n\n### Actual Behavior\n\nOnce switched to a headroom proxy model, the previous native provider model cannot be re-selected. The TUI shows the model selection dialog but after selection, the active model remains unchanged.\n\n### Environment\n\n- **OS**: Windows 11\n- **OpenCode version**: Latest (with oh-my-openagent plugin)\n- **Providers configured**: minimax-cn, deepseek, headroom (proxy)\n- **Plugin**: oh-my-openagent@4.8.1\n\n### Additional Context\n\nThe headroom provider is configured as an `@ai-sdk/openai-compatible` provider pointing to a local proxy (`http://127.0.0.1:8787/v1`). After switching to a headroom model, switching back to native `minimax-cn` or `deepseek` models does not take effect.\n\n### Possible Cause\n\nThis may be related to how opencode handles provider switching when one provider is a local proxy vs. a direct API provider. The session may be caching the proxy provider state and not properly resetting when switching back to a direct provider.\n\n### Workaround\n\nCurrently the only workaround is to exit opencode and restart with the desired model via `--model` CLI flag.\n\n---\n\n**Would appreciate any guidance on whether this is a known limitation with proxy providers or a bug that can be fixed.**"
+ },
+ {
+  "id": "openai/codex#30018",
+  "query_situation": "compaction",
+  "title": "Windows Codex app /compact fails with remote compaction v2 expected exactly one output item",
+  "labels": [
+   "bug",
+   "windows-os",
+   "context",
+   "app"
+  ],
+  "state": "closed",
+  "state_reason": "completed",
+  "created": "2026-06-25",
+  "comments": 3,
+  "body": "## Summary\n\nThe Windows Codex app fails when running `/compact` with a remote compaction v2 output parsing error.\n\n## Error\n\n```text\nError running remote compact task: Fatal error: remote compaction v2 expected exactly one compaction output item, got 0 from 2 output items\n```\n\nI have also seen a similar failure in another thread:\n\n```text\nError running remote compact task: Fatal error: remote compaction v2 expected exactly one compaction output item, got 0 from 4 output items\n```\n\n## Environment\n\n- Platform: Windows\n- Codex app package: `OpenAI.Codex_26.616.10790.0_x64__2p2nqsd0c76g0`\n- App version shown by winget/Microsoft Store listing: `26.616.10790.0`\n- Global Codex CLI is working normally and should not be changed.\n\n## Log evidence\n\nCodex app logs show `remote_compaction_v2` enabled:\n\n```text\nFeatures enabled enabledFeatures=\"enable_request_compression, remote_compaction_v2, collaboration_modes, personality, request_rule, image_generation, resize_all_images, image_detail_original, workspace_dependencies, guardian_approval, apps_mcp_path_override, apply_patch_streaming_events, workspace_owner_usage_nudge, thread_tools, unified_exec, enable_mcp_apps, apps, plugins, tool_call_mcp_elicitation\"\n```\n\nThere was also a related app-side compact failure in the logs:\n\n```text\nFailed to run pre-sampling compact\n```\n\nRelevant local log directory:\n\n```text\nC:\\Users\\Administrator\\AppData\\Local\\Codex\\Logs\\2026\\06\\25\n```\n\n## Troubleshooting already tried\n\n- Closed and reopened the Codex app.\n- Repaired the Codex app from Windows app settings.\n- Reinstalled the Codex app.\n- The problem still occurs after reinstalling.\n- The global Codex CLI works normally, so this appears specific to the Windows Codex app or the remote `remote_compaction_v2` path.\n\n## Expected behavior\n\n`/compact` should summarize the current visible conversation and continue the thread normally.\n\n## Actual behavior\n\n`/compact` fails with the remote compaction v2 error above and does not produce a compacted thread state."
+ },
+ {
+  "id": "microsoft/autogen#8281",
+  "query_situation": "delegation",
+  "title": "Handoff auto-name with spaces builds OK but fails in convert_tools / AssistantAgent.run",
+  "labels": [],
+  "state": "open",
+  "state_reason": null,
+  "created": "2026-09-25",
+  "comments": 2,
+  "body": "### Describe the bug\n\n`Handoff` validates a **custom** `name` with `str.isidentifier()`, but the **auto-generated** default `transfer_to_{target}` is not validated or slugified. If `target` contains spaces (e.g. `\"Support Desk\"`), construction and `AssistantAgent(..., handoffs=[...])` succeed, then the first model call fails in OpenAI `convert_tools` with `Invalid name: transfer_to_support desk`.\n\n### To Reproduce\n\n```python\nimport asyncio\nfrom autogen_agentchat.agents import AssistantAgent\nfrom autogen_agentchat.base import Handoff\nfrom autogen_ext.models.openai import OpenAIChatCompletionClient\nfrom autogen_ext.models.openai._openai_client import convert_tools\n\nasync def main() -> None:\n    handoff = Handoff(target=\"Support Desk\")\n    print(\"auto name:\", repr(handoff.name), \"isidentifier:\", handoff.name.isidentifier())\n    # -> 'transfer_to_support desk'  False\n\n    convert_tools([handoff.handoff_tool])  # ValueError: Invalid name: transfer_to_support desk\n\n... [6 more lines]\n```\n\n### Expected behavior\n\nEither slugify auto names (e.g. `transfer_to_support_desk`) or reject invalid targets at construction with the same rules as custom `name`, so agents do not fail only at runtime.\n\n### Actual behavior\n\nConstruction succeeds; failure is deferred to `convert_tools` / `AssistantAgent.run`.\n\n### Environment\n\n- `autogen-agentchat` / `autogen-core` / `autogen-ext` **0.7.5**\n- Python 3.13\n\n### Additional context\n\nRoot cause appears to be the default-name path in `autogen_agentchat.base._handoff.Handoff` skipping the identifier check that custom names get."
+ },
+ {
+  "id": "anomalyco/opencode#34089",
+  "query_situation": "compaction",
+  "title": "Compaction fails on Bedrock-backed providers: missing toolConfig",
+  "labels": [],
+  "state": "closed",
+  "state_reason": "not_planned",
+  "created": "2026-06-26",
+  "comments": 3,
+  "body": "### Description\n\nWhen using an OpenAI-compatible provider backed by AWS Bedrock (via Portkey), compaction fails with:\n```\nbedrock error: The toolConfig field must be defined when using toolUse and toolResult content blocks.\n```\n\nDuring compaction, opencode sends conversation history containing toolUse/toolResult blocks with tools: {}. Bedrock requires a toolConfig whenever messages contain tool content blocks.\n\nA _noop tool injection workaround existed but was removed in 7f7eb2e7f (#26819) when LiteLLM fixed the issue upstream. The underlying Bedrock API constraint still applies for non-LiteLLM proxies.\n\n### Plugins\n\nN/A\n\n### OpenCode version\n\nv1.2.23+ (regression introduced in v1.2.23, v1.2.22 unaffected)\n\n### Steps to reproduce\n\n1. Configure an @ai-sdk/openai-compatible provider backed by Bedrock (e.g. Portkey with x-portkey-config routing to Bedrock)\n2. Use a session using tools (or type something like \"check git\")\n3. Trigger compaction (/compact)\n4. Observe the Bedrock error\n\n### Screenshot and/or share link\n\n<img width=\"1186\" height=\"953\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/a548e280-d939-45b6-9642-a73090c5df13\" />\n\n### Operating System\n\nmacOS 26.5\n\n### Terminal\n\nGhostty\n\n### Related issues\n\nmay relate to #29428"
+ },
+ {
+  "id": "anomalyco/opencode#14368",
+  "query_situation": "compaction",
+  "title": "Compaction loses entire conversation",
+  "labels": [
+   "bug",
+   "core"
+  ],
+  "state": "closed",
+  "state_reason": "completed",
+  "created": "2026-02-20",
+  "comments": 7,
+  "body": "### Description\n\nWhen I reach context limits, compaction occurs. Opencode forgets what's going on ⚙ _noop\n\n<img width=\"1032\" height=\"332\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/d9aef8e0-7848-485c-bd3a-6005e2f2d2b1\" />\n\n### Plugins\n\n_No response_\n\n### OpenCode version\n\n1.2.6\n\n### Steps to reproduce\n\n1. run a large context with sonnet 4.6 \n2. wait for autocompact\n\n### Screenshot and/or share link\n\n_No response_\n\n### Operating System\n\n_No response_\n\n### Terminal\n\n_No response_"
+ },
+ {
+  "id": "anomalyco/opencode#11546",
+  "query_situation": "switch",
+  "title": "Invalid `signature` in `thinking` block when switching Claude models (Copilot provider)",
+  "labels": [],
+  "state": "closed",
+  "state_reason": "completed",
+  "created": "2026-02-01",
+  "comments": 3,
+  "body": "## Summary\nSwitching from Claude Opus 4.5 to Claude Sonnet 4.5 within the same conversation (GitHub Copilot provider) fails with:\n\n```\nmessages.3.content.0: Invalid `signature` in `thinking` block\n```\n\n## Steps to Reproduce\n1. Start a conversation using Claude Opus 4.5 via GitHub Copilot provider.\n2. In the same conversation, switch to Claude Sonnet 4.5 (thinking enabled).\n3. Send a new message.\n\n## Actual Behavior\nRequest fails with the error above.\n\n## Expected Behavior\nSwitching between Claude models in the same thread should work, or OpenCode should strip/normalize incompatible thinking blocks to avoid signature validation failures.\n\n## Notes\n- Switching to OpenAI Codex medium in the same conversation works normally.\n- Workaround: start a new conversation before switching Claude models.\n- OpenCode version: (not provided).\n- OS: (not provided).\n- Provider: GitHub Copilot.\n\nIf you need additional logs or version info, I can follow up."
+ },
+ {
+  "id": "anomalyco/opencode#61354",
+  "query_situation": "delegation",
+  "title": "Sub-Agent Stuck in background",
+  "labels": [],
+  "state": "closed",
+  "state_reason": "not_planned",
+  "created": "2026-11-03",
+  "comments": 2,
+  "body": "### Description\n\nWhen working on large projects and launching 5 to 6 sub-agents simultaneously (either in the background or foreground), the agents frequently freeze, stop responding, and get stuck in an endless buffering state while doing no actual work.\n\nAdditionally, there are a couple of compounding interaction issues when this happens:\n\nUnable to stop via UI: Clicking the small \"X\" close/stop button on the agent panel or main page does not work to terminate the stuck agent.\n\nMain agent lacks control: Asking the main agent to kill or terminate the stuck sub-agent fails because it reports it lacks the necessary tools or authority.\n\nImpact: In this specific instance, one agent has been stuck for approximately 20 minutes and a second for about 15 minutes. This is the 7th time I have encountered this issue.  \n\n### Plugins\n\nllm council \n\n### OpenCode version\n\nlatest\n\n### Steps to reproduce\n\nteps to Reproduce\nOpen a large project in OpenCode.\n\nTrigger multiple sub-agents (5–6 concurrently) in the background or foreground.\n\nObserve agents freezing/buffering indefinitely without progressing.\n\nAttempt to close them using the \"X\" button or ask the main agent to terminate them.\n\nExpected Behavior\nSub-agents should handle concurrent loads gracefully or queue properly without freezing.\n\nUsers and main agents should have a reliable mechanism (such as a working stop button or termination command) to forcefully kill unresponsive sub-agents.\n\n### Screenshot\n\n<img width=\"1366\" height=\"768\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/72b79614-cf04-4906-a878-7308a553ac47\" /> , \n\n<img width=\"1366\" height=\"768\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/8cf81831-b791-495e-9276-64e4e15d7b92\" />\n\n### Operating System\n\nwindows 10 \n\n### Terminal\n\nwindows"
+ },
+ {
+  "id": "langchain-ai/langgraph#8833",
+  "query_situation": "switch",
+  "title": "SQLite mixed-batch retries retain stale special-channel writes",
+  "labels": [
+   "external"
+  ],
+  "state": "open",
+  "state_reason": null,
+  "created": "2026-09-06",
+  "comments": 2,
+  "body": "# SQLite mixed-batch retries retain stale __error__ writes\n\n## Description\n\nOn a retry with the same checkpoint and task ID, SQLite preserves the previous `__error__` value if the write batch also contains an ordinary channel. The identical retry updates `__error__` in `InMemorySaver`, and SQLite updates it when the batch contains only special channels. Both synchronous and asynchronous SQLite savers show this discrepancy.\n\nThis is reproduced directly through the checkpoint API on unmodified main `81bf17b23123e4ef8b9d5f49fa09a0122fc2edd1` and the latest published `langgraph-checkpoint-sqlite==3.1.1`. This report does not establish whether or how often the default graph runtime emits these mixed retry batches.\n\n## Reproduction Steps / Example Code (Python)\n\nInstall the published package:\n\n```sh\npython -m pip install langgraph-checkpoint-sqlite==3.1.1\n```\n\nThen run:\n\n```python\nimport sqlite3\nfrom langgraph.checkpoint.base import empty_checkpoint\nfrom langgraph.checkpoint.memory import InMemorySaver\nfrom langgraph.checkpoint.sqlite import SqliteSaver\n\ndef retry(saver, mixed):\n    config = saver.put(\n        {\"configurable\": {\"thread_id\": \"repro\", \"checkpoint_ns\": \"\"}},\n        empty_checkpoint(), {}, {},\n    )\n    for value in [\"old\", \"new\"]:\n        writes = [(\"__error__\", value)]\n        if mixed:\n... [10 more lines]\n```\n\n## Observed output\n\n```text\nmemory False {'__error__': 'new'}\nsqlite False {'__error__': 'new'}\nmemory True {'__error__': 'new', 'ordinary': 'old'}\nsqlite True {'__error__': 'old', 'ordinary': 'old'}\n```\n\nThe saver raises no exception, but the final line returns the previous error instead of the retry’s updated value. The same two cases run through `AsyncSqliteSaver.aput_writes` produce the same outcomes as synchronous SQLite. The ordinary-channel value remains `old` in both backends, as expected for an idempotent retry.\n\n## Expected behavior and proposed approach\n\nUpdate the special-channel value regardless of whether ordinary writes are in the same batch, while preserving ordinary-write idempotency. This expectation follows the observed special-only SQLite behavior and the [per-write handling in InMemorySaver](https://github.com/langchain-ai/langgraph/blob/81bf17b23123e4ef8b9d5f49fa09a0122fc2edd1/libs/checkpoint/langgraph/checkpoint/memory/__init__.py#L493-L503).\n\nBoth [SqliteSaver.put_writes](https://github.com/langchain-ai/langgraph/blob ...[truncated]"
+ },
+ {
+  "id": "langchain-ai/langchain#36890",
+  "query_situation": "resume",
+  "title": "Security: path traversal in FileChatMessageHistory via unsanitized session_id",
+  "labels": [
+   "core",
+   "external"
+  ],
+  "state": "closed",
+  "state_reason": "not_planned",
+  "created": "2026-04-20",
+  "comments": 2,
+  "body": "### Checklist\n\n- [x] I am reporting a bug, not a usage question\n- [x] I have searched for duplicate issues\n- [x] This occurs on the latest version\n- [x] This is a reproducible bug, not a flaky test\n\n### Package\n\n- [x] langchain-core\n\n### Description\n\n`FileChatMessageHistory` in `langchain_core/chat_history.py` constructs file paths using `os.path.join(self.storage_path, self.session_id)` without validating the result. When `session_id` comes from a user-controlled configurable (as shown in the docstring example with `RunnableWithMessageHistory`), an attacker can read or overwrite arbitrary files on the server.\n\n**Two bypasses:**\n\n1. Relative traversal: `session_id = \"../../etc/passwd\"` — `os.path.join` appends and `../` walks above `storage_path`\n2. Absolute path injection: `session_id = \"/etc/passwd\"` — `os.path.join` discards the base entirely\n\n### Reproduction\n\n```python\nimport os, tempfile\nfrom langchain_core.chat_history import FileChatMessageHistory\n\nbase = tempfile.mkdtemp()\n\n# Absolute path injection — reads /etc/passwd\nh = FileChatMessageHistory(\"/etc/passwd\")\nprint(h.messages)  # reads /etc/passwd\n\n# Relative traversal — escapes storage_path\nh2 = FileChatMessageHistory(os.path.join(base, \"../../etc/passwd\"))\nprint(h2.messages)\n```\n\n### Fix\n\nAdd a `_safe_path()` helper that uses `os.path.realpath()` to resolve symlinks and `../`, then checks the result starts with the configured `storage_path`:\n\n```python\ndef _safe_path(self) -> str:\n    base = os.path.realpath(self.storage_path)\n    resolved = os.path.realpath(\n        os.path.join(self.storage_path, self.session_id)\n    )\n    if not resolved.startswith(base + os.sep) and resolved != base:\n        raise ValueError(\n            f\"Invalid session_id '{self.session_id}': \"\n            \"path resolves outside storage_path.\"\n        )\n    return resolved\n```\n\nAll file operations (`messages`, `add_messages`, `clear`) should use `self._safe_path()` instead of the raw join.\n\n### System Info\n\n- OS: Linux/Windows/macOS (platform-independent)\n- langchain-core: latest"
+ },
+ {
+  "id": "openai/openai-agents-python#3969",
+  "query_situation": "switch",
+  "title": "Responses WebSocket server_is_overloaded errors bypass model retry policies",
+  "labels": [
+   "feature:core"
+  ],
+  "state": "closed",
+  "state_reason": "completed",
+  "created": "2026-07-26",
+  "comments": 0,
+  "body": "### Please read this first\n\n- [x] I read the Agents SDK model retry and Responses WebSocket documentation.\n- [x] I searched open and closed issues/PRs for `server_is_overloaded`, `service_unavailable_error`, and `ResponsesWebSocketError`.\n\n### Describe the bug\n\nWhen an established Responses WebSocket returns this error frame before any `response.*` event for the current request:\n\n```json\n{\n  \"type\": \"error\",\n  \"error\": {\n    \"type\": \"service_unavailable_error\",\n    \"code\": \"server_is_overloaded\",\n    \"message\": \"Our servers are currently overloaded. Please try again later.\",\n    \"param\": null\n  },\n  \"sequence_number\": 2\n}\n```\n\n`Runner.run()` terminates with `ResponsesWebSocketError` even when the run has `ModelRetrySettings(max_retries=2)` configured with `retry_policies.provider_suggested()` and transient HTTP status policies. No runner-managed retry or configured backoff occurs.\n\nThe equivalent transient failure over HTTP carries a 5xx status and is retryable. Over WebSocket transport, the overload is delivered as an error event without an HTTP status, so the signal currently falls through the retry classifier.\n\nThis is particularly costly for long-running agent workflows. Retrying the entire run at the application or worker level can repeat already-completed tool and sub-agent work, especially when running evals on the flex processing tier.\n\n### Debug information\n\n- Agents SDK version: `0.18.2`\n- Python version: `3.14.3`\n- OS: macOS\n- Transport: OpenAI Responses WebSocket\n- `openai` package version: `2.45.0`\n- The relevant classifier is unchanged in `0.18.3` and on `main` at `f663a06aea23c859be8e8555c005ac912bd58337`\n\n### Repro steps\n\nThe service overload itself is intermittent, but the missing retry classification is deterministic:\n\n```python\nfrom openai import AsyncOpenAI\n\nfrom agents.models.openai_responses import (\n    OpenAIResponsesWSModel,\n    ResponsesWebSocketError,\n)\nfrom agents.retry import ModelRetryAdviceRequest\n\nerror = ResponsesWebSocketError(\n    {\n        \"type\": \"error\",\n        \"error\": {\n            \"type\": \"service_unavailable_error\",\n... [24 more lines]\n```\n\nActual output:\n\n```text\nNone\nNone\n```\n\nAt runtime, this means `retry_policies.provider_suggested()` receives no positive provider advice. HTTP status policies cannot match either because the WebSocket error has no status code, so the transient overload terminates the run.\n\n### Ex ...[truncated]"
+ },
+ {
+  "id": "crewAIInc/crewAI#8488",
+  "query_situation": "compaction",
+  "title": "Context compaction dies on first provider rejection after #8277: token-dense conversations kill the run instead of compacting",
+  "labels": [],
+  "state": "open",
+  "state_reason": null,
+  "created": "2026-10-24",
+  "comments": 1,
+  "body": "## Description\n\nThe context-compaction refactor in #8277 dropped the pre-refactor retry ladder. `SummarizeMessages` used to re-chunk with tighter chars-per-token estimates (4.0 → 3.0 → 2.5) when the provider rejected a summary request as too long. The new `llms/context_window.summarize_messages` pre-packs chunks purely by `get_input_tokens_count` — which is a **chars/4 estimate** for models without a native tokenizer — so a token-dense conversation (~3.5 chars/token, e.g. mixed code and prose) exceeds the real window even though the estimate said it fit. The first provider rejection then propagates and `handle_context_length` — documented to *\"summarize content to fit the model context window\"* when `respect_context_window=True` — kills the whole agent run.\n\nA/B verified: the reproduction below **passes** on `02259c3^` (pre-refactor) and **fails** on current `main`.\n\n## How to reproduce\n\nAn LLM with a 1000-token window, a chars/4 estimator (the no-native-counter default), and real token density ~2 chars/token — the chunker packs twice what fits:\n\n```python\nfrom crewai.llms.base_llm import BaseLLM\nfrom crewai.utilities.agent_utils import handle_context_length\nfrom crewai.utilities.printer import Printer\n\nclass TokenDenseLLM(BaseLLM):\n    def __init__(self):\n        super().__init__(model=\"token-dense-test\")\n    def get_context_window_size(self):\n        return 1000\n    def get_input_tokens_count(self, messages, tools=None, response_model=None):\n        return sum(len(m.get(\"content\", \"\")) for m in messages) // 4\n    def call(self, messages, **kwargs):\n        text = \"\".join(m.get(\"content\", \"\") for m in messages)\n... [14 more lines]\n```\n\n## Expected behavior\n\nPer `handle_context_length`'s contract, a recovery that *can* succeed on smaller chunks must not die on round 1: when a provider rejects a summary request with a context-length error, re-split that chunk and retry (the old ladder's guarantee), propagating only when even the smallest piece is rejected.\n\nNote: `tests/llms/test_context_window.py::test_summary_propagates_provider_context_errors` covers the util-level propagation for an always-rejecting provider — that behavior should be preserved (my proposed fix keeps it: the original error re-raises after the ladder is exhausted).\n\n## Suggested fix\n\nInside `_summarize_chunks`, catch context-length errors (typed `LLMContextLengthExceededError` or matched by ...[truncated]"
+ },
+ {
+  "id": "anomalyco/opencode#44596",
+  "query_situation": "delegation",
+  "title": "[Bug]: Non-standard role: \"tool\" content array format and silent subagent termination on rawFinish: \"network_error\"",
+  "labels": [
+   "2.0"
+  ],
+  "state": "closed",
+  "state_reason": "completed",
+  "created": "2026-08-24",
+  "comments": 2,
+  "body": "### Summary\n\nWhen interacting with strict OpenAI-compatible inference providers and proxies (such as OpenRouter with `ox-alpha` routing or strict upstream inference hosters), OpenCode (specifically OpenCode2 / V2 session execution) exhibits two related issues:\n\n1. **Non-Standard `role: \"tool\"` Payload Formatting**:\n   - Standard OpenAI Chat Completion spec (and compliant frameworks like Pydantic AI 2.0) requires `role: \"tool\"` messages to provide `content` strictly as a single string (e.g. `{\"role\": \"tool\", \"tool_call_id\": \"...\", \"content\": \"...\"}`).\n   - OpenCode currently sends `content` as an array of content parts (e.g. `[{\"type\": \"text\", \"text\": \"...\"}]`) along with extraneous internal metadata keys (`id`, `name`, `providerState`) on the tool message object.\n   - Strict upstream inference endpoints reject or abort this with HTTP/2 stream resets or schema validation errors.\n\n2. **Silent Subagent Failure on `rawFinish: \"network_error\"`**:\n   - When upstream connections drop or reset during subagent tool loop executions, the runner receives `rawFinish: \"network_error\"`.\n   - The session state normalization maps `rawFinish: \"network_error\"` directly to `finish: \"stop\"`.\n   - Consequently, the subagent silently terminates its loop with empty output/state instead of raising an error or triggering a resilient retry mechanism, causing parent workflows to proceed unaware that the subagent aborted prematurely.\n\n---\n\n### Comparative Analysis: Pydantic AI 2.0 vs. OpenCode2\n\n#### Pydantic AI 2.0 (Spec-Compliant OpenAI Tool Response Format)\nIn Pydantic AI 2.0 / OpenAI standard schema:\n```json\n{\n  \"role\": \"tool\",\n  \"tool_call_id\": \"call_123456\",\n  \"content\": \"{\"result\": \"success\", \"data\": 42}\"\n}\n```\n- `content` is a serialized JSON / plain text string.\n- No extraneous client-internal fields (`id`, `name`, `providerState`) are passed upstream.\n\n#### OpenCode2 Current Behavior\nIn OpenCode2 request payloads sent upstream:\n```json\n{\n  \"role\": \"tool\",\n  \"tool_call_id\": \"call_123456\",\n  \"name\": \"read_file\",\n  \"id\": \"msg_01J...\",\n  \"providerState\": { },\n  \"content\": [\n    {\n      \"type\": \"text\",\n      \"text\": \"{\"result\": \"success\", \"data\": 42}\"\n    }\n  ]\n}\n```\n- Upstream inference proxies (e.g., OpenRouter / ox-alpha strict proxies) reject this payload or terminate the HTTP/2 stream when an array is encountered where a string is expected for `role: \"tool\"`.\n\n---\n\n### Session ...[truncated]"
+ },
+ {
+  "id": "anomalyco/opencode#25218",
+  "query_situation": "resume",
+  "title": "\"text content is empty\" error ruining session using Fusion 360 MCP server",
+  "labels": [
+   "bug",
+   "windows",
+   "core"
+  ],
+  "state": "closed",
+  "state_reason": "completed",
+  "created": "2026-05-01",
+  "comments": 2,
+  "body": "### Description\n\nUsing Kimi K2.6 with the Kimi For Coding model, when it tries to take a screenshot of the model, it fails with \"text content is empty\" and causes all subsequent prompts to error with the same thing.\n\n### Plugins\n\nnone\n\n### OpenCode version\n\n1.14.30\n\n### Steps to reproduce\n\n1. Add Fusion MCP server\n2. Prompt it something that would make it take a screenshot using the `fusion_mcp_read` tool. \n3. \"text content is empty\"\n\n### Screenshot and/or share link\n\n<img width=\"593\" height=\"157\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/6376b9d2-4d5f-4fdb-b403-322ee401f4b2\" />\n\n### Operating System\n\nWindows 11\n\n### Terminal\n\nWindows Terminal"
+ }
+]

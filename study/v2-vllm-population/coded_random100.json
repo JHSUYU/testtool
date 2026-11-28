@@ -1,0 +1,502 @@
+[
+ {
+  "ref": "vllm#69103",
+  "area": "install/build/hardware",
+  "agentic": false
+ },
+ {
+  "ref": "vllm#58931",
+  "area": "engine-core",
+  "agentic": false
+ },
+ {
+  "ref": "vllm#62558",
+  "area": "engine-core",
+  "agentic": false
+ },
+ {
+  "ref": "vllm#55198",
+  "area": "model-support/loading",
+  "agentic": false
+ },
+ {
+  "ref": "vllm#45014",
+  "area": "structured-output",
+  "agentic": false
+ },
+ {
+  "ref": "vllm#45372",
+  "area": "engine-core",
+  "agentic": false
+ },
+ {
+  "ref": "vllm#58138",
+  "area": "other",
+  "agentic": false
+ },
+ {
+  "ref": "vllm#43060",
+  "area": "other",
+  "agentic": false
+ },
+ {
+  "ref": "vllm#57350",
+  "area": "frontend-chain",
+  "agentic": false
+ },
+ {
+  "ref": "vllm#50948",
+  "area": "frontend-chain",
+  "agentic": true
+ },
+ {
+  "ref": "vllm#51286",
+  "area": "install/build/hardware",
+  "agentic": false
+ },
+ {
+  "ref": "vllm#68003",
+  "area": "frontend-chain",
+  "agentic": false
+ },
+ {
+  "ref": "vllm#45540",
+  "area": "engine-core",
+  "agentic": false
+ },
+ {
+  "ref": "vllm#42016",
+  "area": "model-support/loading",
+  "agentic": false
+ },
+ {
+  "ref": "vllm#62420",
+  "area": "model-support/loading",
+  "agentic": false
+ },
+ {
+  "ref": "vllm#42760",
+  "area": "engine-core",
+  "agentic": false
+ },
+ {
+  "ref": "vllm#43367",
+  "area": "install/build/hardware",
+  "agentic": false
+ },
+ {
+  "ref": "vllm#52544",
+  "area": "install/build/hardware",
+  "agentic": false
+ },
+ {
+  "ref": "vllm#62252",
+  "area": "frontend-chain",
+  "agentic": true
+ },
+ {
+  "ref": "vllm#47903",
+  "area": "frontend-chain",
+  "agentic": true
+ },
+ {
+  "ref": "vllm#67520",
+  "area": "frontend-chain",
+  "agentic": true
+ },
+ {
+  "ref": "vllm#43559",
+  "area": "engine-core",
+  "agentic": false
+ },
+ {
+  "ref": "vllm#64014",
+  "area": "frontend-chain",
+  "agentic": false
+ },
+ {
+  "ref": "vllm#42422",
+  "area": "engine-core",
+  "agentic": false
+ },
+ {
+  "ref": "vllm#48207",
+  "area": "frontend-chain",
+  "agentic": true
+ },
+ {
+  "ref": "vllm#49817",
+  "area": "other",
+  "agentic": false
+ },
+ {
+  "ref": "vllm#54114",
+  "area": "model-support/loading",
+  "agentic": false
+ },
+ {
+  "ref": "vllm#63026",
+  "area": "engine-core",
+  "agentic": false
+ },
+ {
+  "ref": "vllm#49355",
+  "area": "engine-core",
+  "agentic": false
+ },
+ {
+  "ref": "vllm#42340",
+  "area": "engine-core",
+  "agentic": false
+ },
+ {
+  "ref": "vllm#42525",
+  "area": "install/build/hardware",
+  "agentic": false
+ },
+ {
+  "ref": "vllm#69257",
+  "area": "other",
+  "agentic": false
+ },
+ {
+  "ref": "vllm#47906",
+  "area": "frontend-chain",
+  "agentic": true
+ },
+ {
+  "ref": "vllm#42391",
+  "area": "other",
+  "agentic": false
+ },
+ {
+  "ref": "vllm#54243",
+  "area": "engine-core",
+  "agentic": false
+ },
+ {
+  "ref": "vllm#69210",
+  "area": "other",
+  "agentic": false
+ },
+ {
+  "ref": "vllm#58290",
+  "area": "install/build/hardware",
+  "agentic": false
+ },
+ {
+  "ref": "vllm#46856",
+  "area": "engine-core",
+  "agentic": false
+ },
+ {
+  "ref": "vllm#45741",
+  "area": "engine-core",
+  "agentic": false
+ },
+ {
+  "ref": "vllm#67407",
+  "area": "frontend-chain",
+  "agentic": false
+ },
+ {
+  "ref": "vllm#54559",
+  "area": "engine-core",
+  "agentic": false
+ },
+ {
+  "ref": "vllm#59362",
+  "area": "engine-core",
+  "agentic": false
+ },
+ {
+  "ref": "vllm#43639",
+  "area": "engine-core",
+  "agentic": false
+ },
+ {
+  "ref": "vllm#67999",
+  "area": "other",
+  "agentic": false
+ },
+ {
+  "ref": "vllm#61730",
+  "area": "engine-core",
+  "agentic": false
+ },
+ {
+  "ref": "vllm#49238",
+  "area": "engine-core",
+  "agentic": false
+ },
+ {
+  "ref": "vllm#52025",
+  "area": "frontend-chain",
+  "agentic": false
+ },
+ {
+  "ref": "vllm#51801",
+  "area": "model-support/loading",
+  "agentic": false
+ },
+ {
+  "ref": "vllm#56396",
+  "area": "engine-core",
+  "agentic": false
+ },
+ {
+  "ref": "vllm#50725",
+  "area": "frontend-chain",
+  "agentic": false
+ },
+ {
+  "ref": "vllm#59115",
+  "area": "engine-core",
+  "agentic": false
+ },
+ {
+  "ref": "vllm#62225",
+  "area": "engine-core",
+  "agentic": false
+ },
+ {
+  "ref": "vllm#52398",
+  "area": "frontend-chain",
+  "agentic": false
+ },
+ {
+  "ref": "vllm#51441",
+  "area": "engine-core",
+  "agentic": false
+ },
+ {
+  "ref": "vllm#67292",
+  "area": "engine-core",
+  "agentic": false
+ },
+ {
+  "ref": "vllm#42371",
+  "area": "engine-core",
+  "agentic": false
+ },
+ {
+  "ref": "vllm#57267",
+  "area": "engine-core",
+  "agentic": false
+ },
+ {
+  "ref": "vllm#56041",
+  "area": "engine-core",
+  "agentic": false
+ },
+ {
+  "ref": "vllm#61803",
+  "area": "engine-core",
+  "agentic": false
+ },
+ {
+  "ref": "vllm#56384",
+  "area": "install/build/hardware",
+  "agentic": false
+ },
+ {
+  "ref": "vllm#47626",
+  "area": "engine-core",
+  "agentic": false
+ },
+ {
+  "ref": "vllm#49004",
+  "area": "model-support/loading",
+  "agentic": false
+ },
+ {
+  "ref": "vllm#48723",
+  "area": "install/build/hardware",
+  "agentic": false
+ },
+ {
+  "ref": "vllm#44022",
+  "area": "model-support/loading",
+  "agentic": false
+ },
+ {
+  "ref": "vllm#42488",
+  "area": "model-support/loading",
+  "agentic": false
+ },
+ {
+  "ref": "vllm#49418",
+  "area": "model-support/loading",
+  "agentic": false
+ },
+ {
+  "ref": "vllm#51499",
+  "area": "engine-core",
+  "agentic": false
+ },
+ {
+  "ref": "vllm#55204",
+  "area": "engine-core",
+  "agentic": false
+ },
+ {
+  "ref": "vllm#63997",
+  "area": "engine-core",
+  "agentic": false
+ },
+ {
+  "ref": "vllm#65873",
+  "area": "model-support/loading",
+  "agentic": false
+ },
+ {
+  "ref": "vllm#46480",
+  "area": "engine-core",
+  "agentic": false
+ },
+ {
+  "ref": "vllm#47769",
+  "area": "model-support/loading",
+  "agentic": false
+ },
+ {
+  "ref": "vllm#41749",
+  "area": "model-support/loading",
+  "agentic": false
+ },
+ {
+  "ref": "vllm#52484",
+  "area": "other",
+  "agentic": false
+ },
+ {
+  "ref": "vllm#54178",
+  "area": "model-support/loading",
+  "agentic": false
+ },
+ {
+  "ref": "vllm#61490",
+  "area": "engine-core",
+  "agentic": false
+ },
+ {
+  "ref": "vllm#55552",
+  "area": "frontend-chain",
+  "agentic": true
+ },
+ {
+  "ref": "vllm#57713",
+  "area": "engine-core",
+  "agentic": false
+ },
+ {
+  "ref": "vllm#63276",
+  "area": "model-support/loading",
+  "agentic": false
+ },
+ {
+  "ref": "vllm#48765",
+  "area": "structured-output",
+  "agentic": false
+ },
+ {
+  "ref": "vllm#67779",
+  "area": "other",
+  "agentic": false
+ },
+ {
+  "ref": "vllm#45596",
+  "area": "other",
+  "agentic": false
+ },
+ {
+  "ref": "vllm#45647",
+  "area": "model-support/loading",
+  "agentic": false
+ },
+ {
+  "ref": "vllm#61359",
+  "area": "frontend-chain",
+  "agentic": false
+ },
+ {
+  "ref": "vllm#65242",
+  "area": "frontend-chain",
+  "agentic": true
+ },
+ {
+  "ref": "vllm#53239",
+  "area": "engine-core",
+  "agentic": false
+ },
+ {
+  "ref": "vllm#58127",
+  "area": "frontend-chain",
+  "agentic": true
+ },
+ {
+  "ref": "vllm#65364",
+  "area": "model-support/loading",
+  "agentic": false
+ },
+ {
+  "ref": "vllm#64392",
+  "area": "engine-core",
+  "agentic": false
+ },
+ {
+  "ref": "vllm#61632",
+  "area": "frontend-chain",
+  "agentic": true
+ },
+ {
+  "ref": "vllm#45293",
+  "area": "model-support/loading",
+  "agentic": false
+ },
+ {
+  "ref": "vllm#51964",
+  "area": "install/build/hardware",
+  "agentic": false
+ },
+ {
+  "ref": "vllm#67298",
+  "area": "engine-core",
+  "agentic": false
+ },
+ {
+  "ref": "vllm#42110",
+  "area": "structured-output",
+  "agentic": false
+ },
+ {
+  "ref": "vllm#44006",
+  "area": "structured-output",
+  "agentic": true
+ },
+ {
+  "ref": "vllm#47473",
+  "area": "model-support/loading",
+  "agentic": false
+ },
+ {
+  "ref": "vllm#64034",
+  "area": "frontend-chain",
+  "agentic": false
+ },
+ {
+  "ref": "vllm#43967",
+  "area": "model-support/loading",
+  "agentic": false
+ },
+ {
+  "ref": "vllm#65332",
+  "area": "engine-core",
+  "agentic": false
+ },
+ {
+  "ref": "vllm#52594",
+  "area": "frontend-chain",
+  "agentic": true
+ }
+]

@@ -1,0 +1,20 @@
+\begin{tabular}{@{}llp{0.56\columnwidth}r@{}}
+\toprule
+Format & Inv. & Mechanism & Fw. \\
+\midrule
+llama33 & \inv{accept} & rejects a history built from server answers: This model only supports single tool-calls at once! & 5 \\
+deepseekv31 & \inv{closure} & own output is not reproduced in the next prompt (whitespace) & 5 \\
+gemma4 & \inv{closure} & text emitted next to a tool call is missing from the next prompt & 5 \\
+gemma4 & \inv{closure} & own output is not reproduced in the next prompt (re-spelled) & 4 \\
+gemma4 & \inv{closure} & own output is not reproduced in the next prompt (whitespace) & 2 \\
+glm45 & \inv{closure} & reasoning sent back by the client inside a tool loop is not rendered & 2 \\
+gptoss & \inv{closure} & text emitted next to a tool call is missing from the next prompt & 3 \\
+gptoss & \inv{closure} & reasoning sent back by the client inside a tool loop is not rendered & 2 \\
+granite4 & \inv{closure} & own output is not reproduced in the next prompt (whitespace) & 5 \\
+hermes3 & \inv{carry} & part of the request never reaches the model (assistant.content) & 4 \\
+kimik2 & \inv{closure} & own output is not reproduced in the next prompt (whitespace) & 5 \\
+qwen3 & \inv{closure} & own output is not reproduced in the next prompt (re-spelled) & 4 \\
+qwen3 & \inv{closure} & own output is not reproduced in the next prompt (whitespace) & 2 \\
+qwen3 & \inv{closure} & reasoning sent back by the client inside a tool loop is not rendered & 2 \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,213 @@
+\begin{thebibliography}{10}
+
+\bibitem{hftemplates}
+Chat templates.
+\newblock \url{https://huggingface.co/docs/transformers/chat_templating}.
+
+\bibitem{litellm}
+{LiteLLM}.
+\newblock \url{https://github.com/BerriAI/litellm}.
+
+\bibitem{openaitools}
+{OpenAI} {API} reference: Chat completions (function calling, streaming).
+\newblock \url{https://platform.openai.com/docs/api-reference/chat}.
+
+\bibitem{vllm}
+{vLLM}: A high-throughput and memory-efficient inference and serving engine for
+  {LLMs}.
+\newblock \url{https://github.com/vllm-project/vllm}.
+
+\bibitem{brubaker14frankencerts}
+Chad Brubaker, Suman Jana, Baishakhi Ray, Sarfraz Khurshid, and Vitaly
+  Shmatikov.
+\newblock Using frankencerts for automated adversarial testing of certificate
+  validation in {SSL/TLS} implementations.
+\newblock In {\em IEEE Symposium on Security and Privacy (S\&P)}, 2014.
+
+\bibitem{chen26reactive}
+Jingyi Chen, Songqiang Chen, Hengcheng Zhu, Jialun Cao, Jiasi Shen, and
+  Shing-Chi Cheung.
+\newblock Understanding agent-reactive bugs at the model-harness boundary: An
+  empirical study of {LLM} agent issue reports.
+\newblock arXiv:2607.15684, 2026.
+
+\bibitem{chen23rainmaker}
+Yinfang Chen, Xudong Sun, Suman Nath, Ze~Yang, and Tianyin Xu.
+\newblock Push-button reliability testing for cloud-backed applications with
+  {Rainmaker}.
+\newblock In {\em USENIX Symposium on Networked Systems Design and
+  Implementation (NSDI)}, 2023.
+
+\bibitem{gu23acto}
+Jiawei~Tyler Gu, Xudong Sun, Wentao Zhang, Yuxuan Jiang, Chen Wang, Mandana
+  Vaziri, Owolabi Legunsen, and Tianyin Xu.
+\newblock Acto: Automatic end-to-end testing for operation correctness of cloud
+  system management.
+\newblock In {\em ACM Symposium on Operating Systems Principles (SOSP)}, 2023.
+
+\bibitem{gu26watchers}
+Jiawei~Tyler Gu, Zhen Tang, Yiming Su, Bogdan~Alexandru Stoica, Xudong Sun,
+  William~X. Zheng, Yue Zhang, Akond Rahman, Chen Wang, and Tianyin Xu.
+\newblock Who watches the watchers? {On} the reliability of softwarizing cloud
+  application management.
+\newblock In {\em USENIX Symposium on Networked Systems Design and
+  Implementation (NSDI)}, 2026.
+
+\bibitem{gunawi14bugs}
+Haryadi~S. Gunawi, Mingzhe Hao, Tanakorn Leesatapornwongsa, Tiratat
+  Patana-anake, Thanh Do, Jeffry Adityatama, Kurnia~J. Eliazar, Agung Laksono,
+  Jeffrey~F. Lukman, Vincentius Martin, and Anang~D. Satria.
+\newblock What bugs live in the cloud? {A} study of 3000+ issues in cloud
+  systems.
+\newblock In {\em ACM Symposium on Cloud Computing (SoCC)}, 2014.
+
+\bibitem{huang22metastable}
+Lexiang Huang, Matthew Magnusson, Abishek~Bangalore Muralikrishna, Salman
+  Estyak, Rebecca Isaacs, Abutalib Aghayev, Timothy Zhu, and Aleksey Charapko.
+\newblock Metastable failures in the wild.
+\newblock In {\em USENIX Symposium on Operating Systems Design and
+  Implementation (OSDI)}, 2022.
+
+\bibitem{jabiyev21treqs}
+Bahruz Jabiyev, Steven Sprecher, Kaan Onarlioglu, and Engin Kirda.
+\newblock {T-Reqs}: {HTTP} request smuggling with differential fuzzing.
+\newblock In {\em ACM SIGSAC Conference on Computer and Communications Security
+  (CCS)}, 2021.
+
+\bibitem{kwon23vllm}
+Woosuk Kwon, Zhuohan Li, Siyuan Zhuang, Ying Sheng, Lianmin Zheng, Cody~Hao Yu,
+  Joseph Gonzalez, Hao Zhang, and Ion Stoica.
+\newblock Efficient memory management for large language model serving with
+  {PagedAttention}.
+\newblock In {\em ACM Symposium on Operating Systems Principles (SOSP)}, 2023.
+
+\bibitem{le14emi}
+Vu~Le, Mehrdad Afshari, and Zhendong Su.
+\newblock Compiler validation via equivalence modulo inputs.
+\newblock In {\em ACM SIGPLAN Conference on Programming Language Design and
+  Implementation (PLDI)}, 2014.
+
+\bibitem{leesatapornwongsa16taxdc}
+Tanakorn Leesatapornwongsa, Jeffrey~F. Lukman, Shan Lu, and Haryadi~S. Gunawi.
+\newblock {TaxDC}: A taxonomy of non-deterministic concurrency bugs in
+  datacenter distributed systems.
+\newblock In {\em International Conference on Architectural Support for
+  Programming Languages and Operating Systems (ASPLOS)}, 2016.
+
+\bibitem{lin24parrot}
+Chaofan Lin, Zhenhua Han, Chengruidong Zhang, Yuqing Yang, Fan Yang, Chen Chen,
+  and Lili Qiu.
+\newblock Parrot: Efficient serving of {LLM}-based applications with semantic
+  variable.
+\newblock In {\em USENIX Symposium on Operating Systems Design and
+  Implementation (OSDI)}, 2024.
+
+\bibitem{liu25engines}
+Mugeng Liu, Siqi Zhong, Weichen Bi, Yixuan Zhang, Zhiyang Chen, Zhenpeng Chen,
+  Xuanzhe Liu, and Yun Ma.
+\newblock A first look at bugs in {LLM} inference engines.
+\newblock {\em ACM Transactions on Software Engineering and Methodology},
+  35(9), 2026.
+\newblock arXiv:2506.09713.
+
+\bibitem{liu26isloss}
+Xin Liu, Xu~Han, Yuxin Wang, Haoran Song, Mingjian Zhao, and Lei Wang.
+\newblock Testing conversation preservation across {LLM} {APIs}: A rule-based
+  oracle for detecting silent information loss.
+\newblock arXiv:2611.15543, 2026.
+
+\bibitem{lou20partial}
+Chang Lou, Peng Huang, and Scott Smith.
+\newblock Understanding, detecting and localizing partial failures in large
+  system software.
+\newblock In {\em USENIX Symposium on Networked Systems Design and
+  Implementation (NSDI)}, 2020.
+
+\bibitem{lou22silent}
+Chang Lou, Yuzhuo Jing, and Peng Huang.
+\newblock Demystifying and checking silent semantic violations in large
+  distributed systems.
+\newblock In {\em USENIX Symposium on Operating Systems Design and
+  Implementation (OSDI)}, 2022.
+
+\bibitem{owotogbe26mcp}
+Joshua Owotogbe, Indika Kumara, Antonio~Ken Iannillo, Willem-Jan van~den
+  Heuvel, Damian~Andrew Tamburri, and Roberto Natella.
+\newblock A taxonomy of runtime faults in {Model Context Protocol} servers.
+\newblock arXiv:2606.05339, 2026.
+
+\bibitem{rigger20norec}
+Manuel Rigger and Zhendong Su.
+\newblock Detecting optimization bugs in database engines via non-optimizing
+  reference engine construction.
+\newblock In {\em ACM Joint European Software Engineering Conference and
+  Symposium on the Foundations of Software Engineering (ESEC/FSE)}, 2020.
+
+\bibitem{rigger20tlp}
+Manuel Rigger and Zhendong Su.
+\newblock Finding bugs in database systems via query partitioning.
+\newblock {\em Proceedings of the ACM on Programming Languages (OOPSLA)}, 2020.
+
+\bibitem{rigger20pqs}
+Manuel Rigger and Zhendong Su.
+\newblock Testing database engines via pivoted query synthesis.
+\newblock In {\em USENIX Symposium on Operating Systems Design and
+  Implementation (OSDI)}, 2020.
+
+\bibitem{shao25integration}
+Yuchen Shao, Yuheng Huang, Jiawei Shen, Lei Ma, Ting Su, and Chengcheng Wan.
+\newblock Are {LLMs} correctly integrated into software systems?
+\newblock In {\em IEEE/ACM International Conference on Software Engineering
+  (ICSE)}, 2025.
+
+\bibitem{shen22hdiff}
+Kaiwen Shen, Jianyu Lu, Yaru Yang, Jianjun Chen, Mingming Zhang, Haixin Duan,
+  Jia Zhang, and Xiaofeng Zheng.
+\newblock {HDiff}: A semi-automatic framework for discovering semantic gap
+  attack in {HTTP} implementations.
+\newblock In {\em IEEE/IFIP International Conference on Dependable Systems and
+  Networks (DSN)}, 2022.
+
+\bibitem{tang23csi}
+Lilia Tang, Chaitanya Bhandari, Yongle Zhang, Anna Karanika, Shuyang Ji,
+  Indranil Gupta, and Tianyin Xu.
+\newblock Fail through the cracks: Cross-system interaction failures in modern
+  cloud systems.
+\newblock In {\em European Conference on Computer Systems (EuroSys)}, 2023.
+
+\bibitem{yang11csmith}
+Xuejun Yang, Yang Chen, Eric Eide, and John Regehr.
+\newblock Finding and understanding bugs in {C} compilers.
+\newblock In {\em ACM SIGPLAN Conference on Programming Language Design and
+  Implementation (PLDI)}, 2011.
+
+\bibitem{yuan14simple}
+Ding Yuan, Yu~Luo, Xin Zhuang, Guilherme~Renna Rodrigues, Xu~Zhao, Yongle
+  Zhang, Pranay~U. Jain, and Michael Stumm.
+\newblock Simple testing can prevent most critical failures: An analysis of
+  production failures in distributed data-intensive systems.
+\newblock In {\em USENIX Symposium on Operating Systems Design and
+  Implementation (OSDI)}, 2014.
+
+\bibitem{zhang26agentic}
+Xiaowen Zhang, Hannuo Zhang, and Shin~Hwei Tan.
+\newblock Understanding bugs in modern agentic frameworks: A study of symptoms,
+  root causes, and triggering conditions.
+\newblock In {\em IEEE/ACM International Conference on Automated Software
+  Engineering (ASE)}, 2026.
+\newblock arXiv:2604.08906.
+
+\bibitem{zhang21upgrade}
+Yongle Zhang, Junwen Yang, Zhuqi Jin, Utsav Sethi, Kirk Rodrigues, Shan Lu, and
+  Ding Yuan.
+\newblock Understanding and detecting software upgrade failures in distributed
+  systems.
+\newblock In {\em ACM Symposium on Operating Systems Principles (SOSP)}, 2021.
+
+\bibitem{zhao26grief}
+Yunze Zhao, Yibo Zhao, Yuchen Zhang, Zaoxing Liu, and Michelle~L. Mazurek.
+\newblock Continuous discovery of vulnerabilities in {LLM} serving systems with
+  fuzzing.
+\newblock arXiv:2605.11202, 2026.
+
+\end{thebibliography}

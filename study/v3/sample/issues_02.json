@@ -1,0 +1,1038 @@
+[
+ {
+  "id": "langchain-ai/langchain#38977",
+  "repo_kind": "client",
+  "title": "anthropic: Streaming with adaptive thinking + display: \"omitted\" produces un-replayable history (400 thinking.thinking: Field required)",
+  "labels": [
+   "bug",
+   "anthropic",
+   "external"
+  ],
+  "state": "closed",
+  "state_reason": "not_planned",
+  "created": "2026-07-20",
+  "comments": 5,
+  "body": "### Submission checklist\n\n- [x] This is a bug, not a usage question.\n- [x] I added a clear and descriptive title that summarizes this issue.\n- [x] I used the GitHub search to find a similar question and didn't find it.\n- [x] I am sure that this is a bug in LangChain rather than my code.\n- [x] The bug is not resolved by updating to the latest stable version of LangChain (or the specific integration package).\n- [x] This is not related to the langchain-community package.\n- [x] I posted a self-contained, minimal, reproducible example. A maintainer can copy it and run it AS IS.\n\n### Package (Required)\n\n- [ ] langchain\n- [ ] langchain-openai\n- [x] langchain-anthropic\n- [ ] langchain-classic\n- [ ] langchain-core\n- [ ] langchain-model-profiles\n- [ ] langchain-tests\n- [ ] langchain-text-splitters\n- [ ] langchain-chroma\n- [ ] langchain-deepseek\n- [ ] langchain-exa\n- [ ] langchain-fireworks\n- [ ] langchain-groq\n- [ ] langchain-huggingface\n- [ ] langchain-mistralai\n- [ ] langchain-nomic\n- [ ] langchain-ollama\n- [ ] langchain-openrouter\n- [ ] langchain-perplexity\n- [ ] langchain-qdrant\n- [ ] langchain-xai\n- [ ] Other / not sure / general\n\n### Related Issues / PRs\n\n_No response_\n\n### Reproduction Steps / Example Code (Python)\n\n```python\nfrom langchain_anthropic import ChatAnthropic\nfrom langchain_core.messages import HumanMessage, AIMessage\n\n# display defaults to \"omitted\" on Sonnet 5 — do NOT set it\nm = ChatAnthropic(model=\"claude-sonnet-5\", thinking={\"type\": \"adaptive\"})\n\n# Turn 1: stream and accumulate (as LangGraph / agent loops do)\nacc = None\nfor chunk in m.stream([HumanMessage(\"Think, then say the number 17*23.\")]):\n    acc = chunk if acc is None else acc + chunk\n\n# Inspect the thinking block — note the missing \"thinking\" key\nprint([b for b in acc.content if isinstance(b, dict) and b.get(\"type\") == \"thinking\"])\n... [9 more lines]\n```\n\n### Error Message and Stack Trace (if applicable)\n\n```shell\n\n```\n\n### Description\n\nWhen streaming from a model where `thinking.display` defaults to `\"omitted\"` (Claude Sonnet 5, Opus 4.8, Opus 4.7, Fable 5), the aggregated `AIMessageChunk` contains a thinking block **with no `thinking` field** — only `signature`. Passing that message back on a later turn (standard multi-turn / agent history) fails with:\n\n```\nanthropic.BadRequestError: Error code: 400 - {'type': 'error', 'error':\n{'type': 'invalid_request_error', 'message':\n'messages.1. ...[truncated]"
+ },
+ {
+  "id": "vllm-project/vllm#37546",
+  "repo_kind": "serving",
+  "title": "[Bug]: CPU backend crashes with `TypeError: 'function' object is not subscriptable` on first   inference request",
+  "labels": [
+   "bug",
+   "cpu"
+  ],
+  "state": "closed",
+  "state_reason": "completed",
+  "created": "2026-03-19",
+  "comments": 0,
+  "body": "### Your current environment\n\n[details omitted]\n\n### 🐛 Describe the bug\n\n### Environment\n\n  - **vLLM version:** 0.17.1\n  - **Python:** 3.12\n  - **PyTorch:** \n  - **Device:** CPU (`device_config=cpu`)\n  - **Model:** `Qwen3_5ForConditionalGeneration` (Qwen3.5-VL-0.8B)\n  - **OS:** Linux (Kubernetes pod, no GPU)\n\n  ### Description\n\n  When running vLLM with the CPU backend, the engine crashes on the **first inference request** with:\n\n[details omitted]\n\n  ### Steps to Reproduce\n\n  ```bash\n  python3 -m vllm.entrypoints.openai.api_server \\\n    --model /path/to/qwen3.5-vl \\\n    --dtype half \\\n    --enforce-eager \\\n    --no-enable-prefix-caching\n\n  Then send any completion request:\n  curl -X POST http://localhost:8080/v1/completions \\\n    -H \"Content-Type: application/json\" \\\n    -d '{\"model\": \"my-model\", \"prompt\": \"hello\", \"max_tokens\": 16}'\n\n  Actual Behavior\n\n  (EngineCore_DP0) ERROR [core.py:1102]   File \".../vllm/v1/worker/gpu_model_runner.py\", line 978, in\n  _update_states\n  (EngineCore_DP0) ERROR [core.py:1102]\n  self._zero_block_ids(scheduler_output.new_block_ids_to_zero)\n  (EngineCore_DP0) ERROR [core.py:1102]   File \".../vllm/v1/worker/gpu_model_runner.py\", line 940, in\n  _zero_block_ids\n  (EngineCore_DP0) ERROR [core.py:1102]     self._kv_block_zeroer.zero_block_ids(block_ids)\n  (EngineCore_DP0) ERROR [core.py:1102]   File \".../vllm/v1/worker/utils.py\", line 210, in\n  zero_block_ids\n  (EngineCore_DP0) ERROR [core.py:1102]     _zero_kv_blocks_kernel[grid](\n  (EngineCore_DP0) ERROR [core.py:1102]     ~~~~~~~~~~~~~~~~~~~~~~^^^^^^\n  (EngineCore_DP0) ERROR [core.py:1102] TypeError: 'function' object is not subscriptable\n\n  Expected Behavior\n\n  CPU backend should handle KV cache block zeroing without calling a Triton GPU kernel.\n\n  Root Cause Analysis\n\n  Two issues combine to cause this:\n\n  1. CPUModelRunner inherits _zero_block_ids from GPUModelRunner without overriding it:\n\n  The CPU worker delegates to gpu_worker.py / gpu_model_runner.py for model execution. _zero_block_ids\n  is only implemented in GPUModelRunner using a Triton kernel (_zero_kv_blocks_kernel in utils.py), and\n   CPUModelRunner does not override it with a CPU-safe fallback.\n\n  2. Triton is disabled on CPU nodes:\n\n  Triton is installed but 0 active driver(s) found (expected 1). Disabling Triton.\n\n  When Triton is disabled, @triton.jit becomes a no-op decorator returning a plain Python function.\n ...[truncated]"
+ },
+ {
+  "id": "vllm-project/vllm#34205",
+  "repo_kind": "serving",
+  "title": "[Bug]: Set env ROCP_TOOL_ATTACH=1 caused vllm server stopped",
+  "labels": [
+   "bug",
+   "rocm"
+  ],
+  "state": "closed",
+  "state_reason": "completed",
+  "created": "2026-02-10",
+  "comments": 5,
+  "body": "### Your current environment\n\n[details omitted]\n\n### 🐛 Describe the bug\n\nI start vllm server by:\n```\nvllm serve Qwen/Qwen3-0.6B\n```\nAnd run the benchmark:\n```\nvllm bench serve --backend vllm \\\n    --model Qwen/Qwen3-0.6B \\\n    --endpoint /v1/completions \\\n    --dataset-name sharegpt \\\n    --dataset-path /workspace/datasets/ShareGPT_V3_unfiltered_cleaned_split.json \\\n    --num-prompts 10\n```\nIt runs correctly.\nBut if I set the env:\n```\nexport ROCP_TOOL_ATTACH=1\n```\nAnd then start vllm server \n```\nvllm serve Qwen/Qwen3-0.6B\n```\nThen run the benchmark.\nThe vllm serve died with the output:\n```shell\n(EngineCore_DP0 pid=48436) DEBUG 02-10 03:44:18 [v1/worker/gpu_model_runner.py:3375] Running batch with cudagraph_mode: FULL, batch_descriptor: BatchDescriptor(num_tokens=8, nu\nm_reqs=8, uniform=True, has_lora=False), should_ubatch: False, num_tokens_across_dp: None\n(EngineCore_DP0 pid=48436) DEBUG 02-10 03:44:18 [v1/worker/gpu_model_runner.py:3396] ubatch_slices: None, ubatch_slices_padded: None\n(EngineCore_DP0 pid=48436) DEBUG 02-10 03:44:18 [v1/worker/gpu_model_runner.py:3375] Running batch with cudagraph_mode: FULL, batch_descriptor: BatchDescriptor(num_tokens=8, nu\nm_reqs=8, uniform=True, has_lora=False), should_ubatch: False, num_tokens_across_dp: None\n(EngineCore_DP0 pid=48436) DEBUG 02-10 03:44:18 [v1/worker/gpu_model_runner.py:3396] ubatch_slices: None, ubatch_slices_padded: None\n(APIServer pid=48171) ERROR 02-10 03:44:24 [v1/engine/core_client.py:605] Engine core proc EngineCore_DP0 died unexpectedly, shutting down client.\n(APIServer pid=48171) ERROR 02-10 03:44:24 [v1/engine/async_llm.py:693] AsyncLLM output_handler failed.\n(APIServer pid=48171) ERROR 02-10 03:44:24 [v1/engine/async_llm.py:693] Traceback (most recent call last):\n(APIServer pid=48171) ERROR 02-10 03:44:24 [v1/engine/async_llm.py:693]   File \"/usr/local/lib/python3.10/dist-packages/vllm/v1/engine/async_llm.py\", line 649, in output_handle\nr\n(APIServer pid=48171) ERROR 02-10 03:44:24 [v1/engine/async_llm.py:693]     outputs = await engine_core.get_output_async()\n(APIServer pid=48171) ERROR 02-10 03:44:24 [v1/engine/async_llm.py:693]   File \"/usr/local/lib/python3.10/dist-packages/vllm/v1/engine/core_client.py\", line 894, in get_output_\n... [27 more lines]\n```\n\n### Before submitting a new issue...\n\n- [x] Make sure you already searched for relevant issues, and asked the chatbot living at the bott ...[truncated]"
+ },
+ {
+  "id": "sgl-project/sglang#39651",
+  "repo_kind": "serving",
+  "title": "benchmark serving tool does not control or record radix cache state; CI silently runs a different cache protocol than users copying the same command",
+  "labels": [
+   "inactive"
+  ],
+  "state": "closed",
+  "state_reason": "completed",
+  "created": "2026-09-15",
+  "comments": 4,
+  "body": "# benchmark serving tool does not control or record radix cache state; CI silently runs a different cache protocol than users copying the same command\n\n## Summary\n\n`python/sglang/benchmark/serving.py` (invoked as `python -m sglang.bench_serving`, deprecated alias retained) measures serving performance against a server whose radix cache is on by default and shared across runs, but by default the harness neither flushes that state nor records it, while the project's own CI silently enables flushing. Consequences, all verified from source at commit b510881157b8f12b98387340c7fbfc266dbbb35e:\n\n1. The same benchmark command invoked twice against one server measures two different cache states. With the default seed 42 the random dataset is identical across invocations, so the second run's prompts hit the radix residue of the first run and skip nearly all prefill work, while the records written for both runs have the same schema and no field that distinguishes warm from cold.\n2. The project's CI workflows set `SGLANG_IS_IN_CI: true` (for example `.github/workflows/_pr-test-stage.yml`, workflow-level env), and the flush gate is (verbatim from `serving.py:1467-1469`):\n\n   ```python\n   should_flush_cache = (\n       \"sglang\" in backend and _get_bool_env_var(\"SGLANG_IS_IN_CI\")\n   ) or flush_cache\n   ```\n\n   so CI numbers are produced cold-flushed after warmup while a user copying the same command locally gets warm-residue numbers from the second invocation onward. The comment above the gate (`serving.py:1464-1465`, \"Flush cache after warmup so the measured run does not benefit from request-local prefix reuse.\") documents the intent, but the gate keeps that benefit on for every non-CI run: `--flush-cache` is store_true, default off (`serving.py:2596-2601`).\n3. The result dictionary (`serving.py:1796-1854`) contains throughput and latency keys only; cache state appears solely behind the opt-in `--cache-report` (`serving.py:2448-2453`), and runs are appended to one JSONL file (`serving.py:1899`), so records from different states sit side by side, indistinguishable.\n4. The state is third-party flippable between runs: `POST /flush_cache` (`python/sglang/srt/entrypoints/http_server.py:983-988`) wipes the global radix cache, is callable by any peer when no api key is configured and by any tenant key when only an api key is configured (`python/sglang/srt/utils/auth.py`, ADMIN_OPT ...[truncated]"
+ },
+ {
+  "id": "langchain-ai/langchain#41248",
+  "repo_kind": "client",
+  "title": "Map reasoning effort levels from models.dev",
+  "labels": [
+   "bug",
+   "langchain",
+   "external"
+  ],
+  "state": "open",
+  "state_reason": null,
+  "created": "2026-10-14",
+  "comments": 2,
+  "body": "### Submission checklist\n\n- [x] This is a bug, not a usage question.\n- [x] I added a clear and descriptive title that summarizes this issue.\n- [x] I used the GitHub search to find a similar question and didn't find it.\n- [x] I am sure that this is a bug in LangChain rather than my code.\n- [x] The bug is not resolved by updating to the latest stable version of LangChain (or the specific integration package).\n- [x] This is not related to the langchain-community package.\n- [x] I posted a self-contained, minimal, reproducible example. A maintainer can copy it and run it AS IS.\n\n### Package (Required)\n\n- [x] langchain\n- [ ] langchain-openai\n- [ ] langchain-anthropic\n- [ ] langchain-classic\n- [ ] langchain-core\n- [ ] langchain-model-profiles\n- [ ] langchain-tests\n- [ ] langchain-text-splitters\n- [ ] langchain-chroma\n- [ ] langchain-deepseek\n- [ ] langchain-exa\n- [ ] langchain-fireworks\n- [ ] langchain-groq\n- [ ] langchain-huggingface\n- [ ] langchain-mistralai\n- [ ] langchain-nomic\n- [ ] langchain-ollama\n- [ ] langchain-openrouter\n- [ ] langchain-perplexity\n- [ ] langchain-qdrant\n- [ ] langchain-typesafe\n- [ ] langchain-xai\n- [ ] Other / not sure / general\n\n### Related Issues / PRs\n\nhttps://github.com/langchain-ai/langchain-aws/issues/1388\n\n### Reproduction Steps / Example Code (Python)\n\n```python\nfrom langchain_model_profiles.cli import _model_data_to_profile\n\nmodel_data = {\n    \"reasoning_options\": [\n        {\n            \"type\": \"effort\",\n            \"values\": [\"low\", \"medium\", \"high\", \"max\"],\n        }\n    ]\n}\n\nprofile = _model_data_to_profile(model_data)\n\n... [7 more lines]\n```\n\n### Error Message and Stack Trace (if applicable)\n\n```shell\n\n```\n\n### Description\n\nThe langchain-profiles refresh CLI does not currently map reasoning_options from models.dev to reasoning_effort_levels. As a result, supported reasoning effort levels are omitted from generated model profiles.\n\nThe CLI should extract the values from the reasoning_options entry whose type is \"effort\" and include them in the generated profile. Other reasoning option types should not be interpreted as effort levels.\n\n### System Info\n\nSystem Information\n------------------\n> OS:  Linux\n> OS Version:  #1 SMP PREEMPT_DYNAMIC Thu Jun 18 21:54:43 UTC 2026\n> Python Version:  3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]\n\nPackage Information\n-------------------\n> langchain_core: 1.6.10\n> langsmith: 0.14.8\n> lan ...[truncated]"
+ },
+ {
+  "id": "anomalyco/opencode#53690",
+  "repo_kind": "client",
+  "title": "provider: OpenAI Chat tool call delta missing id or name fails session drain",
+  "labels": [],
+  "state": "closed",
+  "state_reason": "not_planned",
+  "created": "2026-10-07",
+  "comments": 3,
+  "body": "## Summary\n\nStreaming chat completions through an OpenAI-compatible provider fail the whole session when a `tool_calls` delta chunk arrives without `id` or `function.name`. Argument-only continuation chunks are normal OpenAI streaming behavior (later chunks attach by `index`), but OpenCode throws `AI.Error: OpenAI Chat tool call delta is missing id or name` and the session cannot drain, so from the agent's perspective the tool is unusable.\n\n## Environment\n\n- opencode version: v2.0.20\n- OS: Darwin 27.0.0 arm64\n- Terminal: ghostty (TERM_PROGRAM=ghostty, TERM=xterm-ghostty, COLORTERM=truecolor)\n- Shell: /bin/zsh\n- Install/channel: latest\n- Active plugins: @openchamber/opencode-claude, opencode-cmd-provider (global); local `.opencode/plugins/func-trace` (project)\n\n## Reproduction\n\n1. Configure an OpenAI-compatible provider backed by `mlx_lm.server` (observed fingerprint `0.32.0-0.32.3-macOS-...-arm64`, serving e.g. `mlx-community/Qwen3.5-2B-MLX-8bit`).\n2. Run an agent that makes a tool call with streaming (the default), e.g. a subagent whose only tool is a custom plugin tool.\n3. When the server emits a `tool_calls` delta chunk with neither `id` nor `function.name` (argument-only continuation, attached by `index`), the run fails.\n\nMinimal shape that triggers it (valid per OpenAI streaming convention):\n\n```json\n{\"choices\": [{\"index\": 0, \"delta\": {\"tool_calls\": [{\"index\": 0, \"function\": {\"arguments\": \"{\\\"name\\\": \\\"x\\\"}\"}}]}}]}\n```\n\n## Expected Behavior\n\nDeltas without `id`/`name` accumulate onto the in-progress tool call at the same `index`, matching OpenAI streaming semantics where only the first chunk carries `id` and `name`.\n\n## Actual Behavior\n\n```\nFailed to drain Session\ncause=\"AI.Error: OpenAI Chat tool call delta is missing id or name\n    at <anonymous> (/$bunfs/root/chunk-r1en8jpt.js:17:24537)\n    ...\n    at runLoop ...\n    at evaluate ...\"\n```\n\nThe tool call never executes and the subagent reports the tool as unavailable. Observed 6 times in `~/.local/share/opencode/log/opencode.log`.\n\n## Additional Context\n\n- Provider package: `@opencode/ai/providers/openai-compatible`, model with `capabilities.tools: true`.\n- Non-streamed responses from the same server carry complete `tool_calls` (with `id` + `name`) and work; only streamed deltas trigger this.\n- Frequency: intermittent — depends on how the server chunks the tool call on a given generation, so it is cons ...[truncated]"
+ },
+ {
+  "id": "BerriAI/litellm#47946",
+  "repo_kind": "client",
+  "title": "[Bug]: Non-streamed /v1/messages response has no `stop_sequence` key unless a stop sequence fired (hosted_vllm)",
+  "labels": [
+   "llm translation"
+  ],
+  "state": "closed",
+  "state_reason": "completed",
+  "created": "2026-10-22",
+  "comments": 3,
+  "body": "### Description\n\nA non-streamed `POST /v1/messages` through the proxy, routed to a `hosted_vllm` deployment, returns a message without the `stop_sequence` key whenever no stop sequence ended the reply (`end_turn`, `max_tokens`, `tool_use`). The Anthropic Messages API returns `stop_sequence` on every message: a string when one of the custom stop sequences was generated, `null` otherwise ([Messages API reference](https://docs.anthropic.com/en/api/messages), response field `stop_sequence`, \"string | null\").\n\nClients notice: typed models that declare the field as required-nullable fail validation or fall back to defaults, and code that reads `message[\"stop_sequence\"]` raises `KeyError`. The streamed and non-streamed answers to the same request also disagree on the message shape: the streamed `message_start` carries `\"stop_sequence\": null`.\n\nObserved on LiteLLM 1.105.1 / vLLM 0.31.0 dev build, 2026-10-22: 238 of the 239 successful non-streamed Messages responses in the run lacked the key. The one that had it was the one where a stop sequence fired (`\"stop_reason\":\"stop_sequence\",\"stop_sequence\":\", 7\"`), which is correct.\n\n### Config\n\n```yaml\nmodel_list:\n  - model_name: glm-5.3\n    litellm_params:\n      model: hosted_vllm/zai-org/GLM-5.3\n      api_base: http://<vllm-host>:8000/v1\n```\n\n### LiteLLM Version\n\nv1.105.1 (from the `x-litellm-version` response header)\n\n### Steps to Repro\n\n1. Request:\n\n```sh\ncurl -s http://localhost:4000/v1/messages \\\n  -H \"Authorization: Bearer $LITELLM_API_KEY\" -H 'anthropic-version: 2023-06-01' -H 'Content-Type: application/json' \\\n  -d '{\"model\":\"glm-5.3\",\"messages\":[{\"role\":\"user\",\"content\":\"Reply with the single word: ok\"}],\"max_tokens\":256,\"temperature\":0}'\n```\n\n2. Response (200, `content-type: application/json`; thinking text trimmed, id shortened):\n\n```json\n{\"content\":[{\"signature\":\"…\",\"thinking\":\"The user has asked me to reply with the single word \\\"ok\\\". …\",\"type\":\"thinking\"},{\"text\":\"ok\",\"type\":\"text\"}],\n \"id\":\"chatcmpl-…\",\"model\":\"glm-5.3\",\"role\":\"assistant\",\"stop_reason\":\"end_turn\",\"type\":\"message\",\n \"usage\":{\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0,\"input_tokens\":19,\"output_tokens\":42,\"prompt_tokens_details\":{\"cached_tokens\":0}}}\n```\n\nTop-level keys: `content, id, model, role, stop_reason, type, usage`; no `stop_sequence`.\n\n3. Controls from the same run: the same request with `\"stream\": true` starts with ` ...[truncated]"
+ },
+ {
+  "id": "ggml-org/llama.cpp#26530",
+  "repo_kind": "serving",
+  "title": "Qwen3-Coder template: model fails to trigger XML tool calls with large prompts — request JSON format option",
+  "labels": [
+   "stale"
+  ],
+  "state": "closed",
+  "state_reason": "not_planned",
+  "created": "2026-08-03",
+  "comments": 2,
+  "body": "[llama_cpp_issue.md](https://github.com/user-attachments/files/30672460/llama_cpp_issue.md)\n**Title: Qwen3-Coder template: model often fails to trigger XML tool calls with large prompts — request JSON format option**\n\n## Summary\n\nQwen3-Coder models (Qwen3.5/Qwen3.6 based) using the built-in specialized template often **fail to output `<tool_call>`** when presented with large system prompts and many tools (e.g., 20+ tools, 10K+ token prompts typically sent by AI agent frameworks). The model responds with plain text instead of making tool calls, even though the lazy PEG-native grammar is correctly generated and waiting.\n\nThe issue became visible after PR #24869 (AC parser, merged Jun 21 2026) improved XML grammar generation. Older builds (b8646, Apr 3 2026) accidentally worked around this because the old delimiter parser would fail on complex multi-tool grammars and fall back to a JSON array grammar — the JSON tool instructions were more reliably followed by the model.\n\n## Steps to Reproduce\n\n1. Start llama-server with a Qwen3.5-based GGUF model:\n   ```\n   llama-server -m Qwen3.5-model.gguf --reasoning off --jinja --port 1234\n   ```\n2. Send a `/v1/chat/completions` request with 20+ tool definitions and a long system prompt (10K+ tokens total), `tool_choice: \"auto\"` (default)\n3. The model responds with plain text content (e.g., \"I'll help you create...\") with `finish_reason: \"stop\"` instead of `finish_reason: \"tool_calls\"`\n\nThe lazy grammar is correctly generated but **never triggered** — `Grammar still awaiting trigger after token ... (<|im_end|>)`.\n\nFor comparison, the identical request with `tool_choice: \"required\"` works correctly.\n\n## Root Cause\n\nThe Qwen3-Coder template injects XML-format tool instructions (`<function=name>`, `<parameter=x>`) into the system prompt. The model, when faced with large/complex prompts, tends to output text instead of voluntarily initiating the XML tool call format.\n\nThe old parser (pre-#24869) had a bug where complex XML grammars with many tools would fail to parse:\n```\nparse: error parsing grammar: number of rules that are going to be repeated multiplied by the new repetition exceeds sa...\n```\nThis failure caused a fallback to JSON array grammar format, whose corresponding tool instructions happened to be better followed by the model.\n\n## Proposed Solution\n\nAdd support for a `tool_call_format` option in the Qwen3-Coder speci ...[truncated]"
+ },
+ {
+  "id": "sgl-project/sglang#14029",
+  "repo_kind": "serving",
+  "title": "[Bug] grammar backend paths yield empty results for spec decoding + reasoning_parser on Hopper/Blackwell for some models",
+  "labels": [
+   "bug",
+   "high priority"
+  ],
+  "state": "closed",
+  "state_reason": "completed",
+  "created": "2025-11-27",
+  "comments": 6,
+  "body": "### Checklist\n\n- [ ] I searched related issues but found no solution.\n- [x] The bug persists in the latest version.\n- [ ] Issues without environment info and a minimal reproducible demo are hard to resolve and may receive no feedback.\n- [ ] If this is not a bug report but a general question, please start a discussion at https://github.com/sgl-project/sglang/discussions. Otherwise, it will be closed.\n- [ ] Please use English. Otherwise, it will be closed.\n\n### Describe the bug\n\nSome grammar backend paths result in empty results for spec decoding on Hopper for some models. We have confirmed it for below combinations:\n* gpt-oss-120b, EAGLE3\n* qwen3-next-80b-a3b-thinking, NextN\n\nEmpty results are generated up to the specified or default max_tokens. This seems grammar backend related as we see the similar behavior from both guided decoding and required tool call queries.  \n\nThe tests are done on Hopper (H100x8)\n\n### Reproduction\n\n* docker run -it   --ipc=host  --shm-size 256g   --gpus all  -v \"/tmp:/tmp\"    --network=host   --privileged --entrypoint=bash   lmsysorg/sglang:latest\n\ngpt-oss-120b, Eagle3\n* python -m sglang.launch_server --port=7080 --model=openai/gpt-oss-120b --trust-remote-code --tp=8 --reasoning-parser=gpt-oss --tool-call-parser=gpt-oss --max-queued-requests=256 --enable-metrics  --speculative-algorithm=EAGLE3 --speculative-draft-model-path=lmsys/EAGLE3-gpt-oss-120b-bf16 --speculative-num-steps=5 --speculative-eagle-topk=4 --speculative-num-draft-tokens=8\n\nqwen3-next-80b-a3b-thinking, NextN\n*  python -m sglang.launch_server --port=7080 --model=Qwen/Qwen3-Next-80B-A3B-Thinking --trust-remote-code --tp=8 --speculative-num-steps=3 --speculative-eagle-topk=1 --speculative-num-draft-tokens=4 --speculative-algo=NEXTN --context-length=262144 --mem-fraction-static=0.8 --tool-call-parser=qwen25    --reasoning-parser=qwen3-thinking\n\nguided decoding:\n```\n(base) harrisonlim_google_com@harrisonlim-a3-highgpu-8g-20250527-060407:~$ curl   -X POST   -H \"Content-Type: application/json\" http://0.0.0.0:7080/v1/chat/completions   -d '{\"model\": \"openai/gpt-oss-120b\", \"stream\":true, \"messages\": [{\"role\": \"system\", \"content\": \"You are a helpful assistant designed to output JSON.\"}, {\"role\": \"user\", \"content\": \"List three distinct colors and their hex codes.\"}], \"response_format\": {\"type\": \"json_object\"}, \"max_tokens\": 100}'\ndata: {\"id\":\"75c71f2789684e4fbbb25dfe95693ce7\", ...[truncated]"
+ },
+ {
+  "id": "sgl-project/sglang#42791",
+  "repo_kind": "serving",
+  "title": "[Bug] gemma4 tool-call parser hangs forever on a stray \"]\" in an array argument",
+  "labels": [],
+  "state": "open",
+  "state_reason": null,
+  "created": "2026-10-06",
+  "comments": 0,
+  "body": "### Describe the bug\n\n`_parse_gemma4_array` in `python/sglang/srt/function_call/gemma4_detector.py` loops forever when the array content contains a `]` that does not close a nested array. The bare-value branch stops at `]` without consuming it, appends an empty value, and the outer loop resumes at the same index. The list grows without bound and the call never returns.\n\nBecause the parser runs in the HTTP server process, one such tool call blocks the whole server: `/health` and every other request stop answering, and GPU utilization drops to 0 until the process is restarted.\n\nA stray `]` reaches the bare-value branch in two ways:\n\n1. The nested-array scanner in `_parse_gemma4_array` does not skip `<|\"|>` string delimiters (the object scanners do), so a `]` inside a string in a nested array closes the inner array early and leaves the rest as stray content.\n2. Malformed model output, e.g. a degenerate repetition loop that emits unbalanced brackets inside a tool call.\n\n### Reproduction\n\nNo model needed:\n\n```python\nfrom sglang.srt.function_call.gemma4_detector import _parse_gemma4_array, _parse_gemma4_args\n\n_parse_gemma4_array(\"a]\")                                       # never returns\n_parse_gemma4_array('[<|\"|>x]y<|\"|>], z')                       # never returns\n_parse_gemma4_args('path:<|\"|>/x<|\"|>,edits:[[<|\"|>a]b<|\"|>]]')  # never returns\n```\n\nIn production we saw this as a full server wedge on `lmsysorg/sglang:v0.5.19-cu130` serving `nvidia/Gemma-4-31B-IT-NVFP4` with `--tool-call-parser gemma4`: the last log line was a single streaming request in a repetition loop near its `max_tokens`, after which the server stopped logging and answering until restarted. The code is unchanged on `main` (checked at a34cba3c).\n\n### Expected behavior\n\nThe parser terminates on any input; malformed brackets yield a best-effort result instead of a hang.\n\n### Environment\n\n- sglang v0.5.19 (`lmsysorg/sglang:v0.5.19-cu130`) and `main` @ a34cba3c\n- `--tool-call-parser gemma4`"
+ },
+ {
+  "id": "sgl-project/sglang#36669",
+  "repo_kind": "serving",
+  "title": "[Bug] GLM-5.3-Flash thinking output degenerates into repeated '!' under multi-tool agentic prompts",
+  "labels": [],
+  "state": "open",
+  "state_reason": null,
+  "created": "2026-08-27",
+  "comments": 11,
+  "body": "## Summary\n\nWhen serving zai-org/GLM-5.3-Flash (native FP8 checkpoint) with SGLang, requests with a complex system prompt + multiple tools + `tool_choice=auto` cause the model's reasoning/thinking output to degenerate into an endless stream of `!` characters. Simple requests work correctly.\n\n## Environment\n\n- Image: `lmsysorg/sglang:glm-5.3-flash`\n- SGLang: `0.0.0.dev1+gd6ab04bdf1`\n- Hardware: 8x NVIDIA H20 (Hopper sm90), TP=8, EP=8\n- Model: `zai-org/GLM-5.3-Flash` (native FP8)\n\nLaunch args:\n\n```bash\npython3 -m sglang.launch_server --model-path /model \\\n  --tp-size 8 --ep-size 8 \\\n  --kv-cache-dtype bfloat16 \\\n  --dsa-prefill-backend tilelang --dsa-decode-backend tilelang \\\n  --moe-runner-backend deep_gemm --disable-shared-experts-fusion \\\n  --reasoning-parser glm45 --tool-call-parser glm47\n```\n\n## Repro\n\nSimple request (works fine):\n\n```bash\ncurl http://127.0.0.1:8001/v1/chat/completions \\\n  -H \"Content-Type: application/json\" -d '{\n    \"model\": \"/model\",\n    \"messages\": [{\"role\": \"user\", \"content\": \"1+1=? answer with a number only\"}],\n    \"max_tokens\": 100\n  }'\n# -> content \"2\", reasoning content is normal\n```\n\nComplex request (degenerates):\n\n```bash\ncurl http://127.0.0.1:8001/v1/chat/completions \\\n  -H \"Content-Type: application/json\" -d '{\n    \"model\": \"/model\",\n    \"messages\": [\n      {\"role\": \"system\", \"content\": \"You are a coding agent. Be concise. Use tools when needed. You have bash, read, write, edit, glob, grep tools available... (long agentic system prompt ~2000 tokens)\"},\n      {\"role\": \"user\", \"content\": \"1+1=? answer with a number only\"}\n    ],\n    \"max_tokens\": 200,\n    \"tool_choice\": \"auto\",\n    \"tools\": [\n      {\"type\":\"function\",\"function\":{\"name\":\"bash\",\"description\":\"run shell\",\"parameters\":{\"type\":\"object\",\"properties\":{\"command\":{\"type\":\"string\"}},\"required\":[\"command\"]}}},\n      {\"type\":\"function\",\"function\":{\"name\":\"read\",\"description\":\"read file\",\"parameters\":{\"type\":\"object\",\"properties\":{\"path\":{\"type\":\"string\"}},\"required\":[\"path\"]}}},\n      {\"type\":\"function\",\"function\":{\"name\":\"write\",\"description\":\"write file\",\"parameters\":{\"type\":\"object\",\"properties\":{\"path\":{\"type\":\"string\"},\"content\":{\"type\":\"string\"}},\"required\":[\"path\",\"content\"]}}}\n... [3 more lines]\n```\n\n## Observed behavior\n\nThe streaming response's `reasoning_content` field contains only `!` characters (hundreds of them, e.g. 1800+ `!` in a single response), and `con ...[truncated]"
+ },
+ {
+  "id": "ollama/ollama#13808",
+  "repo_kind": "serving",
+  "title": "GLM-4.7-Flash bad gating function.",
+  "labels": [
+   "bug"
+  ],
+  "state": "closed",
+  "state_reason": "completed",
+  "created": "2026-01-21",
+  "comments": 1,
+  "body": "### What is the issue?\n\nhttps://github.com/ggml-org/llama.cpp/pull/18980\n\nThis is being patched in llama-cpp right now.\nOllama's GO Engine need to fix this too. \nThis has been causing much of the instability we see in GLM-4.7-Flash right now.\n\n### Relevant log output\n\n```shell\n\n```\n\n### OS\n\nWindows\n\n### GPU\n\nNVIDIA 5060 TI 16gb\n\n### CPU\n\nAMD\n\n### Ollama version\n\n0.14.3"
+ },
+ {
+  "id": "ggml-org/llama.cpp#29495",
+  "repo_kind": "serving",
+  "title": "bug: the GBNF grammar-text parser recurses without a depth limit, can cause stack-overflows and crash server (SIGSEGV)",
+  "labels": [
+   "bug-unconfirmed"
+  ],
+  "state": "closed",
+  "state_reason": "completed",
+  "created": "2026-09-26",
+  "comments": 0,
+  "body": "### Name and Version\n\n`llama-server`, git `4b1a27f` (`version: 0.5.0-dev (build 1)`), CPU build, Linux x86_64, `Qwen2.5-0.5B-Instruct-Q4_K_M.gguf`\n\n### Operating systems\n\nLinux\n\n### Which llama.cpp modules do you know to be affected?\n\nllama-server\n\n### Command line\n\n```shell\nllama-server -m Qwen2.5-0.5B-Instruct-Q4_K_M.gguf --host 127.0.0.1 --port 8137 -c 1024 --no-webui python3 repro_llamacpp_gbnf_parser_stackoverflow.py --base-url http://127.0.0.1:8137 --mode paren\n\n# restart, then:\npython3 repro_llamacpp_gbnf_parser_stackoverflow.py --base-url http://127.0.0.1:8137 --mode alt\n```\n\n### Problem description & steps to reproduce\n\nRepro script: [repro_llamacpp_gbnf_parser_stackoverflow.py](https://gist.github.com/Yunzez/7569b33307bd6c40829f57f337b8c882#file-repro_llamacpp_gbnf_parser_stackoverflow-py)\n\nThe GBNF grammar-text parser parses nested groupings with **unbounded mutual recursion**, so a client-supplied `grammar` field with deeply-nested groups (or nested alternations) drives the parser past the stack and **SIGSEGV-kills the whole server**. It is unauthenticated and uncatchable (a stack overflow, not a C++ exception). No special launch flag is needed — the `grammar` field is accepted on `/completion`, `/v1/completions`, and `/v1/chat/completions`.\n\n`llama_grammar_parser::parse_alternates` (`src/llama-grammar.cpp:439`) and `parse_sequence` (`:456`) are mutually recursive: when `parse_sequence` encounters a `(` group it calls `parse_alternates(..., is_nested=true)` at `:602`, which calls `parse_sequence` again. There is no recursion-depth limit, so a grammar such as\n\n```\nroot ::= (((( … \"x\" … ))))     # ~100k nested groups\n```\n\nrecurses ~100k deep and overflows the stack. Confirmed on the CPU build: a valid depth-3 grammar returns `200`, then the depth-100k grammar produces `Segmentation fault (core dumped)` and `/health` stops answering (process dead). Nested alternations `(( … \"a\"|\"b\" … ))` crash identically.\n\n### Where it comes from\n\n- `src/llama-grammar.cpp:439` `parse_alternates` → `:445/:449` calls `parse_sequence`.\n- `src/llama-grammar.cpp:456` `parse_sequence` → `:602` calls `parse_alternates(..., is_nested=true)` for a `(` group.\n- No depth counter bounds the mutual recursion; grammar text length is the only limit.\n\nThis is a **different parser and entry point** from the JSON-schema → GBNF converter stack overflow: that one is the `response_form ...[truncated]"
+ },
+ {
+  "id": "ollama/ollama#15529",
+  "repo_kind": "serving",
+  "title": "Claude Code CLI outputs raw JSON instead of executing tool calls when using local models.",
+  "labels": [
+   "bug"
+  ],
+  "state": "closed",
+  "state_reason": "completed",
+  "created": "2026-04-12",
+  "comments": 2,
+  "body": "### What is the issue?\n\nWhen using the Claude Code CLI connected to a local Ollama model, the local models (such as qwen2.5-coder) successfully generate the correct JSON structure for tool calling (e.g., the Write tool). However, instead of executing the tool, Claude Code prints the raw JSON directly to the terminal.\n\nInterestingly, when using Ollama's cloud models (via the same session and permissions), the tools execute perfectly. This suggests an issue with how the local Ollama API is wrapping the response—likely returning the JSON as standard text instead of the expected Anthropic tool_use stop reason format.\n\nOS: Windows 11\nOllama version: 0.20.5\nClaude Code version: v2.1.104\nLocal Models tested: qwen2.5-coder, gemma4:e4b, qwen3.5\n\nSteps to Reproduce:\n1. open terminal\n2. Launch Claude Code pointing to the local model.\n3. Prompt the model to perform a file operation (e.g., \"/init\" to create the CLAUDE.md file).\n4. Observe the terminal output.\n\nExpected Behavior:\nThe Ollama API should wrap the model's JSON tool call in the correct Anthropic format (stop_reason: \"tool_use\"), allowing Claude Code to intercept it and execute the file system operation natively.\n\nActual Behavior:\nThe CLI receives the JSON as a standard chat text payload and prints it to the user.\n\n### Relevant log output\n\n```shell\n❯/init\n● {\"name\": \"Write\", \"arguments\": {\"file_path\": \"/repo/CLAUDE.md\", \"content\": \"# CLAUDE.md\\n\\nThis file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.\\n\\n## Commands\\n- Build: Run make build\\n- Lint: Run make lint\\n- Run Tests: Run make test\\n- Run Single Test: Run go test ./path/to/test/file -run TestFunctionName\\n\\n## Architecture\\nThe codebase follows a modular design with the following components:\\n\\n- Service Layer: Contains business logic and handles requests.\\n- Repository Layer: Manages data persistence and interactions with databases or APIs.\\n- Domain Layer: Defines the core entities and rules of the application.\\n- API Layer: Exposes endpoints for external systems to interact with the service layer.\\n\\n## Important Files\\n- Cursor Rules: Located in .cursor/rules/ directory.\\n- Copilot Instructions: Located in .github/copilot-instructions.md file.\\n\\n## Setup\\nBefore running any commands, ensure that the necessary dependencies are installed:\\n\\nsh\\ngo mod download\\n\\n\\nFor more detailed instructions, refer ...[truncated]"
+ },
+ {
+  "id": "anomalyco/opencode#42793",
+  "repo_kind": "client",
+  "title": "reasoningToggle() returns {} for @ai-sdk/openai-compatible despite models.dev declaring a toggle (GLM 4.7, GLM 5-turbo)",
+  "labels": [],
+  "state": "closed",
+  "state_reason": "not_planned",
+  "created": "2026-08-15",
+  "comments": 5,
+  "body": "### Description\n\n## Problem\n\nGLM 4.7 and GLM 5-turbo (zai-coding-plan) declare `reasoning_options: [{\"type\": \"toggle\"}]` on models.dev, but `reasoningToggle()` in `packages/opencode/src/provider/transform.ts` only handles `@ai-sdk/alibaba` and `@ai-sdk/cohere`. It returns `{}` for `@ai-sdk/openai-compatible`. No reasoning variants appear in the /models menu, so thinking can't be disabled for these models.\n\nAware of #18598 (closed as intentional). That decision predated the metadata-driven variant system (#36624, #36543, #37519), under which models.dev now declares a toggle for these models, but the new code path can't serve it for this transport. Flagging the inconsistency rather than relitigating the old behavior. If the metadata is wrong instead, that'd be good to know too.\n\n## Verification\n\nAgainst the Z.AI coding plan endpoint, glm-4.7, same prompt:\n\n- `thinking: {\"type\": \"disabled\"}` → `reasoning_content` empty, correct answer\n- default → 269 chars of `reasoning_content`, correct answer\n\nThe API honors the toggle. Only the menu variants are missing.\n\n## Suggested fix\n\n```ts\ncase \"@ai-sdk/openai-compatible\":\n  return {\n    none: { thinking: { type: \"disabled\" } },\n    high: { thinking: { type: \"enabled\" } },\n  }\n```\n\nMetadata-gated (only called when models.dev declares a toggle), fix is similar to the MiniMax M3 variants from #38330. Happy to send a PR with test.each coverage if the approach looks right.\n\n### Plugins\n\n_No response_\n\n### OpenCode version\n\n1.18.18\n\n### Steps to reproduce\n\n1. Authenticate zai-coding-plan\n2. /models → GLM 4.7\n3. No reasoning variants offered (thinking can't be disabled)\n\n### Screenshot and/or share link\n\n_No response_\n\n### Operating System\n\nmacOS 15.6.1\n\n### Terminal\n\n_No response_"
+ },
+ {
+  "id": "ggml-org/llama.cpp#31342",
+  "repo_kind": "serving",
+  "title": "Misc. bug: `server: chat completions with tools + tool_choice=auto + response_format=json_object fail with 400 \"Failed to initialize samplers: failed to parse grammar\" (generated GBNF has an empty root rule)",
+  "labels": [
+   "bug-unconfirmed"
+  ],
+  "state": "closed",
+  "state_reason": "completed",
+  "created": "2026-10-28",
+  "comments": 0,
+  "body": "### Name and Version\n\nllama --version\nversion: 0.6.0-dev (build 11574, commit 8bb3cf0d2)\nbuilt with Clang 19.1.7 for Linux x86_64\n\n### Operating systems\n\nLinux\n\n### Which llama.cpp modules do you know to be affected?\n\nllama-server\n\n### Command line\n\n```shell\nllama serve -ngl 99 -b 256 -ub 256 -ctk q4_0 -ctv q4_0 -fa on -np 1 \\\n  --spec-default --spec-type draft-mtp --spec-draft-n-max 2 \\\n  --reasoning on --reasoning-effort medium --reasoning-preserve --agent\n```\n\n### Problem description & steps to reproduce\n\nWhen running a llama.cpp server and performing the following call:\n\n```bash\ncurl -s http://localhost:9931/v1/chat/completions \\\n  -H 'content-type: application/json' \\\n  -d '{\n    \"model\": \"unsloth/Qwen3.8-27B-GGUF:Q4_K_M\",\n    \"messages\": [{\"role\": \"user\", \"content\": \"Reply with the JSON object {\\\"ok\\\": true}\"}],\n    \"tools\": [{\n      \"type\": \"function\",\n      \"function\": {\n        \"name\": \"noop\",\n        \"description\": \"Does nothing.\",\n        \"parameters\": {\"type\": \"object\", \"properties\": {}}\n      }\n    }],\n... [4 more lines]\n```\n\n(in other words, using tools + tool_choice=auto + json_object),\nthen the server returns an error:\n\n```json\n{\"error\":{\"code\":400,\"message\":\"Failed to initialize samplers: failed to parse grammar\",\"type\":\"invalid_request_error\"}}\n```\n\nand the backend API raises the following error:\n\n```\nparse: error parsing grammar: expecting newline or end at ::= | \" \" | \"\\n\"{1,2} [ \\t]{0,20}\n\nroot ::=\nspace ::= | \" \" | \"\\n\"{1,2} [ \\t]{0,20}\n\nE failed to parse grammar\nE srv    send_error: task id = 32, error: Failed to initialize samplers: failed to parse grammar\nE srv  process_sing: failed to launch slot with task, id_task = 32\n```\n\nThe same request works as intended for other API providers such as Mistral’s API.\n\nHere are a few combinations:\n\n| tools | tool_choice | response_format | result |\n|---|---|---|---|\n| yes (1 trivial tool) | `auto` | `json_object` | **400 failed to parse grammar** |\n| yes (9 tools) | `auto` | `json_object` | **400 failed to parse grammar** |\n| yes (1 trivial tool) | *(absent)* | `json_object` | **400 failed to parse grammar** |\n| yes | `none` | `json_object` | 200 |\n| yes | `required` | `json_object` | 200 |\n| no | — | `json_object` | 200 |\n| yes | `auto` | *(absent)* | 200 |\n| no | — | *(absent)* | 200 |\n\n### First Bad Commit\n\n_No response_\n\n### Relevant log output\n\n[details omitted]"
+ },
+ {
+  "id": "ggml-org/llama.cpp#23622",
+  "repo_kind": "serving",
+  "title": "UI Bug: Editing assistant message duplicates reasoning block and corrupts stored content",
+  "labels": [
+   "server/ui"
+  ],
+  "state": "open",
+  "state_reason": "reopened",
+  "created": "2026-05-24",
+  "comments": 5,
+  "body": "When editing a model's response in Web UI that contains a reasoning block, the reasoning gets duplicated and a new copy is encased in `<think></think>` tags. This is recent new behaviour (I updated yesterday after about a week) and it seems unintended. Before, reasoning was non-editable at all, so it seems part of the idea was to expose it to editing.\n\nI asked the DeepWiki bot to summarise and identify the cause. It found the (probable) affected files, but couldn't trace which commit introduced the change, since the files were apparently reorganised recently.\n\nThe following summary was written by the DeepWiki bot. It also suggested to tag @allozaur\n\n(Sorry if this report is not up to par. I can only use GitHub with a phone app atm.)\n\n---\n\n**Description**\n\nWhen editing an assistant message that contains a reasoning/thinking block, the reasoning content is duplicated in the display and the stored message is corrupted.\n\n**Steps to reproduce (Web UI)**\n1. Use a reasoning model (e.g. Gemma 4 E4b)\n2. Ask a question and receive a response that includes a thinking block\n3. Click Edit on the assistant message\n4. Save the edit (with or without changes)\n\n**Expected behavior**\nThe reasoning block is editable and saved correctly, with no duplication.\n\n**Actual behavior**\n- In edit mode, the reasoning appears twice: once as the collapsible \"Reasoning\" block (rendered from `reasoningContent`), and again as `<think>...</think>` literal text in the textarea.\n- After saving, `content` contains `<think>...</think>` as embedded literal text, while `reasoningContent` retains the original unchanged value. This causes the duplication to persist in the rendered view.\n- When the next message is generated, the corrupted message is sent to the backend as context, with both `reasoning_content` and `<think>` tags in `content`.\n\n**Root cause**\n\n`rawEditContent` in `ChatMessage.svelte` (lines 48–90) reconstructs the full message for the edit textarea, wrapping reasoning in `<think>...</think>` tags. However, `editAssistantMessage` in `chat.svelte.ts` only writes the edited text to `content` and never updates or clears `reasoningContent`. The `shouldBranch` path has the same issue — it creates a new message with `content: newContent` but no `reasoningContent` field at all.\n\nRelevant files:\n- `tools/ui/src/lib/components/app/chat/ChatMessages/ChatMessage/ChatMessage.svelte` — `rawEditConten ...[truncated]"
+ },
+ {
+  "id": "anomalyco/opencode#51268",
+  "repo_kind": "client",
+  "title": "subagent: local models receive no tool definitions — single-turn text reply, 0 tool calls",
+  "labels": [],
+  "state": "closed",
+  "state_reason": "not_planned",
+  "created": "2026-09-25",
+  "comments": 4,
+  "body": "## Summary\n\nWhen a subagent is spawned with a local Ollama model (`devstral:24b`,\n`qwen2.5-coder:14b`, `gpt-oss:20b`), the child session completes with exactly\none assistant turn, `finish=stop`, and **0 tool calls** — the model replies\nwith text (plans or fabricated results) instead of acting. Reproduced 4/4\ntimes. The same models DO receive and successfully call tools in direct flow\n(`opencode run --agent general -m ollama/...`) and via raw Ollama API, and a\nsubagent with a cloud model works fine.\n\n## Environment\n\n- opencode version: 2.0.14\n- OS: Darwin 27.0.0 (darwin arm64)\n- Terminal: TERM=xterm-256color (TERM_PROGRAM unset)\n- Shell: /bin/zsh\n- Install/channel: latest\n- Active plugins: none found\n\n## Reproduction\n\n1. Configure provider `ollama` with `settings.baseURL: http://localhost:11434/v1`\n   and models with `capabilities.tools: true` (see config below).\n2. Spawn a subagent with a local model, e.g. call the `subagent` tool with\n   `agent: \"general\"`, `model: \"ollama/gpt-oss:20b\"`, and a prompt asking it to\n   execute a shell command and modify a file.\n3. Wait for completion; query the `session_message` table of the child session\n   in `~/.local/share/opencode/opencode.db`.\n\n## Expected Behavior\n\nThe child session should run the normal agent loop: model emits tool calls,\nharness executes them, loop continues until the task completes.\n\n## Actual Behavior\n\nAll 4 attempts (devstral:24b ×2, qwen2.5-coder:14b, gpt-oss:20b):\n\n| session | turns | tool calls | finish | input tokens |\n|---|---|---|---|---|\n| ses_f29b1da62ffe... (devstral) | 1 | 0 | stop | 2051 |\n| ses_f297c1f84ffef... (devstral) | 1 | 0 | stop | 2051 |\n| ses_f296bb353ffe... (qwen 14b) | 1 | 0 | stop | 2050 |\n| ses_f29553cf4ffed... (gpt-oss) | 1 | 0 | stop | 2050 |\n\n- The full task prompt did arrive in the session (2,893 chars recorded in the\n  `user` message), yet reported input tokens are suspiciously constant\n  (~2050) across prompts of very different lengths — suggesting tool schemas\n  may be missing from the request payload.\n- gpt-oss reasoning (extracted from `session_message`) explicitly states it\n  believes it has no tools: *\"But I can't run commands. In this environment I\n  can't execute python or curl. However I can write code changes and then\n  assume tests.\"* — it then **fabricates** test outputs and a commit hash\n  (reported as done; disk was untouched).\n- Control test: a subagent  ...[truncated]"
+ },
+ {
+  "id": "ollama/ollama#16239",
+  "repo_kind": "serving",
+  "title": "When using a model that is capable of tools and having it hallucinate a non-existent tool, the server throws a 500?",
+  "labels": [
+   "bug",
+   "needs more info"
+  ],
+  "state": "closed",
+  "state_reason": "completed",
+  "created": "2026-05-20",
+  "comments": 20,
+  "body": "### What is the issue?\n\nI am testing various Ollama models for a personal assistant project that uses tool calling. While testing Ministral-3:3b, the model occasionally hallucinates tool calls for tools that are not present in the provided tool list.\n\nThis behavior from the model itself is expected and not the issue.\n\nThe problem is that when the model outputs a nonexistent tool call, the server responds with an HTTP 500 error instead of returning the model output normally or producing a handled validation/tool-not-found response.\n\nSince model output should be treated as untrusted input, hallucinated or invalid tool calls should ideally be handled gracefully without causing an internal server error.\n\n**Expected behavior:**\n- Return the model response as-is, letting the model call the non-existing tool and letting the rest of the code take care of it\n\n**Actual behavior:**\n- Server returns HTTP 500 when the model calls a nonexistent tool.\n\nThis makes it difficult for client applications to implement their own fallback or validation handling. Please note this is for the Ollama python library\n\n### Relevant log output\n\n```shell\n\n```\n\n### OS\n\nmacOS 26.5\n\n### GPU\n\nApple M4, 8 core\n\n### CPU\n\nApple M4, 8 core\n\n### Ollama version\n\n0.20.7"
+ },
+ {
+  "id": "langchain-ai/langchain#39335",
+  "repo_kind": "client",
+  "title": "tool-call continuation deltas can overwrite valid id/name with empty strings",
+  "labels": [
+   "bug",
+   "core",
+   "external"
+  ],
+  "state": "open",
+  "state_reason": null,
+  "created": "2026-08-07",
+  "comments": 6,
+  "body": "### Submission checklist\n\n- [x] This is a bug, not a usage question.\n- [x] I added a clear and descriptive title that summarizes this issue.\n- [x] I used the GitHub search to find a similar question and didn't find it.\n- [x] I am sure that this is a bug in LangChain rather than my code.\n- [x] The bug is not resolved by updating to the latest stable version of LangChain (or the specific integration package).\n- [x] This is not related to the langchain-community package.\n- [x] I posted a self-contained, minimal, reproducible example. A maintainer can copy it and run it AS IS.\n\n### Package (Required)\n\n- [ ] langchain\n- [ ] langchain-openai\n- [ ] langchain-anthropic\n- [ ] langchain-classic\n- [x] langchain-core\n- [ ] langchain-model-profiles\n- [ ] langchain-tests\n- [ ] langchain-text-splitters\n- [ ] langchain-chroma\n- [ ] langchain-deepseek\n- [ ] langchain-exa\n- [ ] langchain-fireworks\n- [ ] langchain-groq\n- [ ] langchain-huggingface\n- [ ] langchain-mistralai\n- [ ] langchain-nomic\n- [ ] langchain-ollama\n- [ ] langchain-openrouter\n- [ ] langchain-perplexity\n- [ ] langchain-qdrant\n- [ ] langchain-xai\n- [ ] Other / not sure / general\n\n### Related Issues / PRs\n\n_No response_\n\n### Reproduction Steps / Example Code (Python)\n\n```python\nReceive a tool call delta with valid id/name.\nReceive a continuation delta where id and/or name is \"\".\nMerge logic applies the empty string over the existing value.\n```\n\n### Error Message and Stack Trace (if applicable)\n\n```shell\n\n```\n\n### Description\n\nWhen processing streamed tool-call continuation deltas, an empty-string value for id or name can replace previously accumulated valid values.\n\nThis causes downstream compatibility/parsing logic to treat the tool call metadata as malformed or incomplete, even though earlier chunks contained valid data.\n\nExpected behavior\nEmpty-string deltas for id/name should be treated as missing/no-op updates, preserving previously known valid values.\n\nActual behavior\nPreviously valid id/name can be replaced by \"\", degrading compatibility handling.\n\nImpact\nTool-call metadata can become invalid mid-stream.\nDownstream tool-call handling may fail or produce inconsistent behavior.\n\n### System Info\n\nSystem Information\n------------------\n> OS:  Darwin\n> OS Version:  Darwin Kernel Version 25.5.0: Tue Jun  9 22:26:22 PDT 2026; root:xnu-12377.121.10~1/RELEASE_ARM64_T8132\n> Python Version:  3.12.13 (main, Aug  8 2026 ...[truncated]"
+ },
+ {
+  "id": "vllm-project/vllm#36833",
+  "repo_kind": "serving",
+  "title": "[Bug]: GLM-4.7-Flash does not return tool_calls field in vLLM 0.16.0 even with --tool-call-parser glm47",
+  "labels": [
+   "bug",
+   "stale"
+  ],
+  "state": "closed",
+  "state_reason": "not_planned",
+  "created": "2026-03-12",
+  "comments": 3,
+  "body": "### Your current environment\n\nHi,\n\nI am trying to deploy GLM-4.7-Flash using vLLM 0.16.0 and enable tool calling.  \nHowever, the response does not include the `tool_calls` field even though the tool parser is configured.\n\nEnvironment:\n- vLLM version: 0.16.0\n- Model: GLM-4.7-Flash\n- GPU: NVIDIA RTX A6000\n- CUDA version: 12.4\n\nStartup command:\n\nvllm serve /path/to/GLM-4.7-Flash \\\n  --port 8000 \\\n  --tool-call-parser glm47 \\\n  --enable-auto-tool-choice\n\nRequest example:\n\nPOST /v1/chat/completions\n\n```\n{\n  \"model\": \"GLM-4.7-Flash\",\n  \"messages\": [\n    {\"role\": \"user\", \"content\": \"What is the weather in Beijing today?\"}\n  ],\n  \"tools\": [\n    {\n      \"type\": \"function\",\n      \"function\": {\n        \"name\": \"get_weather\",\n        \"description\": \"Get the current weather\",\n        \"parameters\": {\n          \"type\": \"object\",\n... [10 more lines]\n```\n\nExpected behavior:\nThe response should include a `tool_calls` field indicating that the model wants to call the function.\n\nActual behavior:\nThe response only returns normal text and does not contain the `tool_calls` field.\n\nIs there any additional configuration required for GLM-4.7-Flash to enable tool calling in vLLM?\n\nThanks!"
+ },
+ {
+  "id": "anomalyco/opencode#50917",
+  "repo_kind": "client",
+  "title": "zai-coding-plan: PDF reads fail client-side on glm-5.3-flash although models.dev declares pdf input and Z.AI's coding endpoint accepts inline PDFs (verified via direct API calls)",
+  "labels": [],
+  "state": "closed",
+  "state_reason": "completed",
+  "created": "2026-09-23",
+  "comments": 0,
+  "body": "### Description\n\nPDF reads on `zai-coding-plan/glm-5.3-flash` fail client-side before any request is sent:\n\n```\nError: OpenAI Chat does not support media type application/pdf\n```\n\nTwo things disagree with that error:\n\n1. models.dev declares `pdf` input + `attachment: true` for this model, so OpenCode's modality gate passes and the read tool attaches the PDF — then the bundled OpenAI Chat lowering throws `AI_UnsupportedFunctionalityError`.\n2. Z.AI's coding endpoint actually accepts inline PDFs. Direct POSTs to `https://api.z.ai/api/coding/paas/v4/chat/completions` with the PDF as `{type:\"file\", file:{file_data:\"data:application/pdf;base64,...\"}}` (the shape current upstream `@ai-sdk/openai-compatible` produces) return HTTP 200, streaming included, with the model correctly answering questions about the PDF content. Tested 2026-09-23 — so #49237's finding (Z.AI only accepts `file_url`/`file_id`) appears outdated.\n\n`kimi-for-coding` reads the same PDFs fine because it is hardcoded to an Anthropic-protocol route (`api.moonshot.ai/anthropic`), which carries PDF document blocks natively. The gap is specific to the OpenAI-Chat lowering — ~1,248 models on `@ai-sdk/openai-compatible` declare `pdf` input in models.dev and hit the same wall.\n\nSecondary: as a workaround I tried a custom provider (`npm: \"@ai-sdk/anthropic\"`, `baseURL: \"https://api.z.ai/api/anthropic\"`). Plain-text `opencode run` then fails with `AI.Error.InvalidProviderOutput: The provider response ended unexpectedly`, while raw curl SSE to the same endpoint completes cleanly with `message_stop`. One difference from real Anthropic streams: Z.AI emits thinking `content_block_start` with `\"signature\": \"\"` and only ever sends `thinking_delta`s — no `signature_delta` — in case that trips strict signature handling.\n\nRequest: lower PDF file parts to `file_data` on the OpenAI-compatible route so models that declare `pdf` input work there, not only via anthropic-protocol providers.\n\n### Plugins\n\nNone (`\"plugins\": []`).\n\n### OpenCode version\n\n2.0.15\n\n### Steps to reproduce\n\n1. Make a 1-page PDF with a known line:\n   ```bash\n   printf '%%!PS-Adobe-3.0\\n/Helvetica findfont 20 scalefont setfont\\n72 680 moveto (SECRET COLOR: TEAL MANGO) show\\nshowpage\\n' > t.ps\n   ps2pdf t.ps t.pdf\n   ```\n2. `opencode run -m zai-coding-plan/glm-5.3-flash \"Use the read tool on ./t.pdf and tell me the secret color\"`\n3. Fails instantly w ...[truncated]"
+ },
+ {
+  "id": "ggml-org/llama.cpp#22491",
+  "repo_kind": "serving",
+  "title": "Compile bug: Entry function flash_attn_tile (mangled) uses too much shared data (0xd100 bytes, 0xc000 max)",
+  "labels": [
+   "bug-unconfirmed"
+  ],
+  "state": "closed",
+  "state_reason": "completed",
+  "created": "2026-04-28",
+  "comments": 7,
+  "body": "### Git commit\n\n7b8443ac786c06438e0f407b7adaa72c220b5099 and fc2b0053ffe878ff5a26934bdb555681f15bc699\n\n### Operating systems\n\nLinux\n\n### GGML backends\n\nCUDA\n\n### Problem description & steps to reproduce\n\nI'm trying to build on archlinux with cuda 12.9 (for an nvidia 1080Ti). Possibly I'm not using the right C++ compiler but this has worked up until #22286.\n\nAdmittedly I've been getting a lot of warnings saying: `nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).`\n\nApologies if this is redundant or duplicated (I looked but found nothing related).\n\n### First Bad Commit\n\n7b8443ac786c06438e0f407b7adaa72c220b5099\n\n### Compile command\n\n```shell\ncmake -B build -DGGML_CCACHE=OFF -DGGML_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=\"61\" -DCMAKE_BUILD_TYPE=Release\ncmake --build build --config Release -j8\n```\n\n### Relevant log output\n\n```shell\n[  8%] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/template-instances/fattn-mma-f16-instance-ncols1_8-ncols2_1.cu.o\nnvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).\nptxas error   : Entry function '_Z15flash_attn_tileILi320ELi256ELi1ELi32ELb1EEvPKcS1_S1_S1_S1_PKiPfP6float2ffffjfi5uint3iiiiiiiiiiiliiliiiiil' uses too much shared data (0xd100 bytes, 0xc000 max)\nptxas error   : Entry function '_Z15flash_attn_tileILi320ELi256ELi1ELi32ELb0EEvPKcS1_S1_S1_S1_PKiPfP6float2ffffjfi5uint3iiiiiiiiiiiliiliiiiil' uses too much shared data (0xd100 bytes, 0xc000 max)\nmake[2]: *** [ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/build.make:1040: ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/template-instances/fattn-tile-instance-dkq320-dv256.cu.o] Error 255\nmake[2]: *** Waiting for unfinished jobs....\nmake[1]: *** [CMakeFiles/Makefile2:2412: ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/all] Error 2\nmake: *** [Makefile:146: all] Error 2\n```"
+ },
+ {
+  "id": "ggml-org/llama.cpp#19872",
+  "repo_kind": "serving",
+  "title": "Eval bug: Qwen 3.5 \"Template supports tool calls but does not natively describe tools.\" #19009",
+  "labels": [
+   "bug-unconfirmed"
+  ],
+  "state": "closed",
+  "state_reason": "completed",
+  "created": "2026-02-25",
+  "comments": 6,
+  "body": "### Name and Version\n\nllama-server --version\nload_backend: loaded RPC backend from /var/home/wizard/.local/bin/libggml-rpc.so\nggml_vulkan: Found 1 Vulkan devices:\nggml_vulkan: 0 = Radeon 8060S Graphics (RADV STRIX_HALO) (radv) | uma: 1 | fp16: 1 | bf16: 0 | warp size: 64 | shared memory: 65536 | int dot: 1 | matrix cores: KHR_coopmat\nload_backend: loaded Vulkan backend from /var/home/wizard/.local/bin/libggml-vulkan.so\nload_backend: loaded CPU backend from /var/home/wizard/.local/bin/libggml-cpu-zen4.so\nversion: 8095 (e7f2f95c9)\nbuilt with GNU 11.4.0 for Linux x86_64\n\n### Operating systems\n\nLinux\n\n### GGML backends\n\nVulkan\n\n### Hardware\n\nStrix Halo 395\n\n### Models\n\nhttps://huggingface.co/unsloth/Qwen3.5-122B-A10B-GGUF\nUD-Q4_K_XL\n\n### Problem description & steps to reproduce\n\nI was using pi.dev coding cli against llama-server backend and saw the error message show up\n```\n\n### First Bad Commit\n\n_No response_\n\n### Relevant log output\n\n```\nTemplate supports tool calls but does not natively describe tools. The fallback behaviour used may produce bad results, inspect prompt w/ --verbose & consider overriding the template.\nsrv    operator(): got exception: {\"error\":{\"code\":500,\"message\":\"\\n------------\\nWhile executing FilterExpression at line 120, column 73 in source:\\n..._name, args_value in tool_call.arguments|items %}↵                        {{- '<...\\n                                           ^\\nError: Unknown (built-in) filter 'items' for type String\",\"type\":\"server_error\"}}\nsrv  log_server_r: done request: POST /v1/chat/completions 127.0.0.1 500\n```"
+ },
+ {
+  "id": "ollama/ollama#17282",
+  "repo_kind": "serving",
+  "title": "templates for created models have changed since update",
+  "labels": [
+   "bug"
+  ],
+  "state": "closed",
+  "state_reason": "completed",
+  "created": "2026-07-21",
+  "comments": 2,
+  "body": "### What is the issue?\n\nafter updating to 3.2 all my custom templates have changed, possibly to the templates that shipped with the models.\n\nrunning `ollama show model --modelfile` the template is different to `ollama show model --template`.\n\nthis is true for newly created models (since v3.2) and old models.\n\n### Relevant log output\n\n```shell\n\n```\n\n### OS\n\nmacOS\n\n### GPU\n\nApple\n\n### CPU\n\nApple\n\n### Ollama version\n\n3.2"
+ },
+ {
+  "id": "vllm-project/vllm#66300",
+  "repo_kind": "serving",
+  "title": "[Bug]: llama3.2_pythonic and toolace chat templates render string arguments unquoted, so the pythonic parser drops the call",
+  "labels": [
+   "tool-calling"
+  ],
+  "state": "open",
+  "state_reason": null,
+  "created": "2026-11-07",
+  "comments": 0,
+  "body": "### Your current environment\n\n[details omitted]\n\n### Describe the bug\n\n`examples/tool_chat_template_llama3.2_pythonic.jinja` and\n`examples/tool_chat_template_toolace.jinja` render string arguments of an\nassistant tool call **without quotes** when replaying it from conversation\nhistory:\n\n```\n[get_weather(city=Paris, metric=True, limit=3, unit=None)]\n```\n\n`city=Paris` is a bare name, not a Python literal. Both templates are used\nwith the `pythonic` tool parser, which parses with `ast.parse` and then\nrejects any argument that is not a literal, so the call is dropped and the\ntext is returned as assistant `content`.\n\nExpected rendering is `city=\"Paris\"` (or `city='Paris'`).\n\n### Reproduction\n\nNo GPU, no weights, no tokenizer download:\n\n```python\nfrom vllm.entrypoints.openai.chat_completion.protocol import ChatCompletionRequest\nfrom vllm.tool_parsers import ToolParserManager\n\nparser = ToolParserManager.get_tool_parser(\"pythonic\")(None)\nreq = ChatCompletionRequest(model=\"m\", messages=[])\n\nfor text in (\n    '[get_weather(city=Paris, metric=True, limit=3, unit=None)]',    # rendered\n    \"[get_weather(city='Paris', metric=True, limit=3, unit=None)]\",  # quoted\n):\n    info = parser.extract_tool_calls(text, req)\n    print(info.tools_called, \"|\", text)\n```\n\nObserved:\n\n```\nFalse | [get_weather(city=Paris, metric=True, limit=3, unit=None)]\nTrue  | [get_weather(city='Paris', metric=True, limit=3, unit=None)]\n```\n\nThe failing path logs\n`Unsupported AST node type in tool call arguments: Name(id='Paris', ctx=Load())`\nand raises `UnexpectedAstError: Tool call arguments must be literals`, which\n`extract_tool_calls` catches and turns into `tools_called=False`.\n\n### Expected behavior\n\nA tool call that one of these templates writes into history parses back to the\nsame call through the `pythonic` parser.\n\n### Duplicate work check\n\n- `gh issue list --search \"pythonic template unquoted string argument llama3.2 toolace\"`:\n  no results, open or closed.\n- `gh pr list --search \"tool_chat_template_llama4_pythonic\"` and the\n  equivalent for these two templates: no results.\n- Related but distinct: #66298 is the missing-argument-separator defect in the\n  gemma3 pythonic template. #46863 is the `llama4_pythonic` parser not matching\n  JSON model output, a parser capability gap. #43116 is Granite python-style\n  calls not being converted, also parser side.\n\n### Note on AI assistance\n\nAI assistanc ...[truncated]"
+ },
+ {
+  "id": "ggml-org/llama.cpp#27139",
+  "repo_kind": "serving",
+  "title": "Qwen3.8 Codex error resolved by using the Qwen3.6 chat template file.",
+  "labels": [
+   "bug-unconfirmed",
+   "stale"
+  ],
+  "state": "closed",
+  "state_reason": "not_planned",
+  "created": "2026-08-15",
+  "comments": 2,
+  "body": "### Name and Version\n\nversion: 0.1.0-dev (build 10448, commit 849285d4a)\nbuilt with GNU 13.3.0 for Linux x86_64\n\n### Operating systems\n\nLinux\n\n### GGML backends\n\nCUDA\n\n### Hardware\n\n5090\n\n### Models\n\nQwen3.8-27b\n\n### Problem description & steps to reproduce\n\nversion: 0.1.0-dev (build 10448, commit 849285d4a)\nbuilt with GNU 13.3.0 for Linux x86_64\n\n### First Bad Commit\n\n_No response_\n\n### Relevant log output\n\nCodex cannot run with Qwen3.8 directly and the connection is terminated immediately. Switching to the previous Qwen3.6 chat template resolves the issue and allows Codex to work properly."
+ },
+ {
+  "id": "pydantic/pydantic-ai#6997",
+  "repo_kind": "client",
+  "title": "`search_tools` is emitted even with a empty corpus when all deferred tools are capability-owned",
+  "labels": [
+   "bug"
+  ],
+  "state": "closed",
+  "state_reason": "completed",
+  "created": "2026-07-31",
+  "comments": 3,
+  "body": "### Initial Checks\n\n- [x] I'm using the [latest version](https://github.com/pydantic/pydantic-ai/releases/latest) of Pydantic AI\n- [x] I've searched for my issue in [the issue tracker](https://github.com/pydantic/pydantic-ai/issues) before opening this issue\n\n### Description\n\nWhen every deferred tool belongs to an on-demand capability (`defer_loading=True` on the capability with id), and the model has no native tool search, `search_tools` is still added as a tool. But its search corpus is empty on every request. When the model calls the tool, the only possible answer is \"No matching tools found. The tools you need may not be available.\"\n\nAdding this tool is confusing to the agent and is factually wrong: the tools exist and can be loaded via `load_capability`. In testing, we observed at least one model (MiniMax M3) calling search_tools all the time.\n\nThe intended behavior appears to already be documented in the code. The comment directly above the emission site says \"Emit `search_tools` whenever the corpus is non-empty and a local fallback is enabled\" but only the second half of that condition is actually checked.\n\n## Expected vs. actual\n\n**Expected:** `search_tools` is only offered when it can return something mirroring the intent stated in the code comment, and mirroring what the native path already does.\n\n**Actual:** `search_tools` is offered on every request with an empty corpus, and tells the model the tools it is looking for may not exist.\n\n## Where it happens\n\n**1. The emission site checks only `enable_fallback`, never the corpus**.\n[`toolsets/_tool_search.py#L331-L344`](https://github.com/pydantic/pydantic-ai/blob/v2.20.0/pydantic_ai_slim/pydantic_ai/toolsets/_tool_search.py#L331-L344)\n\n```python\n# Emit `search_tools` whenever the corpus is non-empty and a local fallback is\n# enabled. ...\nif self.enable_fallback:\n    result[_SEARCH_TOOLS_NAME] = self._build_search_tool(ctx, deferred, revealed_tool_names)\n```\n\nThe comment states the rule; the code implements half of it. By this point\n`get_tools` has only established that `deferred` is non-empty (L296), which is\nnot the same as the corpus being non-empty.\n\n**2. The corpus excludes capability-owned tools whose capability isn't loaded**.\n[`toolsets/_tool_search.py#L359-L364`](https://github.com/pydantic/pydantic-ai/blob/v2.20.0/pydantic_ai_slim/pydantic_ai/toolsets/_tool_search.py#L359-L364)\n\n```python\nco ...[truncated]"
+ },
+ {
+  "id": "ggml-org/llama.cpp#24295",
+  "repo_kind": "serving",
+  "title": "Responses API: silently drops 'namespace' and 'web_search' tool types → Codex CLI MCP tools unreachable",
+  "labels": [
+   "stale"
+  ],
+  "state": "open",
+  "state_reason": null,
+  "created": "2026-06-08",
+  "comments": 8,
+  "body": "## Problem\n\nThe Responses API shim drops all non-function tool types, breaking Codex CLI MCP tools.\n\n### Tools silently dropped\n\n1. `type: \"namespace\"` — Codex wraps MCP tools in namespace envelopes with nested function tools. All dropped.\n2. `type: \"web_search\"` — Codex's built-in search tool, no Chat Completions equivalent.\n\n### Impact\n\nEvery MCP server tool (tavily, firecrawl, context7, node_repl) is invisible to the model.\n\n### Related\n\n- Issue #23229\n- PR #21174\n\n### Suggested fix (we've been running this locally for days)\n\n**namespace flattening:**\n```cpp\nif (type == \"namespace\") {\n    if (resp_tool.contains(\"tools\") && resp_tool.at(\"tools\").is_array()) {\n        for (json & inner_tool : resp_tool.at(\"tools\")) {\n            if (json_value(inner_tool, \"type\", std::string()) == \"function\") {\n                json chatcmpl_tool;\n                inner_tool.erase(\"type\");\n                if (!inner_tool.contains(\"strict\")) inner_tool[\"strict\"] = true;\n                chatcmpl_tool[\"type\"] = \"function\";\n                chatcmpl_tool[\"function\"] = inner_tool;\n                chatcmpl_tools.push_back(chatcmpl_tool);\n            }\n        }\n    }\n... [3 more lines]\n```\n\n**web_search conversion:**\n```cpp\nif (type == \"web_search\") {\n    json chatcmpl_tool;\n    chatcmpl_tool[\"type\"] = \"function\";\n    chatcmpl_tool[\"function\"] = {\n        {\"name\", \"web_search\"},\n        {\"description\", \"Search the web\"},\n        {\"strict\", true},\n        {\"parameters\", {\n            {\"type\", \"object\"},\n            {\"properties\", {{\"query\", {{\"type\", \"string\"}, {\"description\", \"Search query\"}}}}\n            },\n            {\"required\", json::array({\"query\"})}\n        }}\n... [5 more lines]\n```"
+ },
+ {
+  "id": "sgl-project/sglang#29914",
+  "repo_kind": "serving",
+  "title": "[Bug] [GLM5.2] When the tools are set to required mode, the output becomes repetitive and garbled.",
+  "labels": [],
+  "state": "closed",
+  "state_reason": "completed",
+  "created": "2026-07-02",
+  "comments": 1,
+  "body": "### Checklist\n\n- [x] I searched related issues but found no solution.\n- [x] The bug persists in the latest version.\n- [ ] Issues without environment info and a minimal reproducible demo are hard to resolve and may receive no feedback.\n- [ ] If this is not a bug report but a general question, please start a discussion at https://github.com/sgl-project/sglang/discussions. Otherwise, it will be closed.\n- [x] Please use English. Otherwise, it will be closed.\n\n### Describe the bug\n\nWhen the tools are set to required mode, the output becomes repetitive and garbled.\n\n<img width=\"1255\" height=\"785\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/d9652774-614c-414e-8f5b-37a6c701ba9e\" />\n\n### Reproduction\n\n```\nfrom openai import OpenAI\n\n# 初始化客户端\n\nbase_url = \"http://127.0.0.1:30000/v1\"\napi_key = \"xxx\"\nmodel = \"xxx\"\n\nclient = OpenAI(api_key=api_key, base_url=base_url)\n\n# 定义工具\ntools = [{\"type\":\"function\",\"function\":{\"description\":\"基于公交的高德地图导航\",\"name\":\"get_map_bus\",\"parameters\":{\"properties\":{\"appId\":{\"default\":\"a20d0358\",\"description\":\"用户申请的appid\",\"type\":\"string\"},\"city\":{\"description\":\"出发地或目标地所在城市\",\"type\":\"string\"},\"destination\":{\"description\":\"目标地点经纬度\",\"type\":\"string\"},\"origin\":{\"description\":\"出发地点经纬度\",\"type\":\"string\"},\"timestamp\":{\"description\":\"上文生成的时间戳\",\"type\":\"integer\"},\"token\":{\"description\":\"上文生成的token密文\",\"type\":\"string\"}},\"required\":[\"origin\",\"destination\",\"city\",\"appId\",\"token\",\"timestamp\"],\"type\":\"object\"}}}]\n\n... [16 more lines]\n```\nCC @JustinTong0323 \n\n### Environment\n\nH20 GLM5.2"
+ },
+ {
+  "id": "ggml-org/llama.cpp#29006",
+  "repo_kind": "serving",
+  "title": "JSON Schema grammar fails on chat-template control tokens while equivalent GBNF succeeds (Granite 3.1 / Qwen3)",
+  "labels": [
+   "bug-unconfirmed",
+   "stale"
+  ],
+  "state": "closed",
+  "state_reason": "not_planned",
+  "created": "2026-09-17",
+  "comments": 3,
+  "body": "### Name and Version\n\nllama.cpp 0.4.1-dev (build 1)\ncommit: b27a525d28381a16a4bb038858a10e4927381ca\n\n### Operating systems\n\nWindows\n\n### GGML backends\n\nVulkan\n\n### Hardware\n\nAMD Ryzen 7 7735HS \nAMD Radeon RX 7700S\nAMD driver 26.6.4\nVulkan 1.4.357\nMSVC 19.44.35229.0, CMake 3.31.6-msvc6, Git 2.52.0.windows.1\n\n### Models\n\n[diagnostic-report.md](https://github.com/user-attachments/files/32312745/diagnostic-report.md)\nIBM Granite 3.1 8B Instruct Q3_K_L\nQwen3 8B Q4_K_M\n\n### Problem description & steps to reproduce\n\n[summary.json](https://github.com/user-attachments/files/32312750/summary.json)\n\nI ran into a reproducible failure where JSON Schema constrained decoding works fine through the raw /completion endpoint, but breaks with an HTTP 400 as soon as I move the same request to /v1/chat/completions and let the chat template do its thing. A direct GBNF grammar doesn't have this problem at all same endpoint, same model, it just works. That difference is what made me suspect the bug lives specifically in\njson_schema_to_grammar(...), not in the models or the Vulkan backend.\n\nI checked this against two completely unrelated model families and got the exact same failure both times: IBM Granite 3.1 8B Instruct (Q3_K_L, fully offloaded at 41/41 layers) and Qwen3 8B (Q4_K_M, 37/37 layers). Since the failure shows up identically on two models that don't share a tokenizer or chat template family, it doesn't look model specific. What I expected was that /v1/chat/completions plus JSON Schema would behave the same as /completion plus JSON Schema, or the same as /v1/chat/completions plus an equivalent handwritten GBNF just a normal schema valid JSON object coming back either way. What actually happens is that the chat template inserts a model specific control token right before the assistant's content starts, and the grammar built from the JSON Schema apparently has no idea what to do with that token. The grammar stack empties out and the server throws a 400\n\nUnexpected empty grammar stack after accepting piece:\n<|start_of_role|> (49152)      # Granite\n<|im_start|> (151644)          # Qwen3\n\nTo reproduce it build llama.cpp with Vulkan (cmake -B build -DGGML_VULKAN=ON, then cmake --build build --config Release), start llama-server with either model, and send a request to /completion using the schema below via --json-schema-file that comes back clean, HTTP 200, valid schema confor ...[truncated]"
+ },
+ {
+  "id": "ggml-org/llama.cpp#29652",
+  "repo_kind": "serving",
+  "title": "Misc. bug: Ling 3.0 parser ignores response_format / json_schema",
+  "labels": [
+   "bug-unconfirmed"
+  ],
+  "state": "closed",
+  "state_reason": "completed",
+  "created": "2026-09-29",
+  "comments": 0,
+  "body": "### Name and Version\n\nversion: 0.5.0-dev (build 11223, commit 4da633776)\nbuilt with GNU 14.2.0 for Linux x86_64\ndocker image ghcr.io/ggml-org/llama.cpp:full-cuda-b11223, CUDA. The same code is in master at 31385c9ce.\n\n### Operating systems\n\n_No response_\n\n### Which llama.cpp modules do you know to be affected?\n\n_No response_\n\n### Command line\n\n```shell\nllama-server --models-preset /presets.ini --models-max 1 --host 0.0.0.0 --port 8080 -fa on -ngl 99 --jinja\n\n# presets.ini\n[Ling-3.0-flash]\nmodel = /archive/Ling-3.0-flash-IQ3_XXS.gguf\ndev = CUDA0\nload-mode = none\nctx-size = 262144\ncache-type-k = q8_0\ncache-type-v = q8_0\nspec-type = draft-mtp\nspec-draft-n-max = 1\n```\n\n### Problem description & steps to reproduce\n\nWith the dedicated Ling 3.0 parser (#28682), `response_format` is not enforced at all. Requests with `{\"type\":\"json_schema\", ...}` or `{\"type\":\"json_object\",\"schema\":...}` get unconstrained output: markdown, JSON wrapped in ```` ```json ```` fences, enum values outside the schema. This happens with reasoning on and off.\n\nModel: `bloomer010/Ling-3.0-flash-GGUF`, `Ling-3.0-flash-IQ3_XXS.gguf`, served by `llama-server --jinja` in router mode (`--models-preset`).\n\nControl: on the same build and the same request, `gemma-4-26B-A4B` (QAT Q4_0) follows the schema in all 8 combinations (json_schema / json_object × reasoning on / off). So does `gemma-4-26B-A4B` on b10902.\n\n### Steps to reproduce\n\n```bash\ncurl -s http://127.0.0.1:8080/v1/chat/completions -H \"Content-Type: application/json\" -d '{\n  \"model\": \"Ling-3.0-flash\",\n  \"temperature\": 0,\n  \"max_tokens\": 800,\n  \"chat_template_kwargs\": {\"enable_thinking\": false},\n  \"messages\": [{\"role\": \"user\", \"content\": \"What color is the sky and how many legs does a cat have? Answer in markdown with an explanation.\"}],\n  \"response_format\": {\"type\": \"json_schema\", \"json_schema\": {\"name\": \"r\", \"schema\": {\n    \"type\": \"object\",\n    \"properties\": {\"color\": {\"type\": \"string\", \"enum\": [\"RED\", \"BLUE\"]}, \"n\": {\"type\": \"integer\"}},\n    \"required\": [\"color\", \"n\"], \"additionalProperties\": false}}}\n}'\n```\n\nExpected: `{\"color\": \"BLUE\", \"n\": 4}`.\nActual: a markdown answer with headings and prose. Removing `enable_thinking: false` gives the same result.\n\n### Cause\n\n`common/parsers/ling3.cpp` builds a grammar only for tool calls:\n\n```cpp\nauto include_grammar = has_tools && inputs.tool_choice != COMMON_CHAT_TOOL_CHOICE_NONE;\n```\n\n`inputs.j ...[truncated]"
+ },
+ {
+  "id": "ggml-org/llama.cpp#23890",
+  "repo_kind": "serving",
+  "title": "Eval bug: codex image input error, 13.01.639.621 W srv    operator(): got exception: {\"error\":{\"code\":400,\"message\":\"Output of tool call should be 'Input text'\",\"type\":\"invalid_request_error\"}}",
+  "labels": [
+   "bug-unconfirmed",
+   "stale"
+  ],
+  "state": "closed",
+  "state_reason": "not_planned",
+  "created": "2026-05-30",
+  "comments": 2,
+  "body": "### Name and Version\n\nwhen codex ageninput image, the server response:\n13.01.639.621 W srv    operator(): got exception: {\"error\":{\"code\":400,\"message\":\"Output of tool call should be 'Input text'\",\"type\":\"invalid_request_error\"}}\n\n### Operating systems\n\nWindows\n\n### GGML backends\n\nCUDA\n\n### Hardware\n\nRTX 3080ti \n\n### Models\n\nqwen 3.6 27b q6\n\n### Problem description & steps to reproduce\n\nwhen codex agent input image, the server response:\n13.01.639.621 W srv    operator(): got exception: {\"error\":{\"code\":400,\"message\":\"Output of tool call should be 'Input text'\",\"type\":\"invalid_request_error\"}}\n\n### First Bad Commit\n\n_No response_\n\n### Relevant log output\n\n[details omitted]"
+ },
+ {
+  "id": "crewAIInc/crewAI#4694",
+  "repo_kind": "client",
+  "title": "[BUG] Remote Ollama url ignored by litellm",
+  "labels": [
+   "bug",
+   "no-issue-activity"
+  ],
+  "state": "closed",
+  "state_reason": "not_planned",
+  "created": "2026-03-04",
+  "comments": 2,
+  "body": "### Description\n\nWhen using CrewAI with a remote Ollama server (not localhost) and a Task with output_pydantic, two failures occur:\n\n1. The api_base/base_url is not forward to LiteLLM. Even though the LLM object is configured with a remote URL. (I analyse and found that InternalInstructor calls litellm.completion without those parameters, causing LiteLLM to fall back to http://localhost:11434)\n\n2. LLM.supports_function_calling() always returns False for remote Ollama, because LiteLLM internally calls http://localhost:11434/api/show (ignoring api_base) to check model capabilities. This forces CrewAI to use the ReAct text-based loop instead of native function calling, even for models that fully support it.\n\n### Steps to Reproduce\n\n```python\nfrom crewai import LLM, Agent, Task, Crew\nfrom pydantic import BaseModel\n\nclass MyOutput(BaseModel):\n    result: str\n\nllm = LLM(\n    model=\"ollama_chat/mistral-small3.2:24b\",\n    base_url=\"https://my-remote-ollama.example.com\",\n    api_base=\"https://my-remote-ollama.example.com\",\n)\n\nagent = Agent(role=\"Assistant\", goal=\"Answer\", backstory=\"...\", llm=llm)\n... [4 more lines]\n```\n\n### Expected behavior\n\n1. Bug 1 (api_base):\nUse a remote Ollama server via base_url/api_base\nRun the crew -> observe that InternalInstructor hits localhost:11434 instead of the remote URL\n\n2. Bug 2 (supports_function_calling):\nUse a remote Ollama server via base_url/api_base\nRun the crew -> check llm.supports_function_calling() -> returns False even for models like mistral-small3.2 that natively support function calling\n\n### Screenshots/Code snippets\n\nX\n\n### Operating System\n\nUbuntu 20.04\n\n### Python Version\n\n3.11\n\n### crewAI Version\n\n1.10.0\n\n### crewAI Tools Version\n\n1.10.0\n\n### Virtual Environment\n\nVenv\n\n### Evidence\n\n```\n<last_exception>\n      litellm.APIConnectionError: Ollama_chatException - {\"error\":\"model 'mistral-small3.2:24b' not found\"}\n  </last_exception> Traceback (most recent call last):\n    File \"/home/kfalguiere/Workspace/Beyond/afe/interfaceafe_final/.venv/lib/python3.11/site-packages/litellm/llms/custom_httpx/llm_http_handler.py\", line 174, in _make_common_sync_call\n      response = sync_httpx_client.post(\n                 ^^^^^^^^^^^^^^^^^^^^^^^\n    File \"/home/kfalguiere/Workspace/Beyond/afe/interfaceafe_final/.venv/lib/python3.11/site-packages/litellm/llms/custom_httpx/http_handler.py\", line 780, in post\n      raise e\n    File \"/h ...[truncated]"
+ },
+ {
+  "id": "cline/cline#15203",
+  "repo_kind": "client",
+  "title": "Desktop 0.0.48: session transcript is serialized twice into session.create, so sessions over ~8 MiB can never be resumed (1006, Received too big message)",
+  "labels": [],
+  "state": "closed",
+  "state_reason": "completed",
+  "created": "2026-10-19",
+  "comments": 2,
+  "body": "### Summary\r\n\r\nResuming a Cline Desktop session whose `.messages.json` grows past ~8 MiB fails permanently with:\r\n\r\n```\r\nThe run failed: Hub connection closed (code=1006, reason=Connection ended)\r\n```\r\n\r\nThe hub log says why:\r\n\r\n```json\r\n{\"message\":\"socket.closed\",\"code\":1006,\"reason\":\"Received too big message\",\"heartbeatTerminated\":false,\"serverClosing\":false}\r\n```\r\n\r\n**Root cause: the desktop sidecar serializes the whole transcript twice into a single `session.create` frame.** It stores the messages inside `config` *and* passes them as a top-level `initialMessages`; the hub runtime then builds one frame from both. That doubles an already large payload past the hub's 16 MiB inbound frame limit (uWS default `maxPayloadLength`), so the socket is killed before the command is even logged.\r\n\r\n### Environment\r\n\r\n- Cline Desktop **0.0.48**, Windows 11 Pro\r\n- `desktop-backend/index.js` (13.79 MiB bundle), hub at `ws://127.0.0.1:25463/hub`\r\n- Sessions affected: `session_1792307973782_2wvqy` (897 messages, 11 inline base64 PNGs in tool results), `session_1792328225744_20np3`\r\n- Provider/model irrelevant — it fails before any provider call; same with `cline` or any OpenAI-compatible model\r\n\r\n### Root cause\r\n\r\nIn `desktop-backend/index.js`, the desktop start/resume path (`K3c` in the minified bundle) does:\r\n\r\n```js\r\nlet u = {\r\n  ...xEe(o, e.telemetryUser, yEe(e, () => c)),\r\n  systemPrompt: a,\r\n  ...(s ? { initialMessages: s } : {}),   // copy #1 -> ends up inside `config`\r\n};\r\n...\r\ni.start({\r\n  ...qR(u),                               // qR() only strips localRuntime keys,\r\n  source: za.DESKTOP,                     // everything else (incl. initialMessages) goes into `config`\r\n  interactive: !0,\r\n  ...(s ? { initialMessages: s } : {}),   // copy #2 -> top-level\r\n  ...\r\n});\r\n```\r\n\r\nand the hub runtime client builds the frame (`Tqi`):\r\n\r\n```js\r\nasync function Tqi(e, t) {\r\n  return { ...e.config, sessionId: t };\r\n}\r\n...\r\nclient.command(\"session.create\", {\r\n  sessionConfig: { ...Tqi(e, sessionId) },  // contains config.initialMessages  (copy #1)\r\n  initialMessages: e.initialMessages,       // same array again                (copy #2)\r\n  ...\r\n});\r\n```\r\n\r\nBoth copies are the full message array, so the transcript is transferred twice in one frame.\r\n\r\n### Measurements (reproduced against the live hub)\r\n\r\n| Payload | `.messages.json` | `session.create` frame | Hub result |\r\n|--- ...[truncated]"
+ },
+ {
+  "id": "ml-explore/mlx-lm#1374",
+  "repo_kind": "serving",
+  "title": "Mistral tool parser rejects the JSON-list output format, dropping valid tool calls (e.g. Ministral-8B-Instruct-2410)",
+  "labels": [],
+  "state": "closed",
+  "state_reason": "completed",
+  "created": "2026-06-08",
+  "comments": 0,
+  "body": "### Summary\n\n`mlx_lm.server` drops valid tool calls from Mistral models whose chat template emits the call as a JSON list, for example `Ministral-8B-Instruct-2410`. The model produces a correct `[TOOL_CALLS] [{\"name\": ..., \"arguments\": ...}]` sequence, but `tool_parsers/mistral.py` only recognizes the newer `name[ARGS]{...}` shape. Parsing fails, the call is discarded, and the assistant message comes back with no `tool_calls`.\n\n### Environment\n\n- mlx-lm 0.31.3 and current `main`\n- Python 3.12, macOS arm64\n- Affected: Mistral checkpoints whose template renders tool calls as a JSON list. Confirmed on `mlx-community/Ministral-8B-Instruct-2410-4bit`; `Mistral-7B-Instruct-v0.3` and `Mixtral` use the same shape.\n- Not affected: `Devstral-Small-2-...-2512`, which renders `[TOOL_CALLS]<name>[ARGS]<json>`.\n\n### Reproduction (parser only, version-independent)\n\n```python\nfrom mlx_lm.tool_parsers.mistral import parse_tool_call\n\n# What Ministral-8B-Instruct-2410's own template renders, i.e. what the model emits:\nparse_tool_call('[{\"name\": \"calculator\", \"arguments\": {\"expression\": \"2+3\"}}]')\n# -> ValueError: Could not parse tool call from: [{\"name\": \"calculator\", ...}]\n\n# The newer shape parses fine:\nparse_tool_call('calculator[ARGS]{\"expression\": \"2+3\"}')\n# -> {'name': 'calculator', 'arguments': {'expression': '2+3'}}\n```\n\nYou can confirm the model really emits the list shape by rendering its own template:\n\n```python\nfrom transformers import AutoTokenizer\ntok = AutoTokenizer.from_pretrained(\"mlx-community/Ministral-8B-Instruct-2410-4bit\")\ntools = [{\"type\": \"function\", \"function\": {\"name\": \"calculator\",\n          \"parameters\": {\"type\": \"object\",\n          \"properties\": {\"expression\": {\"type\": \"string\"}}, \"required\": [\"expression\"]}}}]\nmsgs = [\n    {\"role\": \"user\", \"content\": \"What is 2+3?\"},\n    {\"role\": \"assistant\", \"content\": \"\", \"tool_calls\": [\n        {\"id\": \"abcdefghi\", \"type\": \"function\",\n         \"function\": {\"name\": \"calculator\", \"arguments\": \"{\\\"expression\\\": \\\"2+3\\\"}\"}}]},\n]\nprint(tok.apply_chat_template(msgs, tools=tools, tokenize=False))\n# -> ... [TOOL_CALLS] [{\"name\": \"calculator\", \"arguments\": \"...\", \"id\": \"abcdefghi\"}] ...\n```\n\n### Root cause\n\n`mlx_lm/tool_parsers/mistral.py` matches a single regex:\n\n```python\n_tool_call_regex = re.compile(r\"\\s*(\\w+)\\[ARGS\\]\\s*(\\{.*\\})\", re.DOTALL)\n```\n\nThis only covers the `name[ARGS]{json}` form. The list form `[{\"name\":  ...[truncated]"
+ },
+ {
+  "id": "ggml-org/llama.cpp#30667",
+  "repo_kind": "serving",
+  "title": "Misc. bug: Some browsers have web search tools, other don't have them.",
+  "labels": [
+   "bug-unconfirmed",
+   "stale"
+  ],
+  "state": "open",
+  "state_reason": null,
+  "created": "2026-10-16",
+  "comments": 0,
+  "body": "### Name and Version\n\nversion: 0.5.0-dev (build 11345, commit a868c3e3c)\nbuilt with MSVC 19.51.36248.0 for Windows AMD64\n\n### Operating systems\n\nWindows\n\n### Which llama.cpp modules do you know to be affected?\n\nllama-server\n\n### Command line\n\n```shell\nllama-server.exe -m GLM-5.3-Flash-UD-Q4_K_XL.gguf --mmproj GLM-5.3-Flash-mmproj-bf16.gguf -a GLM-5.3-Flash --api-key password --jinja --n-gpu-layers 99 --port 5001 -c 131072 --host 0.0.0.0 -fa on --cpu-range 16-23 --threads 8 -ub 2048 -b 2048 --checkpoint-min-step 2048 --swa-checkpoints 32 --load-mode mlock -np 1 -ot \"\\.(0|1|2|3|4|5|6)\\.ffn_(gate|up|down)_exps.=CUDA0,\\.(7|8|9|10|11)\\.ffn_(gate|up|down)_exps.=CUDA1,\\.*\\.ffn_(gate|up|down)_exps.=CPU\"\n```\n\n### Problem description & steps to reproduce\n\nI go to localhost:5001 on Opera.\nI type my password (\"password\").\nThen I go to llama-ui's settings > tools, and there are:\n- Browser: \"Current time\", \"Runtime info\"\n- Exa: \"web_search_exa\", \"web_fetch_exa\"\n- Hugging Face: \"hf_whoami\", \"hub_repo_search\", \"hub_repo_details\", \"hf_fs\"\n\nI go to localhost:5001 on Firefox.\nI type my password (\"password\").\nThen I go to llama-ui's settings > tools, and there are only:\n- Browser: \"Current time\", \"Runtime info\"\n\nExa is missing. What is the proper way to include exa tools please ? I tried everything already. And I have the same problem on my android phone: Opera has exa search tools but chrome doesn't have them.\n\n### First Bad Commit\n\n_No response_\n\n### Relevant log output\n\n_No response_"
+ },
+ {
+  "id": "ollama/ollama#17957",
+  "repo_kind": "serving",
+  "title": "ornith-1.5:35b fails when a response format is specified and tools are provided",
+  "labels": [
+   "bug"
+  ],
+  "state": "open",
+  "state_reason": null,
+  "created": "2026-08-23",
+  "comments": 7,
+  "body": "### What is the issue?\n\n# Summary\n\n**ornith-1.5:35b** fails with `Failed to initialize samplers: failed to parse grammar` when a **response format** is specified and **tools** are provided. The same request works fine for **qwen3.6:35b**.\n\n# Details\n\nI tried to let ornith-1.5:35b perform a task using the OpenAI compatible API with a tool provided and with a specific output format. However qwen3.6 does the job perfectly fine and the same request also works when either just an output format is specified or when just a tool is provided. It just fails when both a present. I tried it on a system with an AMD GPU using the rocm Docker image and on anther system without a dedicated GPU where the model is just executed on the CPU.\n\n# Steps to reproduce\n\nJust run the following curl command, assuming that the model is available and Ollama is running on localhost:11434:\n\n```sh\ncurl -X POST -H \"Content-Type: application/json\" -d '{\n  \"model\": \"ornith-1.5:35b\",\n  \"messages\": [\n    {\n      \"role\": \"user\",\n      \"content\": \"Please greet Alice and write a report in json once done.\"\n    }\n  ],\n  \"tools\": [\n    {\n      \"type\": \"function\",\n      \"function\": {\n        \"name\": \"greet\",\n... [38 more lines]\n```\n\nThe response I get is:\n\n```json\n{\"error\":{\"message\":\"{\\\"error\\\":{\\\"code\\\":400,\\\"message\\\":\\\"Failed to initialize samplers: failed to parse grammar\\\",\\\"type\\\":\\\"invalid_request_error\\\"}}\",\"type\":\"invalid_request_error\",\"param\":null,\"code\":null}}\n```\n\n# Debugging\n\nDuring debugging, I noticed that removing the response format results in a successful request:\n\n```json\n{\n  \"model\": \"ornith-1.5:35b\",\n  \"messages\": [\n    {\n      \"role\": \"user\",\n      \"content\": \"Please greet Alice and write a report in json once done.\"\n    }\n  ],\n  \"tools\": [\n    {\n      \"type\": \"function\",\n      \"function\": {\n        \"name\": \"greet\",\n... [19 more lines]\n```\n\nAlso keeping the output format, but not providing any tools also works:\n\n```json\n{\n  \"model\": \"ornith-1.5:35b\",\n  \"messages\": [\n    {\n      \"role\": \"user\",\n      \"content\": \"Please greet Alice and write a report in json once done.\"\n    }\n  ],\n  \"response_format\": {\n    \"type\": \"json_schema\",\n    \"json_schema\": {\n      \"name\": \"simple_string_response\",\n      \"strict\": true,\n... [16 more lines]\n```\n\nAlso running the original request against qwen3.6:35b works fine:\n\n```json\n{\n  \"model\": \"qwen3.6:35b\",\n  \"messages\": [\n    {\n      \"role\": \"user\",\n ...[truncated]"
+ },
+ {
+  "id": "ollama/ollama#18275",
+  "repo_kind": "serving",
+  "title": "gemma4 tool call parser: BEGIN_ARG/END_ARG syntax unparseable, followed by degenerate <|channel>thought loop to token cap, returns HTTP 200 with no usable content",
+  "labels": [
+   "bug"
+  ],
+  "state": "open",
+  "state_reason": null,
+  "created": "2026-09-06",
+  "comments": 1,
+  "body": "### What is the issue?\n\nRunning gemma4:12b through Continue.dev in agent mode, the model emits a tool call in a call:<name>: / BEGIN_ARG: / END_ARG format that the gemma4 parser cannot convert to JSON. Repair is attempted and fails. The model then enters a degenerate loop emitting malformed channel tokens until it hits the 4096-token generation cap.\n\nThe request returns HTTP 200 after 90 seconds with no tool call and no usable content. The client displays nothing — no error, no partial output, no indication anything went wrong. The user sees a blank response.\n\nPlain chat with the same model works normally.\n\n### Relevant log output\n\n```shell\nThe parser failure:\n\ntime=2026-09-06T10:25:43.672-07:00 level=WARN source=gemma4.go:334\nmsg=\"gemma4 tool call flush on done failed\"\nerror=\"invalid character '2' looking for beginning of object key string\nrepair failed to produce valid JSON arguments\"\n\nThe content it failed on begins:\n\ncall:run_terminal_command:\nBEGIN_ARG:\n<|channel>thought\n<channel|>ls\n... [64 more lines]\n```\n\n### OS\n\nWindows\n\n### GPU\n\nNvidia\n\n### CPU\n\nIntel\n\n### Ollama version\n\n0.33.3"
+ },
+ {
+  "id": "sgl-project/sglang#29061",
+  "repo_kind": "serving",
+  "title": "[Bug] OpenAI tool schemas are mutated before apply_chat_template, causing train-serving prompt mismatch",
+  "labels": [],
+  "state": "closed",
+  "state_reason": "completed",
+  "created": "2026-06-23",
+  "comments": 1,
+  "body": "### Checklist\n\n- [x] I searched related issues but found no solution.\n- [x] The bug persists in the latest version.\n- [x] Issues without environment info and a minimal reproducible demo are hard to resolve and may receive no feedback.\n- [x] If this is not a bug report but a general question, please start a discussion at https://github.com/sgl-project/sglang/discussions. Otherwise, it will be closed.\n- [x] Please use English. Otherwise, it will be closed.\n\n### Describe the bug\n\n## Bug\n\nSGLang mutates OpenAI tool schemas before passing them to `tokenizer.apply_chat_template`.\n\nThe client request may contain tools without fields like `function.strict` or top-level `defer_loading`, but after SGLang parses them into Pydantic `Tool` / `Function` objects and calls `model_dump()`, extra fields are injected into the object passed to the chat template.\n\nFor templates that render the full tool schema into the prompt, this changes the actual model input and causes a train-serving prompt mismatch.\n\n## Root Cause\n\nIn `python/sglang/srt/entrypoints/openai/serving_chat.py`, tools are prepared with:\n\n```python\ntools = [item.model_dump() for item in request.tools]\n```\n\nor, for named tool choice:\n\n```python\ntools = [\n    item.model_dump()\n    for item in request.tools\n    if item.function.name == request.tool_choice.function.name\n]\n```\n\nThe relevant Pydantic models are in `python/sglang/srt/entrypoints/openai/protocol.py`:\n\n```python\nclass Function(BaseModel):\n    description: Optional[str] = Field(default=None, examples=[None])\n    name: str\n    parameters: Optional[object] = None\n    strict: bool = False\n    defer_loading: Optional[bool] = None\n\n    @model_serializer(mode=\"wrap\")\n    def _serialize(self, handler):\n        data = handler(self)\n        if self.defer_loading is None:\n            data.pop(\"defer_loading\", None)\n        return data\n... [13 more lines]\n```\n\nBecause of this, a user-provided tool like:\n\n```json\n[\n  {\n    \"type\": \"function\",\n    \"function\": {\n      \"name\": \"add\",\n      \"description\": \"Add two numbers.\",\n      \"parameters\": {\n        \"type\": \"object\",\n        \"properties\": {\n          \"a\": { \"type\": \"integer\" },\n          \"b\": { \"type\": \"integer\" }\n        },\n        \"required\": [\"a\", \"b\"]\n... [5 more lines]\n```\n\nis passed to `apply_chat_template` as:\n\n```json\n[\n  {\n    \"type\": \"function\",\n    \"function\": {\n      \"description\": \"Add two numbers.\",\n    ...[truncated]"
+ },
+ {
+  "id": "sgl-project/sglang#26620",
+  "repo_kind": "serving",
+  "title": "Anthropic /v1/messages drops the `thinking` field, breaks default-off semantics for reasoning-parser models",
+  "labels": [],
+  "state": "closed",
+  "state_reason": "completed",
+  "created": "2026-05-28",
+  "comments": 1,
+  "body": "## Summary\n\n`AnthropicMessagesRequest` in `python/sglang/srt/entrypoints/anthropic/protocol.py` does not declare a `thinking` field. Pydantic silently drops it, so when a client sends an Anthropic Messages request to `/v1/messages` with `thinking: {type: \"enabled\"|\"disabled\"|\"adaptive\"}` the field never reaches the inner `ChatCompletionRequest` and therefore never becomes `chat_template_kwargs.enable_thinking` on the downstream chat-template render.\n\nThis produces three concrete bugs when a reasoning-parser model is served at `/v1/messages`:\n\n1. The Anthropic Messages API spec treats extended thinking as **opt-in**. Clients (including Claude Code 2.1.154 and the official Anthropic SDKs) rely on the default-off behavior. sglang's `/v1/messages` instead inherits whatever the model's chat template defaults to.\n2. Many reasoning-parser-compatible templates default `enable_thinking=True` (Qwen3 / Qwen3.5 / DeepSeek-R1 / Hermes-3 / Phi-4, ...). The result is that every `/v1/messages` request unconditionally enters a long `<think>...</think>` phase, costing thousands of decode tokens and seconds-to-minutes of extra latency even for trivial prompts.\n3. Clients that explicitly send `thinking: {type: \"enabled\"}` to opt in, or `{type: \"disabled\"}` to opt out, have no effect: the field is dropped at the pydantic boundary.\n\n## Expected vs. actual behavior\n\n| Anthropic body | Expected | Actual on current main |\n|---|---|---|\n| no `thinking` field | thinking off (Anthropic default) | thinking on if the template defaults `enable_thinking=True` |\n| `thinking.type=enabled` | thinking on | thinking follows whatever the template defaults to (field dropped) |\n| `thinking.type=disabled` | thinking off | thinking follows whatever the template defaults to (field dropped) |\n| `thinking.type=adaptive` | thinking on (model decides depth) | thinking follows whatever the template defaults to (field dropped) |\n\nMeasured end-to-end with `claude --bare -p --output-format stream-json --include-partial-messages --verbose` (Claude Code 2.1.154) against an sglang server with the proposed fix, a reasoning-parser model served as `claude-sonnet-4-5-20250929` (Claude Code sends `thinking.type=adaptive` by default for Claude-named models):\n\n| Client config | TTFT | thinking_delta events | text_delta events | total |\n|---|---|---|---|---|\n| `CLAUDE_CODE_DISABLE_THINKING=1` (sends `thinking.type=disa ...[truncated]"
+ },
+ {
+  "id": "sgl-project/sglang#51218",
+  "repo_kind": "serving",
+  "title": "[Bug] Legacy HTTP P/D router truncates SSE when a tool argument contains data: [DONE]",
+  "labels": [],
+  "state": "open",
+  "state_reason": null,
+  "created": "2026-11-18",
+  "comments": 1,
+  "body": "### Checklist\n\n- [x] I searched related issues but found no solution.\n- [ ] The bug persists in the latest version.\n- [x] Issues without environment info and a minimal reproducible demo are hard to resolve and may receive no feedback.\n- [x] If this is not a bug report but a general question, please start a discussion at https://github.com/sgl-project/sglang/discussions. Otherwise, it will be closed.\n- [x] Please use English. Otherwise, it will be closed.\n\n### Describe the bug\n\nThe legacy SGLang Model Gateway HTTP prefill/decode router can close a valid SSE stream early when a JSON tool argument contains the literal `data: [DONE]`.\n\nThe router searches the raw chunk for that byte string. When the string appears inside a tool-call JSON event, the router forwards that event and then exits before the `finish_reason: \"tool_calls\"` event and the standalone SSE terminator. [Affected code in v0.5.23](https://github.com/sgl-project/sglang/blob/v0.5.23/sgl-model-gateway/src/routers/http/pd_router.rs#L1174-L1202).\n\n**Observed** — HTTP 200, the tool argument `{\"text\":\"data: [DONE]\"}`, then EOF. The controls `[DONE]` and `data: [OK]` both completed. The decode worker returned the full stream when tested directly with a matching prefill request.\n\n**Expected** — Preserve the argument exactly and continue forwarding until the actual SSE terminator.\n\nI reproduced this on a 0.5.21-based build and confirmed the same check in the v0.5.23 source. The replacement `sgl-router` v0.1.0 forwarded all three cases in a separate test with mock HTTP P/D workers. This report covers the legacy gateway shipped on the stable release line.\n\n### Reproduction\n\nRun the legacy gateway in HTTP disaggregation mode (`sglang_router.launch_router --pd-disaggregation`) with a matching prefill/decode pair serving `DeepSeek-V4.1-Flash` and its `deepseekv41` tool-call parser. Set the port below to the gateway port.\n\n```bash\ncurl -sN http://127.0.0.1:8000/v1/chat/completions \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"model\": \"DeepSeek-V4.1-Flash\",\n  \"stream\": true,\n  \"stream_options\": {\n    \"include_usage\": true\n  },\n  \"temperature\": 0,\n  \"max_tokens\": 128,\n  \"thinking\": {\n    \"type\": \"disabled\"\n  },\n... [28 more lines]\n```\n\nCheck the SSE data fields after the tool-call event. The failing case ends before the event with `finish_reason: \"tool_calls\"` and the standalone `data: [DONE]` event. Replac ...[truncated]"
+ },
+ {
+  "id": "ggml-org/llama.cpp#32073",
+  "repo_kind": "serving",
+  "title": "Misc. bug: Skip reasoning doesn't work after tool calls",
+  "labels": [
+   "bug-unconfirmed"
+  ],
+  "state": "open",
+  "state_reason": null,
+  "created": "2026-11-11",
+  "comments": 0,
+  "body": "### Name and Version\n\nversion: 0.9.0-dev (build 12110, commit cd959bae9)\nbuilt with Clang 20.1.8 for Windows x86_64\n\n### Operating systems\n\nWindows\n\n### Which llama.cpp modules do you know to be affected?\n\nllama-server\n\n### Command line\n\n```shell\n\n```\n\n### Problem description & steps to reproduce\n\nThe skip reasoning button does nothing if pressed during a `Reasoning...` block after a tool call. It's easy and consistent to reproduce: use any thinking model capable of tool calls, and try pressing the Skip Reasoning button in the chat box before or after it has made one.\n\n### First Bad Commit\n\n_No response_\n\n### Relevant log output\n\n_No response_"
+ },
+ {
+  "id": "sgl-project/sglang#19222",
+  "repo_kind": "serving",
+  "title": "[Bug] Anthropic API compatibility: Images in tool results are not correctly processed in SGLang",
+  "labels": [],
+  "state": "closed",
+  "state_reason": "completed",
+  "created": "2026-02-24",
+  "comments": 2,
+  "body": "### Checklist\n\n- [x] I searched related issues but found no solution.\n- [x] The bug persists in the latest version.\n- [x] Issues without environment info and a minimal reproducible demo are hard to resolve and may receive no feedback.\n- [ ] If this is not a bug report but a general question, please start a discussion at https://github.com/sgl-project/sglang/discussions. Otherwise, it will be closed.\n- [x] Please use English. Otherwise, it will be closed.\n\n### Describe the bug\n\n[test.py](https://github.com/user-attachments/files/25510055/test.py)\n\n### Reproduction\n\n### Description\nIn SGLang v0.5.29, the Anthropic-compatible endpoint does not correctly handle image data returned within a `tool_result` block. While images provided directly in `user` messages (the baseline) are correctly recognized by the model, the same image data provided as a result of a tool call is either lost or not correctly injected into the model's context.\n\n### Comparative Evidence (Crucial)\nTo verify if this is a model limitation or an infrastructure issue, I tested two different environments:\n1. **Official Qwen Anthropic-compatible API (`qwen3.5-397b-a17b` via https://coding.dashscope.aliyuncs.com/apps/anthropic)**: **PASSES**. The model successfully identifies the image in the `tool_result`. This proves that the Qwen series models are fundamentally capable of processing images within the tool response context.\n2. **SGLang v0.5.29 (`Qwen/Qwen3.5-397B-A17B-FP8`)**: **FAILS**. The model identifies the image in the `user` message (Baseline) but fails to see it or claims no data was returned when it's placed in the `tool_result`.\n\nThis confirms the issue lies in **SGLang's Anthropic endpoint implementation**, which does not correctly align with the Anthropic spec for tool results containing multi-modal content.\n\n### Environment\n- **SGLang Version:** 0.5.29\n- **Model tested on SGLang:** `Qwen/Qwen3.5-397B-A17B-FP8`\n- **SDK:** `anthropic` Python SDK\n\n### Run reproduce script\n\n```shell\n$ ANTHROPIC_BASE_URL=\"...\" ANTHROPIC_MODEL=\"Qwen/Qwen3.5-397B-A17B-FP8\" ANTHROPIC_API_KEY=\"sk-unused\"  python3 test.py\n\n======================================================================\nBaseline: Images in USER messages (EXPECTED: WHITE)\n======================================================================\n\nModel: Qwen/Qwen3.5-397B-A17B-FP8\n----------------------------------------\nResponse: The image is ...[truncated]"
+ },
+ {
+  "id": "ollama/ollama#13710",
+  "repo_kind": "serving",
+  "title": "`ollama._types.ResponseError: error parsing tool call`",
+  "labels": [
+   "bug"
+  ],
+  "state": "closed",
+  "state_reason": "completed",
+  "created": "2026-01-14",
+  "comments": 0,
+  "body": "### What is the issue?\n\nDuring langchain deepagent execution, it hits exception.\n\n### Relevant log output\n\n```shell\n================================== Ai Message ==================================\nTool Calls:\n  task (8f84c121-98b9-4254-bb93-325c7fb7991b)\n Call ID: 8f84c121-98b9-4254-bb93-325c7fb7991b\n  Args:\n    description: Research task decomposition, standard method, and common extensions. Provide concise findings with citations.\n    subagent_type: RAG Sub-Agent\nTraceback (most recent call last):\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/usr/src/Python/rag-agent/src/rag_agent/RAGAgent.py\", line 251, in <module>\n    asyncio.run(main())\n    ~~~~~~~~~~~^^^^^^^^\n... [163 more lines]\n```\n\n### OS\n\nLinux\n\n### GPU\n\nNvidia\n\n### CPU\n\nIntel\n\n### Ollama version\n\n0.13.5"
+ },
+ {
+  "id": "BerriAI/litellm#52292",
+  "repo_kind": "client",
+  "title": "Rust branch inventory: 43 complete and waiting, 7 partial, 3 not started, 109 dead",
+  "labels": [
+   "llm translation"
+  ],
+  "state": "closed",
+  "state_reason": "not_planned",
+  "created": "2026-11-17",
+  "comments": 0,
+  "body": "**Priority:** P1. This is 162 branches of finished-but-unmerged work; every week it waits, main moves further from it and the port cost grows.\n\n**Where found:** branch inventory of `FullyAutonomous/LLM-R` on 2026-11-17, `origin/main` at `60d05972ae`. Related tracking issue: #31263 (LiteLLM Rust migration).\n\n**What was measured:** every remote branch whose name or diff is rust/cargo work (162). Five independent passes, one per batch, each row backed by a re-runnable command. Excluded as non-rust: the Prisma/SQLModel branches and branches that matched only because \"trust\" contains \"rust\".\n\n| verdict | count |\n|---|---|\n| COMPLETE, waiting on review or CI | 14 |\n| COMPLETE, waiting on a rebase or a first PR | 23 |\n| COMPLETE, waiting on an owner decision | 6 |\n| PARTIAL | 7 |\n| NOT STARTED | 3 |\n| OBSOLETE, already on main | 69 |\n| SUPERSEDED by another branch here | 40 |\n| **total** | **162** |\n\nTwo structural facts explain most of the dead branches. The workspace moved from `litellm-rust/crates` to `litellm/rust/crates` in #51000, so every branch based before that fails `git merge-tree` on the rename alone, and the `ai-gateway` crate was split into `gateway`, `gateway-auth`, `gateway-forward` and `gateway-inference`, so branches that add files under `ai-gateway/` cannot merge as written. \"Rebase\" for most of those is really \"port\".\n\n## Finish these first\n\n1. `litellm_vertex_ai_messages_rust_only` (#4 batch): 63 commits, +20k lines, 1 behind main, `merge-tree` rc=0 today, no PR. Open the PR at this head and run the review loop.\n2. `litellm_rust_responses_streaming`: its PR #46697 was MERGEABLE when closed \"pushed to later\". Porting its 6 unlanded commits onto `inference-responses/src/route.rs` lands OpenAI request shaping plus Azure, xAI/vLLM, Fireworks, Databricks and Bedrock Mantle responses, and retires eight sibling branches.\n3. `litellm_request_body_check_rust` (#52238): the only branch that merges cleanly today, and a hard gateway blocker. Four red CI jobs are the whole gap.\n4. `nate_get_llm_provider_rust` (#51653): complete, measured 2.3µs against 5.6µs. One conflict plus the live-proxy proof and 9 red checks.\n5. `litellm_rust_gateway_messages_settings` (#51236): complete, 14 behind, clean merge, closed hours ago only to free a CI slot. Reopen.\n6. `litellm_rust_gateway_count_tokens`: main's route table declares `/v1/messages/count_tokens` but has no han ...[truncated]"
+ },
+ {
+  "id": "vllm-project/vllm#46464",
+  "repo_kind": "serving",
+  "title": "[Bug]: openai_gptoss reasoning parser raises HarmonyError during streamed chat completions",
+  "labels": [
+   "bug",
+   "tool-calling",
+   "gpt-oss"
+  ],
+  "state": "open",
+  "state_reason": null,
+  "created": "2026-06-23",
+  "comments": 4,
+  "body": "### Your current environment\n\n[details omitted]\n \nAdditional known serving details from the failing upstream run:\n \n```text\nModel: openai/gpt-oss-120b\nvLLM image: vllm/vllm-openai:v0.23.0\nvLLM image digest observed in Kubernetes pod status: docker.io/vllm/vllm-openai@sha256:3a1e7f5904e1a1192a02aa0086ceaffc33985d7044c7bb25b3a43d61bdbe3ac0\nvLLM version from logs: v0.23.0\nServing API: OpenAI-compatible /v1/chat/completions\nStreaming: enabled\nTensor parallelism: 2\nReplicas: 4\ndtype: torch.bfloat16\nquantization: gpt_oss_mxfp4\nmax_seq_len: 40960\nenable_prefix_caching: true\nenable_chunked_prefill: true\n... [3 more lines]\n```\n\n### 🐛 Describe the bug\n\nWe observed repeated `openai_harmony.HarmonyError` exceptions from the vLLM OpenAI chat completion streaming path while serving `openai/gpt-oss-120b` with the `openai_gptoss` reasoning parser, during a benchmark run.\n \nThis reproduces with upstream `vllm/vllm-openai:v0.23.0`.\n \nThe benchmark client sees a `503 Service Unavailable` for one streamed `/v1/chat/completions` request, while the model-serving pod logs show the underlying parser failure:\n \n```text\n(APIServer pid=1) ERROR 06-23 08:11:44 [serving.py:932] Traceback (most recent call last):\n(APIServer pid=1) ERROR 06-23 08:11:44 [serving.py:932]   File \"/usr/local/lib/python3.12/dist-packages/vllm/entrypoints/openai/chat_completion/serving.py\", line 629, in chat_completion_stream_generator\n(APIServer pid=1) ERROR 06-23 08:11:44 [serving.py:932]     harmony_parser.process(token_id)\n(APIServer pid=1) ERROR 06-23 08:11:44 [serving.py:932]   File \"/usr/local/lib/python3.12/dist-packages/openai_harmony/__init__.py\", line 637, in process\n(APIServer pid=1) ERROR 06-23 08:11:44 [serving.py:932]     self._inner.process(token)\n(APIServer pid=1) ERROR 06-23 08:11:44 [serving.py:932] openai_harmony.HarmonyError: Unexpected token 200002 while expecting start token 200006\n```\n \nThe same error appeared repeatedly across all four replicas. In this run, we saw 52 occurrences across model-server logs:\n \n```text\nreplica 1: 19 occurrences\nreplica 2: 13 occurrences\nreplica 3: 11 occurrences\nreplica 4: 9 occurrences\n```\n \nFrom the client side, the corresponding request is only visible as a 503:\n \n```text\nhttpx.HTTPStatusError: Server error '503 Service Unavailable' for url '<REDACTED_GATEWAY_URL>/v1/chat/completions'\n```\n\nExpected behavior:\n \nThe server should either stream a valid chat ...[truncated]"
+ },
+ {
+  "id": "ggml-org/llama.cpp#26737",
+  "repo_kind": "serving",
+  "title": "Eval bug: Server: tool_choice: \"required\" throws \"Unexpected empty grammar stack after accepting piece: <tool_call>\" for XML-style tool-call models (Nemotron-3)",
+  "labels": [
+   "bug-unconfirmed"
+  ],
+  "state": "closed",
+  "state_reason": "completed",
+  "created": "2026-08-07",
+  "comments": 4,
+  "body": "### Name and Version\n\n# Server: `tool_choice: \"required\"` throws \"Unexpected empty grammar stack after accepting piece: `<tool_call>`\" for XML-style tool-call models (Nemotron-3)\n\n### Problem description\n\nWith this model served under `--jinja`, a `/v1/chat/completions` request that sets **`tool_choice: \"required\"`** aborts mid-generation with an HTTP 500:\n\n```\ngot exception: Unexpected empty grammar stack after accepting piece: <tool_call> (14)\n```\n\nThe identical request with **`tool_choice: \"auto\"`** succeeds and returns a correctly parsed streamed `tool_calls` response. So the XML tool-call parser itself works — the failure is specific to the grammar built for the `\"required\"` tool-choice path, which appears to reach an empty grammar stack immediately after the model emits the opening `<tool_call>` token.\n\nImpact: agent clients that send `tool_choice: \"required\"` to force a tool call (e.g. Zed's agent) cannot use this model at all, even though `auto` works.\n\n### Operating systems\n\nLinux\n\n### GGML backends\n\nCUDA\n\n### Hardware\n\naarch64 / sbsa)\n2 x NVIDIA Tesla V100-PCIE, ARM64 host \n\n### Models\n\n`NVIDIA-Nemotron-3-Nano-Omni-30B-A3B-Reasoning` (Unsloth `UD-Q4_K_XL` GGUF).\n\n### Problem description & steps to reproduce\n\n### Problem description\n\nWith this model served under `--jinja`, a `/v1/chat/completions` request that sets **`tool_choice: \"required\"`** aborts mid-generation with an HTTP 500:\n```\ngot exception: Unexpected empty grammar stack after accepting piece: <tool_call> (14)\n```\n\nThe identical request with **`tool_choice: \"auto\"`** succeeds and returns a correctly parsed streamed `tool_calls` response. So the XML tool-call parser itself works — the failure is specific to the grammar built for the\n`\"required\"` tool-choice path, which appears to reach an empty grammar stack immediately after the model emits the opening `<tool_call>` token.\n\nServer:\n\n```bash\nllama-server \\\n  --host 127.0.0.1 --port 5901 \\\n  --model NVIDIA-Nemotron-3-Nano-Omni-30B-A3B-Reasoning-UD-Q4_K_XL.gguf \\\n  --mmproj mmproj-F16.gguf \\\n  -ngl 99 --tensor-split 0.5,0.5 -fa 1 -c 65536 --parallel 1 \\\n  --cache-type-k q8_0 --cache-type-v q8_0 \\\n  --jinja --reasoning-format auto \\\n  --temp 0.6 --top-p 0.95 --min-p 0.01 --top-k 20\n```\ncurl -N -s http://127.0.0.1:5901/v1/chat/completions -H 'content-type: application/json' -d '{\n \"model\":\"x\",\"stream\":true,\n \"messages\":[{\"role\":\"user\",\"content ...[truncated]"
+ },
+ {
+  "id": "vllm-project/vllm#61215",
+  "repo_kind": "serving",
+  "title": "[Bug]: /v1/systemone returns noise for thinking-only Qwen3 checkpoints",
+  "labels": [
+   "tool-calling"
+  ],
+  "state": "open",
+  "state_reason": null,
+  "created": "2026-10-12",
+  "comments": 0,
+  "body": "### Your current environment\n\n[details omitted]\n\n### 🐛 Describe the bug\n\nOn thinking-only Qwen3 checkpoints, `/v1/systemone` returns 200 with probabilities that are noise.\n\nThese checkpoints use `Qwen3ForCausalLM`, so the endpoint is enabled for them. The read is the reply's first token, but these models start every reply with a thought, even with `enable_thinking=false`. The labels get almost no probability: `diagnostics.label_mass` is between 1e-17 and 1e-9.\n\n`deepseek-ai/DeepSeek-R1-0528-Qwen3-8B` behaves the same way.\n\n```bash\nvllm serve Qwen/Qwen3-4B-Thinking-2507 --logprobs-mode raw_logprobs\n```\n\n```bash\ncurl -s localhost:8000/v1/systemone -H 'Content-Type: application/json' -d '{\n  \"state\": \"My card was charged twice for one order.\",\n  \"questions\": {\"refund\": {\"type\": \"noul\", \"instructions\": \"Does the customer want a refund?\"}}\n}'\n```\n\nOutput (HTTP 200):\n\n```json\n{\"answers\":{\"refund\":{\"type\":\"noul\",\"noul\":0.521,\"probabilities\":{\"yes\":0.521,\"no\":0.479},\"confidence\":2.9e-14}},\n \"diagnostics\":{\"refund\":{\"label_mass\":5.5e-14,\"argmax_is_label\":false}}}\n```\n\nI expected the endpoint to be disabled for this model and to return 501, as it does for unsupported architectures.\n\nAI assistance was used to investigate this issue and write this report. I reviewed and ran the reproducer.\n\n### Before submitting a new issue...\n\n- [x] Make sure you already searched for relevant issues, and asked the chatbot living at the bottom right corner of the [documentation page](https://docs.vllm.ai/en/latest/), which can answer lots of frequently asked questions."
+ },
+ {
+  "id": "langchain-ai/langchain#40311",
+  "repo_kind": "client",
+  "title": "`AnthropicPromptCachingMiddleware` silently drops the system prompt when the last content block is a string",
+  "labels": [
+   "bug",
+   "anthropic",
+   "external"
+  ],
+  "state": "open",
+  "state_reason": null,
+  "created": "2026-09-09",
+  "comments": 2,
+  "body": "### Submission checklist\n\n- [x] This is a bug, not a usage question.\n- [x] I added a clear and descriptive title that summarizes this issue.\n- [x] I used the GitHub search to find a similar question and didn't find it.\n- [x] I am sure that this is a bug in LangChain rather than my code.\n- [x] The bug is not resolved by updating to the latest stable version of LangChain (or the specific integration package).\n- [x] This is not related to the langchain-community package.\n- [x] I posted a self-contained, minimal, reproducible example. A maintainer can copy it and run it AS IS.\n\n### Package (Required)\n\n- [ ] langchain\n- [ ] langchain-openai\n- [x] langchain-anthropic\n- [ ] langchain-classic\n- [ ] langchain-core\n- [ ] langchain-model-profiles\n- [ ] langchain-tests\n- [ ] langchain-text-splitters\n- [ ] langchain-chroma\n- [ ] langchain-deepseek\n- [ ] langchain-exa\n- [ ] langchain-fireworks\n- [ ] langchain-groq\n- [ ] langchain-huggingface\n- [ ] langchain-mistralai\n- [ ] langchain-nomic\n- [ ] langchain-ollama\n- [ ] langchain-openrouter\n- [ ] langchain-perplexity\n- [ ] langchain-qdrant\n- [ ] langchain-xai\n- [ ] Other / not sure / general\n\n### Related Issues / PRs\n\n- #40089 reported this same behaviour on 2026-09-01. It was auto-closed the same minute as\n  programmatically submitted, not on the merits, so it carries no triage state. Refiling here through\n  the web form, with a fix and regression tests.\n- #39101 fixed a neighbouring problem in the same area, stripping unsupported fields from system\n  message blocks before they are sent.\n- #37057 restored `cache_control` for non-direct `ChatAnthropic` subclasses in this middleware.\n\n### Reproduction Steps / Example Code (Python)\n\n```python\nfrom typing import Any, cast\n\nfrom langchain.agents.middleware.types import ModelRequest, ModelResponse\nfrom langchain_core.messages import AIMessage, HumanMessage, SystemMessage\n\nfrom langchain_anthropic import ChatAnthropic\nfrom langchain_anthropic.middleware import AnthropicPromptCachingMiddleware\n\nmodel = ChatAnthropic(model=\"claude-sonnet-4-5-20250929\", api_key=\"x\", max_tokens=16)\nmiddleware = AnthropicPromptCachingMiddleware()\n\ndef tag(system_content: Any) -> Any:\n... [24 more lines]\n```\n\n### Error Message and Stack Trace (if applicable)\n\n```shell\nNo exception is raised. The failure is silent: the system prompt text is discarded and the\nresulting block carries neither 'type' nor 'te ...[truncated]"
+ },
+ {
+  "id": "ggml-org/llama.cpp#28299",
+  "repo_kind": "serving",
+  "title": "Misc. bug: llama-server web UI keeps sending GET /tools requests that return 403, tripping fail2ban",
+  "labels": [
+   "bug-unconfirmed"
+  ],
+  "state": "closed",
+  "state_reason": "completed",
+  "created": "2026-09-03",
+  "comments": 0,
+  "body": "### Name and Version\n\n$ llama-cli --version\nversion: 0.3.0-dev (build 10775, commit 67a17c17c)\nbuilt with GNU 13.3.0 for Linux aarch64\n\n### Operating systems\n\n_No response_\n\n### Which llama.cpp modules do you know to be affected?\n\nllama-server\n\n### Command line\n\n```shell\nllama-server --host 0.0.0.0 --port 8080 --ssl-key-file ~/sslkeys/key.pem --ssl-cert-file ~/sslkeys/cert.pem --metrics --no-mmap --prio -1 --threads 10 -fa 1 -ngl 999 --parallel 2 --fit off -kvu --cache-ram 0 --ctx-size 180000 --no-warmup --backend-sampling --model /home/username/models/Gemma4-12B-QAT-Q4_K_M.gguf --alias gemma-4-12b-it --mmproj /home/username/models/mmproj-Gemma4-12B-QAT-BF16.gguf --image-min-tokens 560 --image-max-tokens 1120 --batch-size 4096 --ubatch-size 4096 --model-draft /home/username/models/mtp-gemma-4-12B-it.gguf --spec-type draft-mtp --reasoning off --jinja\n```\n\n### Problem description & steps to reproduce\n\n**SUMMARY:** the llama-server frontend is doing calls to /tools which give 403 Forbidden and trips fail2ban.\n\nMy setup is: `me (anywhere) -> VPS with Caddyserver reverse proxy -> homeserver running llama-server`\n\nI authenticate on Caddyserver with basic_auth. The VPS is configured with fail2ban, which monitors Caddyserver's access logs for errors 401 and 403. If there's 5 failed attempts within 2 minutes, the guilty IP gets banned for a while.\n\nJust from opening https://llama.domain.com, which reverses proxies to https://homeserver:8080, I see this in the logs:\n\n```\nMYIP - username [03/Sep/2026:06:04:05 +0000] \"GET /tools HTTP/3.0\" 403 74\nMYIP - username [03/Sep/2026:06:04:05 +0000] \"POST /tools HTTP/3.0\" 403 74\n```\n\nThen every time I send a message:\n```\nMYIP - username [03/Sep/2026:06:07:37 +0000] \"GET /tools HTTP/3.0\" 403 74\n```\n\nAs you can imagine, this results in fail2ban banning my own IP.\n\nThe config on the frontend is default vanilla. I could not see an option to disable the tools functionality altogether. For now, I am modifying my fail2ban filter to ignore 403 if it's caused by a /tools command.\n\n### First Bad Commit\n\n_No response_\n\n### Relevant log output\n\n_No response_"
+ },
+ {
+  "id": "ollama/ollama#18944",
+  "repo_kind": "serving",
+  "title": "Models can't use tool-calls when format is set to json",
+  "labels": [
+   "bug"
+  ],
+  "state": "open",
+  "state_reason": null,
+  "created": "2026-10-11",
+  "comments": 4,
+  "body": "### What is the issue?\n\nWhen using the /api/chat endpoint and the format is set to json, then the model is unable to use any tool calls.\nIt might either try to use the tool call in the response or it will make something up in the response.\n\nWithout `\"format\": \"json\"` the model will be able to use tools.\n\nPOST request example:\n```json\n{\n\t\"format\": \"json\",\n\t\"model\": \"qwen3.5:9b\",\n\t\"messages\": [\n\t\t{\n\t\t\t\"role\": \"user\",\n\t\t\t\"content\": \"Use your time tool to tell me the current time.\"\n\t\t}\n\t],\n\t\"tools\": [\n\t\t{\n\t\t\t\"type\": \"function\",\n\t\t\t\"function\": {\n... [10 more lines]\n```\n\nResponse:\n```json\n{\n    \"model\": \"qwen3.5:9b\",\n    \"created_at\": \"2026-10-11T16:43:40.9844278Z\",\n    \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"{\\\"name\\\": \\\"time\\\", \\\"parameters\\\": {}}\",\n        \"thinking\": \"The user is asking me to use the time tool to get the current date and time. I have access to a function called \\\"time\\\" that can provide this information. I should call this function to get the current time for the user.\"\n    },\n...\n}\n```\n\n### Relevant log output\n\n```shell\n\n```\n\n### OS\n\nWindows\n\n### GPU\n\nnvidia\n\n### CPU\n\nAMD\n\n### Ollama version\n\n0.40.3"
+ },
+ {
+  "id": "pydantic/pydantic-ai#9266",
+  "repo_kind": "client",
+  "title": "Track shipped CLAI 2 features and implementation commits",
+  "labels": [
+   "chore",
+   "pydanty:meta",
+   "p:4-low",
+   "pydanty:triage-completed"
+  ],
+  "state": "open",
+  "state_reason": null,
+  "created": "2026-09-18",
+  "comments": 1,
+  "body": "## Purpose and scope\n\nA retrospective checklist of CLAI 2 features already merged into `pydantic-ai-harness`, with the complete commit ledger for changes touching `pydantic-clai2/` and the original commits from those PRs.\n\nThis is a shipped-feature inventory, not a proposal to reimplement these features. Checked items are merged. Snapshot: 2026-09-18. Follow-up work that is not merged is listed separately.\n\nOriginal implementation tracker: pydantic/pydantic-ai-harness#875.\n\n## Completed feature checklist\n\n### Terminal client and agent execution\n- [x] Standalone `pydantic-clai2` package and `clai2` command, runnable from a source checkout with `uv run clai2`; Python 3.11+. pydantic/pydantic-ai-harness#877\n- [x] Thin interactive prompt loop over native Pydantic AI execution, conversation history, streaming Markdown and thinking, slash commands, and completion. pydantic/pydantic-ai-harness#877 pydantic/pydantic-ai-harness#878\n- [x] Bring a custom agent through `--agent module:attribute` or embed the shell with `chat(...)` and `Session`. pydantic/pydantic-ai-harness#877\n- [x] Ctrl-C cancellation with terminal cleanup and retained partial history; double Ctrl-C exit, Ctrl-D, `/exit`, and `/new`. pydantic/pydantic-ai-harness#877 pydantic/pydantic-ai-harness#926\n- [x] Persistent multiline prompt and command recall across restarts. pydantic/pydantic-ai-harness#877 pydantic/pydantic-ai-harness#929\n- [x] Pydantic-branded adaptive splash/banner, theme roles, and terminal fallbacks. pydantic/pydantic-ai-harness#877 pydantic/pydantic-ai-harness#880\n- [x] Persistent bordered prompt during runs, busy hint, compact wrapping/paste/history-search behavior, and terminal-height fixes. pydantic/pydantic-ai-harness#929 pydantic/pydantic-ai-harness#931\n\n### Settings, models, and authentication\n- [x] SQLite-backed settings, typed `/set KEY VALUE`, searchable full-screen `/set` editor, validation, immediate application, reset, `/config`, and custom database paths. pydantic/pydantic-ai-harness#878\n- [x] Model discovery through `/add_model`, saved-model selection through `/model`, provider discovery, and per-model settings editing. pydantic/pydantic-ai-harness#878 pydantic/pydantic-ai-harness#921\n- [x] Codex subscription OAuth with browser login, token refresh/logout, and pasted redirect URL fallback. pydantic/pydantic-ai-harness#877 pydantic/pydantic-ai-harness#888\n- [x] Windows-comp ...[truncated]"
+ },
+ {
+  "id": "sgl-project/sglang#15721",
+  "repo_kind": "serving",
+  "title": "[Bug] GLM 4.7 tool calling error in Claude Code",
+  "labels": [],
+  "state": "closed",
+  "state_reason": "completed",
+  "created": "2025-12-24",
+  "comments": 9,
+  "body": "### Checklist\n\n- [x] I searched related issues but found no solution.\n- [x] The bug persists in the latest version.\n- [x] Issues without environment info and a minimal reproducible demo are hard to resolve and may receive no feedback.\n- [x] If this is not a bug report but a general question, please start a discussion at https://github.com/sgl-project/sglang/discussions. Otherwise, it will be closed.\n- [x] Please use English. Otherwise, it will be closed.\n\n### Describe the bug\n\n## Title\n\n`sglang` streaming tool-call parsing crashes with `AttributeError: 'NoneType' object has no attribute 'strip'` in `glm47_moe_detector.py` when `<arg_key>` is absent / duplicated `<tool_call>` appears\n\n## Description\n\nDuring inference with tool calling enabled, `sglang` intermittently crashes in streaming mode with:\n\n```\nError in parse_streaming_increment: 'NoneType' object has no attribute 'strip'\nTraceback (most recent call last):\n  File \".../sglang/srt/function_call/glm47_moe_detector.py\", line 421, in parse_streaming_increment\n    func_args_raw = partial_match.group(2).strip()\nAttributeError: 'NoneType' object has no attribute 'strip'\n```\n\nThis appears to be triggered when the model outputs tool-call content that either:\n\n1. starts a `<tool_call>` but has not streamed `<arg_key>` yet (i.e., `group(2)` is legitimately `None`), and/or\n2. contains repeated/garbled `<tool_call>` tags (e.g., `<tool_call><tool_call>...Read`), which also pollutes the parsed function name (e.g., `\"<tool_call>Read\"`).\n\nAs a result, `partial_match.group(2)` can be `None`, but the code unconditionally calls `.strip()`.\n\n## Reproduction Steps\n\n1. Start `sglang` with tool calling enabled and streaming responses.\n2. Define a tool (example: `Read`) with parameters like `file_path`, `limit`, `offset`.\n3. Prompt the model to call the tool while streaming.\n4. Observe that occasionally the model emits malformed tool-call text, for example:\n\n   * duplicated open tags: `<tool_call><tool_call><tool_call>Read`\n   * mixed/garbled tags like: `<tool cal>Todo...Write` (sanitized)\n5. The server crashes with the `NoneType.strip()` exception shown above.\n\n## Expected Behavior\n\nStreaming tool-call parsing should be robust to partial increments and malformed tag repetitions:\n\n* If `<arg_key>` has not arrived yet, parsing should not crash.\n* If the model repeats `<tool_call>` tags, the parser should not treat `\"<tool_call ...[truncated]"
+ },
+ {
+  "id": "ollama/ollama#18916",
+  "repo_kind": "serving",
+  "title": "Qwen3.5 4B returns thinking-only responses for a long conversation on Ollama 0.40.2",
+  "labels": [
+   "bug"
+  ],
+  "state": "open",
+  "state_reason": null,
+  "created": "2026-10-10",
+  "comments": 4,
+  "body": "### What is the issue?\n\n## Observed behavior\n\nThe installed stock `qwen3.5:4b`, with request-local `options.num_ctx:65536`, returns HTTP 200 and completes with `done:true`, `done_reason:\"stop\"`, and positive `eval_count`, but only `message.thinking`: no content or tool calls. The attached anonymized request reproduced this **3/3 sequential runs directly against Ollama**, without VS Code, Copilot, or the extension provider.\n\nExpected: a visible answer to the completed task, or a tool call if more work is needed. The history contains successful read → edit → verification-read operations. In the original Agent run, the file was modified correctly but Copilot displayed `Sorry, no response was returned`.\n\nThis reports an observed outcome, **not a confirmed cause**. Model termination inside thinking and a renderer/parser/runner defect have not been distinguished.\n\n## Environment and model\n\n- Ollama **0.40.2**, Windows 11 Pro build 26200 (`10.0.26200`), native loopback HTTP execution, llama.cpp runner, CUDA backend `cuda_v13`.\n- AMD Ryzen 5 2600; NVIDIA GeForce RTX 3070 Ti, 8 GB VRAM; driver 591.86 (server reports CUDA driver API 13.1). `OLLAMA_NUM_PARALLEL=1`.\n- Stock model: **qwen3.5:4b**, GGUF **Q4_K_M**, 4.2B parameters, architecture `qwen35`. Manifest digest: `sha256:d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04`.\n- Renderer/parser `qwen3.5`, template `{{ .Prompt }}`; sampling parameters `temperature 1`, `top_k 20`, `top_p 0.95`, `presence_penalty 1.5`. Thinking support `[false,true]`, default `true`.\n- The primary request sets context to 65536 and streaming to true. It omits `think`, `num_predict`, and explicit `stop` strings.\n- Original client: VS Code 1.141.0, Copilot Chat 0.69.0, Ollama extension 0.0.12.\n\nThe original custom alias `qwen35-4b-64k:latest` differs from the installed base configuration only by `PARAMETER num_ctx 65536`. Both reference identical model blobs; their hashes and metadata are attached. Custom manifest digest: `sha256:86cc92158529d6eb75acaf5e72551f552051d59df86af4084455a658158db0ea`. The attached `Modelfile` describes that configuration without personal paths; it was not used to create a model and is not a validated build recipe.\n\n## Primary reproduction: anonymized stock-model request\n\nExtract `ollama-qwen35-evidence.zip` and, with `qwen3.5:4b` already available, run from the extracted directory:\n\n```powershell\ncu ...[truncated]"
+ },
+ {
+  "id": "sgl-project/sglang#30480",
+  "repo_kind": "serving",
+  "title": "[Bug] Non-streaming leaks raw <tool_call> markup into content when a tool call is truncated by max_tokens (hermes, qwen25)",
+  "labels": [],
+  "state": "closed",
+  "state_reason": "completed",
+  "created": "2026-07-08",
+  "comments": 2,
+  "body": "### Describe the bug\n\nWhen a tool call is truncated by `max_tokens`, **non-streaming** responses leak\nraw tool-call markup into `content`, while **streaming** responses drop it — the\nsame request diverges based only on `stream`. Verified on current main\n(`7709a1f`) at the detector level; no GPU needed.\n\n**HermesDetector** (worst case): `detect_and_parse` wraps all blocks in one\n`try`, and the `except` returns the **entire original text** as `normal_text`:\n\n```python\nexcept Exception as e:\n    logger.error(f\"Error in detect_and_parse: {e}\")\n    return StreamingParseResult(normal_text=text)\n```\n\nSo for output truncated mid-arguments:\n\n```\ninput:  'I will check.\\n<tool_call>\\n{\"name\": \"get_weather\", \"arguments\": {\"city\": \"San Fr'\nnon-streaming content: 'I will check.\\n<tool_call>\\n{\"name\": \"get_weather\", \"arguments\": {\"city\": \"San Fr'\nstreaming content:     'I will check.\\n'  (+ partial tool-call deltas, finish_reason=\"length\")\n```\n\nThe single `try` also means one truncated call discards every **valid** call\nbefore it in the same output (parallel tool calls → all dropped, everything\nleaked as content).\n\n**Qwen25Detector**: `bot_token` is `\"<tool_call>\\n\"`, so output cut right at\nthe opener (before the `\\n` token) fails the `bot_token in text` check and the\nbare opener leaks into content:\n\n```\ninput:  'I will check.\\n<tool_call>'\nnon-streaming content: 'I will check.\\n<tool_call>'\nstreaming content:     'I will check'\n```\n\n### Reproduction\n\n```python\nfrom sglang.srt.entrypoints.openai.protocol import Function, Tool\nfrom sglang.srt.function_call.hermes_detector import HermesDetector\n\ntools = [Tool(type=\"function\", function=Function(name=\"get_weather\",\n    parameters={\"type\": \"object\", \"properties\": {\"city\": {\"type\": \"string\"}}}))]\ntext = 'I will check.\\n<tool_call>\\n{\"name\": \"get_weather\", \"arguments\": {\"city\": \"San Fr'\nprint(HermesDetector().detect_and_parse(text, tools).normal_text)\n# -> the full raw markup, verbatim\n```\n\nImpact: clients running agent loops (Continue, LangChain, AI SDK, etc.) see\nprompt-injection-looking garbage in `message.content` for non-streaming calls\nwhenever a tool call hits the token budget, and behavior silently differs from\nstreaming. This is the same failure class as vllm-project/vllm#47903 /\nvllm-project/vllm#47137, which I recently worked on over there.\n\nI have a fix + unit tests ready (PR shortly): drop unterminated blocks from\nno ...[truncated]"
+ },
+ {
+  "id": "vllm-project/vllm#41691",
+  "repo_kind": "serving",
+  "title": "[Bug]: The last few reasoning output tokens are missing when using Gemma4 and setting \"--streaming-interval\" to be larger than 1",
+  "labels": [
+   "bug",
+   "unstale",
+   "tool-calling"
+  ],
+  "state": "open",
+  "state_reason": null,
+  "created": "2026-05-05",
+  "comments": 2,
+  "body": "### Your current environment\n\n[details omitted]\n\n### 🐛 Describe the bug\n\nWhen hosting Gemma4-31B-it on vLLM 0.20.0 with `--streaming-interval` larger than 1 and invoking the model in streaming mode, the last few reasoning output tokens are missing.\n\nScript to launch the vLLM server:\n\n```bash\nnohup vllm serve ./Gemma4-31B-it \\\n    --served-model-name \"gemma4-31b-it\" \\\n    --api-key <your_api_key> \\\n    --host 0.0.0.0 \\\n    --port <your_service_port> \\\n    --max-model-len 262144 \\\n    --max-num-seqs 128 \\\n    --tensor-parallel-size 8 \\\n    --gpu-memory-utilization 0.90 \\\n    --stream-interval 10 \\\n    --enable-chunked-prefill \\\n    --max-num-batched-tokens 8192 \\\n    --async-scheduling \\\n... [5 more lines]\n```\n\nScript to demonstrate the bug:\n\n```python\nimport os\nfrom openai import OpenAI\n\nAPI_BASE = \"http://jb-aionlineinferenceservice-155859607233257216-8000-nhss-job.z2120.nhss.zhejianglab.com:31080/v1\"\nAPI_KEY  = os.environ['GEMMA4_API_KEY']\nMODEL    = \"gemma4-31b-it\"\n\nclient = OpenAI(\n    base_url = API_BASE,\n    api_key = API_KEY,\n)\n\n#%% Streaming mode\n... [56 more lines]\n```\n\nOutputs:\n\n```\n[Streaming Mode]:\n=== Thinking ===\n*   Object: Snail.\n    *   Starting position: Bottom of a 20-foot well (0 feet).\n    *   Goal: Reach the top (20 feet).\n    *   Daily progress: +3 feet (day), -2 feet (night).\n\n    *   Day 1:\n        *   Day: 0 + 3 = 3 feet.\n        *   Night: 3 - 2 = 1 foot.\n    *   Day 2:\n        *   Day: 1 + 3 = 4 feet.\n        *   Night: 4 - 2 = 2 feet.\n... [95 more lines]\n```\n\nYou can clearly see that in streaming mode, the last few tokens are missing, as the reasoning content ends with: `Explain the logic (net gain vs`.\n\nIt seems that this bug has something to do with the `--streaming-interval` parameter. There is no issue when setting the `--streaming-interval` to 1.\n\n### Before submitting a new issue...\n\n- [x] Make sure you already searched for relevant issues, and asked the chatbot living at the bottom right corner of the [documentation page](https://docs.vllm.ai/en/latest/), which can answer lots of frequently asked questions."
+ },
+ {
+  "id": "sgl-project/sglang#25055",
+  "repo_kind": "serving",
+  "title": "[Bug] OpenAI /v1/chat/completions: logprobs.content includes reasoning tokens, mismatches message.content",
+  "labels": [],
+  "state": "closed",
+  "state_reason": "completed",
+  "created": "2026-05-12",
+  "comments": 3,
+  "body": "## Summary\n\nWhen `/v1/chat/completions` is called against a reasoning-style model (DeepSeek-R1/V3, Qwen3, GLM-4.5, Kimi, etc.) with `logprobs=true` and `separate_reasoning=true`, the returned `logprobs.content` contains token logprobs for the **entire raw output** — including the `<think>…</think>` reasoning span and marker tokens — while `message.content` correctly contains only the post-parser final answer.\n\nThe two fields end up at different semantic layers, so token-level consumers (scoring, visualization, auditing) cannot align `logprobs.content` to the user-visible `message.content`.\n\nOpenAI's spec and reference implementations (e.g. Aliyun Bailian) only emit `logprobs.content` aligned with `message.content`. SGLang should match.\n\n## Repro\n\n```bash\ncurl http://<host>/v1/chat/completions \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\n    \"model\": \"glm-5\",\n    \"messages\": [{\"role\":\"user\",\"content\":\"你是谁?\"}],\n    \"logprobs\": true,\n    \"top_logprobs\": 2,\n    \"separate_reasoning\": true\n  }'\n```\n\nServer launched with a reasoning model (e.g. `--reasoning-parser deepseek-r1` / `qwen3` / `glm45` / `kimi` / …).\n\n## Observed (SGLang, buggy)\n\n```jsonc\n{\n  \"message\": {\n    \"content\": \"<final answer>\",\n    \"reasoning_content\": \"<thinking text>\"\n  },\n  \"logprobs\": {\n    \"content\": [\n      { \"token\": \"<first reasoning token>\", ... },   // ← belongs to reasoning_content\n      { \"token\": \"<second reasoning token>\", ... },\n      ...\n      { \"token\": \"<first content token>\", ... },     // ← only here does the final answer start\n      ...\n    ]\n... [3 more lines]\n```\n\ni.e. `logprobs.content` is effectively the **raw output token stream**, covering `<think>` + reasoning + `</think>` + final answer all packed together.\n\n## Expected (reference: OpenAI-compatible / Aliyun Bailian)\n\n```jsonc\n{\n  \"message\": {\n    \"content\": \"<final answer>\",\n    \"reasoning_content\": \"<thinking text>\"\n  },\n  \"logprobs\": {\n    \"content\": [\n      { \"token\": \"<first content token>\", ... },\n      { \"token\": \"<second content token>\", ... },\n      ...\n    ]\n  }\n}\n```\n\nInvariant:\n\n```text\n\"\".join(t.token for t in logprobs.content) == message.content\n```"
+ },
+ {
+  "id": "ollama/ollama#19187",
+  "repo_kind": "serving",
+  "title": "Calls to a function that isn't in the request's tools are dropped silently (empty response, eval_count > 0)",
+  "labels": [],
+  "state": "open",
+  "state_reason": null,
+  "created": "2026-10-21",
+  "comments": 1,
+  "body": "**Ollama:** 0.40.7 (also seen on 0.40.4 and 0.40.5), Windows 11, NVIDIA GPU. Client: `/api/chat`, streaming, `think: false`, `options.num_ctx: 32768`.\n\n**What happens.** With `qwen3:8b` (library model), when the model calls a function by a name that isn't in the request's `tools` (here a tool the client offers on demand, named in another tool's description), the response has no `content` and no `tool_calls`, although `eval_count` is 20–160 tokens. 28 of 32 replays of 16 captured requests came back like that. Generating raw text for the same requests with the model's own template shows a well-formed `<tool_call>` to the unlisted name each time. The same requests with those names added to `tools` (empty schemas) came back with the call in 30 of 32.\n\n**Expected.** Return the call anyway (the client decides what an unknown name means), or the raw text as `content`, or at least mark the response (a `done_reason` or a warning field) so a client can tell \"the model said nothing\" from \"the model's call was dropped\".\n\n**Related.** #16383 covers the other half of the same problem: a slightly malformed Qwen3.5 tool call turns into HTTP 500 for the whole request (I've added our measurements there). #16932 is a different trigger for an empty response (a parameter named `name` in Mistral-format models)."
+ },
+ {
+  "id": "pydantic/pydantic-ai#7906",
+  "repo_kind": "client",
+  "title": "Streamed PartEndEvent carries the wrong part (or IndexError) after a nameless tool-call delta",
+  "labels": [
+   "bug",
+   "p:3-mid"
+  ],
+  "state": "open",
+  "state_reason": null,
+  "created": "2026-08-30",
+  "comments": 4,
+  "body": "## Description\n\nWhen a streaming response contains a tool-call delta **without a function name** (OpenAI-compatible gateways send these — the same shape defended against for empty `choices` per #5165) followed by another part, the streamed `PartEndEvent`s are wrong, and the stream can crash at the end.\n\nRoot cause: `PartStartEvent.index` comes from the parts manager's **unfiltered** `_parts` space, but the shared `part_end_event` helper in `models/__init__.py` looked the part up via `get_parts()[index]` — the **filtered** list. A nameless tool-call delta creates a dangling `ToolCallPartDelta` that is excluded from the filtered list, so every later index is off by the number of dangling deltas.\n\nConsequences:\n- a later part's `PartEndEvent` carries the **wrong part object** (e.g. the text part's end event carries the earlier tool call) — downstream consumers that merge by index (run_stream_events, AG-UI/Vercel adapters, event replay) corrupt the part;\n- at end of stream, `get_parts()[index]` raises `IndexError: list index out of range`, aborting the whole run.\n\n## Reproduction\n\nStream these chunks (Chat Completions shape) to any agent:\n\n1. `tool_calls=[{index: 0, id: 'call_0', function: {name: 'get_location', arguments: '{}'}}]`\n2. `tool_calls=[{index: 1, function: {arguments: '{\"city\"'}}]` — no name → dangling delta\n3. `content='Hello there'`\n4. finish\n\nObserved: the text part starts at `index=2` but its end event carries the `ToolCallPart`; with one more trailing part the stream dies with `IndexError`.\n\nExpected: every end event carries the same part its start event announced; dangling deltas are simply not ended.\n\n## Environment\n\n- pydantic-ai: current `main`"
+ },
+ {
+  "id": "ggml-org/llama.cpp#32836",
+  "repo_kind": "serving",
+  "title": "Eval bug: --reasoning-budget re-arms on each new thinking block, Inkling 2 can think forever",
+  "labels": [
+   "bug-unconfirmed"
+  ],
+  "state": "open",
+  "state_reason": null,
+  "created": "2026-11-22",
+  "comments": 1,
+  "body": "### Name and Version\n\nversion: 1.0.0-dev (build 12641, commit eb3982317)\nbuilt with GNU 16.1.1 for Linux x86_64\n\n### Operating systems\n\nLinux\n\n### GGML backends\n\nVulkan\n\n### Hardware\n\nAMD Ryzen 7 8745HS + Radeon 780M iGPU (RDNA3, Mesa RADV), 32 GB DDR5-5600, Fedora\n\n### Models\n\nInkling 2 Mini, Unsloth UD-Q4_K_M: https://huggingface.co/unsloth/Inkling-2-Mini-GGUF\n\n### Problem description & steps to reproduce\n\nWith Inkling 2 Mini, the reasoning budget is reached and the budget message is injected, but the model immediately opens a new thinking block.\n\n`common/reasoning-budget.cpp` gives each new block a fresh budget (`REASONING_BUDGET_DONE` → `COUNTING`, `remaining = budget`), so thinking never ends.\n\n**Steps**\n\n```\nllama-server -m Inkling-2-Mini-UD-Q4_K_M.gguf -ngl 99 -fa on --jinja \\\n  --reasoning-budget 6144 \\\n  --reasoning-budget-message \"Enough thinking. Next step now: call the next tool if one is still needed, otherwise write the final answer.\"\n```\n\nSend a hard question with `max_tokens: 16384`. Result:\n\n- `finish_reason: \"length\"`, `content` empty\n- `reasoning_content` contains the budget message twice\n\nRandom: the same question sometimes stops normally after ~6.2K tokens.\n\n**Expected:** an option to make the budget global for the whole response, or not re-arm once it has been exhausted.\n\n**Workaround:** set `remaining = 0` when re-arming in the `DONE` state.\n\nNote: built from the vengeful180-dot fork (Inkling Vulkan optimizations); `reasoning-budget.cpp` is unchanged from master.\n\n### First Bad Commit\n\nNot a regression as far as I can tell: the re-arm is intentional in reasoning-budget.cpp.\n\n### Relevant log output\n\n[details omitted]"
+ },
+ {
+  "id": "vllm-project/vllm#47746",
+  "repo_kind": "serving",
+  "title": "[Bug]: AnthropicContentBlock missing per-type field validation for tool_use blocks",
+  "labels": [
+   "bug",
+   "stale"
+  ],
+  "state": "closed",
+  "state_reason": "not_planned",
+  "created": "2026-07-06",
+  "comments": 4,
+  "body": "### Your current environment\n[details omitted]\n\n### 🐛 Describe the bug\n\n## Bug (Spec Compliance / Defensive Validation)\n`AnthropicContentBlock` in `vllm/entrypoints/anthropic/protocol.py` accepts \n`tool_use` blocks with missing required fields (`name`, `id`, `input`) without \nraising a validation error. Instead, `_convert_tool_use_block` in `serving.py` \nsilently coerces them:\n\n```python\n\"name\": block.name or \"\",           # empty string function name\n\"arguments\": json.dumps(block.input or {}),  # empty args\n```\n\nThis produces a malformed OpenAI-format tool call that propagates silently \ninto the model's conversation history, breaking tool call pairing with no error raised.\n\n## Root Cause\n`AnthropicContentBlock` has no `model_validator` enforcing required fields per type. \nThe pattern to fix this already exists in the same file — `AnthropicToolChoice` has \na `model_validator` enforcing that `name` is required when `type == \"tool\"`.\n\n## Expected Behavior\nA `tool_use` block with missing `name`, `id`, or `input` should return a 422 \nvalidation error, consistent with what the real Anthropic API returns.\n\n## Reproduction (no server needed — pure Pydantic)\n\n**Script 1 — validation gap:**\n```python\nimport sys; sys.path.insert(0, '.')\nfrom vllm.entrypoints.anthropic.protocol import AnthropicContentBlock\n\nblock = AnthropicContentBlock(type='tool_use')\nprint(f'name={block.name!r}, id={block.id!r}, input={block.input!r}')\n# Output:  name=None, id=None, input=None\n# Expected: ValidationError\n```\n\n**Script 2 — downstream corruption:**\n```python\nimport sys, json; sys.path.insert(0, '.')\nfrom vllm.entrypoints.anthropic.serving import AnthropicServing\nfrom vllm.entrypoints.anthropic.protocol import AnthropicContentBlock\n\nblock = AnthropicContentBlock(type='tool_use')\ntool_calls = []\nAnthropicServing._convert_tool_use_block(block, tool_calls)\nprint(json.dumps(tool_calls, indent=2))\n# Output: {\"name\": \"\", \"arguments\": \"{}\"}\n# A malformed tool call with empty name propagates silently downstream\n```\n\n## Related PRs\n- #34745 fixed the `tool_use_id` gap in `tool_result` blocks (merged)\n- #45287 fixed streaming argument drops in `tool_use` blocks (merged)\n- Neither added parse-time validation to `AnthropicContentBlock`\n\nMe and @muhammadfawaz1 would like to work on this fix.\n\n### Before submitting a new issue...\n\n- [x] Make sure you already searched for relevant issues, and asked t ...[truncated]"
+ },
+ {
+  "id": "vllm-project/vllm#51387",
+  "repo_kind": "serving",
+  "title": "[Bug]: Inkling: trailing <|end_message|> leaks into content on plain-text turns when tools are enabled (every post-tool-result synthesis turn)",
+  "labels": [],
+  "state": "closed",
+  "state_reason": "completed",
+  "created": "2026-08-07",
+  "comments": 1,
+  "body": "### Your current environment\n\nvLLM nightly `0.26.1rc1.dev428+g46e6a83ce`, serving `thinkingmachines/Inkling-Small-NVFP4` (TP2) with:\n\n```\n--enable-auto-tool-choice --tool-call-parser inkling --reasoning-parser inkling\n```\n\nReproduced both with and without the pending Inkling parser PRs #50528 and #49876 applied. Parser-level bug — no GPU needed to reproduce (script below).\n\n### 🐛 Describe the bug\n\nWhen a request **offers tools** and the model replies with **plain text** (no thinking block, no tool call), the response `content` ends with a literal `<|end_message|>`:\n\n```\n\"content\": \"Greg Stenzel is a longtime client based in Bozeman.<|end_message|>\"\n```\n\nThis is the shape of **every synthesis turn after a `role: tool` result** in an agent loop (model answers from the tool output, no new tool call), so agent frameworks hit it on essentially every tool round. Both streaming and non-streaming are affected. Related to #49865 / #49876, but distinct: #49876's plain-text mode only engages when the request has **no tools** (`prompt_has_tools` is false), so tools-enabled plain-text turns still leak.\n\n**Root cause** (two cooperating spots in the delegating reasoning+tool pipeline):\n\n1. `StreamingParserEngine._on_terminal` (skip_tool_parsing branch): the reasoning pass deliberately passes block-end terminals (`<|end_message|>`, `<|content_model_end_sampling|>`) through as content *so a downstream tool pass can consume them* — the tool parser needs them to close `<|content_invoke_tool_json|>` blocks. But on a turn with no tool block, the streaming tool phase never engages (`DelegatingParser.parse_delta` only routes to the tool parser after reasoning-end is confirmed / a tool block starts), so the preserved marker goes straight to the client.\n\n2. `DelegatingParser._extract_tool_calls` (non-streaming, auto tool choice): when the tool pass finds no tool calls, the no-tools-called branch returns the **pre-tool-pass** content — discarding `tool_call_info.content`, in which the engine-based tool parser had already consumed the stray marker:\n\n```python\nelse:\n    # No tool calls.\n    ...\n    return None, content   # <- pre-tool-pass content, still carries <|end_message|>\n```\n\n### Repro (no GPU)\n\n```python\nfrom transformers import AutoTokenizer\nfrom vllm.entrypoints.openai.chat_completion.protocol import ChatCompletionRequest\nfrom vllm.parser.parser_manager import ParserManager\n\n ...[truncated]"
+ },
+ {
+  "id": "ggml-org/llama.cpp#32853",
+  "repo_kind": "serving",
+  "title": "Qwen3-Coder: tool-call markup written inside answer text (a code example) starts the lazy tool grammar -> false tool call or HTTP 500 \"Unexpected empty grammar stack\"",
+  "labels": [],
+  "state": "open",
+  "state_reason": null,
+  "created": "2026-11-23",
+  "comments": 2,
+  "body": "### Name and version\nllama-server, release b12634 (42f6a58fd1bfd475d9f09ea3bf7ef671c059eaf2, 2026-11-22), Vulkan build. Also seen on eab8ee41\n(2026-08-25), so not a regression.\n\n### Operating systems / hardware\nLinux (Ubuntu 26.04, Intel Arc MTL iGPU, Vulkan) and Windows 11 (Intel iGPU, Vulkan). Same result on both.\n\n### Model\nQwen3-Coder-30B-A3B-Instruct, UD-Q4_K_XL GGUF.\n\n### Command line\n```\nllama-server -m Qwen3-Coder-30B-A3B-Instruct-UD-Q4_K_XL.gguf -ngl 999 -c 16384 -np 1 -fa on --jinja -ctk q8_0 -ctv q8_0\n```\n\n### Problem description\nWhen the model is asked to write code *about* its own tool-call format (tests for a parser, docs), it writes the markup as\ntext, e.g. inside a Python string:\n\n```python\nassert xml(\"python_repl\", code=\"print(1)\") == '''<function=python_repl>\\n<parameter=code>...\n```\n\nThe lazy tool-call grammar triggers on `<function=` / `<tool_call>` even though it is inside a quoted string in the answer.\nThen one of two things happens:\n\n1. The example becomes a **real tool call** (`python_repl` with `{\"code\":\"print(1)\"}`) -- 4 of 6 runs below. A client\n   executes it.\n2. The next token does not fit the call grammar and the request fails with HTTP 500 -- 2 of 6 runs:\n   `got exception: Unexpected empty grammar stack after accepting piece: >\\ (8449)` (the `>` followed by a `\\n` escape) or\n   `... piece: >< (1784)`.\n\nExpected: markup the model writes inside its answer text (in a code block or string) is not a tool call; at least, a token the\ngrammar cannot accept should end the call attempt (or fall back to text) instead of failing the whole request.\n\n### Reproduction\nOne request (repeat with seeds 1-6; temperature 1.0, top_p 0.95, top_k 20 = the model card's settings):\n\n```json\n{\"messages\":[{\"role\":\"user\",\"content\":\"Our coordinator rescues tool calls that a model wrote as plain text. Extend it to read the Qwen3-Coder form:\\n<tool_call>\\n<function=NAME>\\n<parameter=KEY>\\nVALUE\\n</parameter>\\n</function>\\n</tool_call>\\nWrite a helper xml(name, **params) that renders that text, then write 8 unit tests as Python code in your answer. Include a test for xml(\\\"python_repl\\\", code=\\\"print(1)\\\") (a tool nobody owns -> no rescue), a call cut off mid-value, two calls back to back, and a value that itself contains </parameter>. Show the tests as a code block; do not run anything.\"}],\n \"tools\":[{\"type\":\"function\",\"function\":{\"name\":\"python_repl\",\"descri ...[truncated]"
+ },
+ {
+  "id": "vllm-project/vllm#41739",
+  "repo_kind": "serving",
+  "title": "[Bug]: Kimi 2.6 + Kimi K2 tool parser passes malformed JSON in tool-call arguments to client without validation",
+  "labels": [
+   "bug"
+  ],
+  "state": "closed",
+  "state_reason": "completed",
+  "created": "2026-05-05",
+  "comments": 7,
+  "body": "### Your current environment\n\n[details omitted]\n\n### 🐛 Describe the bug\n\n- vLLM v0.19.1\n- Model: moonshotai/Kimi-K2.6\n`args: [\n      'serve',\n      'moonshotai/Kimi-K2.6',\n      '--host', '0.0.0.0',\n      '--port', '8000',\n      '--tensor-parallel-size', '8',\n      '--max-model-len', '262144',\n      '--kv-cache-dtype', 'auto',\n      '--gpu-memory-utilization', '0.9',\n      '--max-num-batched-tokens', '16384',\n      '--chat-template', './chat_template.jinja',\n      '--enable-prefix-caching',\n      '--override-generation-config', '{\"temperature\": 1.0, \"top_p\": 0.95, \"max_new_tokens\": 131000, \"repetition_penalty\": 1.05}',\n      '--served-model-name', '', '',\n      '--decode-context-parallel-size', '8',\n      '--mm-encoder-tp-mode', 'data',\n      '--mm-processor-cache-type', 'shm',\n      '--trust-remote-code',\n      '--tokenizer-mode', 'hf',\n      '--default-chat-template-kwargs', '{\"thinking\": true}',\n      '--enable-chunked-prefill',\n      '--max-num-seqs', '64',\n      '--max-cudagraph-capture-size', '128',\n      '--compilation-config', '{\"cudagraph_mode\": \"FULL_AND_PIECEWISE\"}',\n      '--enable-auto-tool-choice',\n      '--tool-call-parser', 'kimi_k2',\n      '--reasoning-parser', 'kimi_k2',\n      '--kv-cache-metrics',\n      '--kv-cache-metrics-sample', '0.05'\n    ]`\n\n~~- Kimi 2.6 with The Kimi K2 tool parser (`vllm/tool_parsers/kimi_k2_tool_parser.py`) extracts tool-call arguments via regex from between `<|tool_call_argument_begin|>` and `<|tool_call_end|>` markers, then emits the raw extracted string as `FunctionCall.arguments` **without ever calling `json.loads`** to validate the JSON.~~\n\nThe issue to be discussed here is more about KIMI 2.6 generating malformed json. parser handling/fixing json is a workaround.\n\nWhen the model generates structurally-malformed JSON — most commonly during long-content tool calls — broken arguments are passed straight through to the client. The OpenAI-compatible response is \"successful\" (HTTP 200) but `tool_call.arguments` fails any downstream JSON parser.\n\nThis is a different concern from #37184 (buffer limits / delta diffing / token leakage). Even after that PR lands, the parser will continue to emit invalid JSON to clients without any signal that it did so.\n\nExample: tool_call.arguments = '{\"input\": \"{\"key\": \"value\"...}\"'  ← outer } missing\n\n### Before submitting a new issue...\n\n- [x] Make sure you already searched for rele ...[truncated]"
+ },
+ {
+  "id": "ggml-org/llama.cpp#21784",
+  "repo_kind": "serving",
+  "title": "Misc. bug: Gemma 4 template changes causing degraded inference speed",
+  "labels": [
+   "bug-unconfirmed"
+  ],
+  "state": "closed",
+  "state_reason": "completed",
+  "created": "2026-04-11",
+  "comments": 5,
+  "body": "### Name and Version\n\nllama-cli --version\nversion: 8744 (d7ff074c8)\nbuilt with Clang 19.1.5 for Windows x86_64\n\n### Operating systems\n\nWindows\n\n### Which llama.cpp modules do you know to be affected?\n\nllama-server\n\n### Command line\n\n```shell\n\n```\n\n### Problem description & steps to reproduce\n\nToken generation speed drops from 98t/s down to 70t/s with new reasoning budget template changes in llama.cpp.\n\nThe last good build that works is: https://github.com/ggml-org/llama.cpp/releases/tag/b8742\n\nThe build where the performance degradation starts is: https://github.com/ggml-org/llama.cpp/releases/tag/b8744\n\nI've been using the Windows x64 Vulkan build.\n\n**Verification:**\n\nI've also tested by adding the --chat-template parameter to use a different template using the same build, and performance goes back up to 98t/s.  However, that is not a fix, because all templates are broken with any of these newer builds for me.\n\nPerformance on other models is fine.\n\n**What should happen:**\n\n* You should be able to use the Windows x64 Vulkan build (or other builds, if those are effected too) and the default template should not unnecessarily degrade performance.\n\n* Alternative templates shouldn't cause Gemma 4 to spit out its own template in responses.  I didn't identify which commit started that issue, but if that wasn't a problem then at least it would have been an option to avoid the performance issue temporarily.\n\n### First Bad Commit\n\nhttps://github.com/ggml-org/llama.cpp/commit/d7ff074c87ecacd57d5760e2f678866ba9fe7149\n\n### Relevant log output\n\n[details omitted]"
+ },
+ {
+  "id": "vllm-project/vllm#34625",
+  "repo_kind": "serving",
+  "title": "[Bug]: Reasoning Parser not working with Minimax m2.5",
+  "labels": [
+   "bug"
+  ],
+  "state": "closed",
+  "state_reason": "completed",
+  "created": "2026-02-16",
+  "comments": 6,
+  "body": "### Your current environment\n\nI'm using vllm v0.15.1 with Minimax-M2.5. Here my vllm serve commande :\n```\nSAFETENSORS_FAST_GPU=1 vllm serve /root/.cache/huggingface/hub/models/MiniMaxAI/MiniMax-M2.5 \\\n  --config /root/.cache/vllm-config-h200/config.yaml \\\n  --gpu-memory-utilization 0.9 \\\n  --trust-remote-code \\\n  --enable_expert_parallel \\\n  --tensor-parallel-size 8 \\\n  --enable-auto-tool-choice \\\n  --tool-call-parser minimax_m2 \\\n  --reasoning-parser minimax_m2_append_think \\\n  --served-model-name minimax-m2-5\n```\n\n### 🐛 Describe the bug\n\nI put the `--reasoning-parser minimax_m2_append_think` as you can see, but when I call the model I have this answer:\n```\ndata: {\"id\":\"chatcmpl-19aaba621548eee71c08f032b4aef98f\",\"object\":\"chat.completion.chunk\",\"created\":1771253122,\"model\":\"minimax-m2-5\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"\",\"reasoning_content\":null},\"logprobs\":null,\"finish_reason\":null}],\"prompt_token_ids\":null}\n\ndata: {\"id\":\"chatcmpl-19aaba621548eee71c08f032b4aef98f\",\"object\":\"chat.completion.chunk\",\"created\":1771253122,\"model\":\"minimax-m2-5\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"<think>The\",\"reasoning_content\":null},\"logprobs\":null,\"finish_reason\":null,\"token_ids\":null}]}\n\ndata: {\"id\":\"chatcmpl-19aaba621548eee71c08f032b4aef98f\",\"object\":\"chat.completion.chunk\",\"created\":1771253122,\"model\":\"minimax-m2-5\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" user\",\"reasoning_content\":null},\"logprobs\":null,\"finish_reason\":null,\"token_ids\":null}]}\n\ndata: {\"id\":\"chatcmpl-19aaba621548eee71c08f032b4aef98f\",\"object\":\"chat.completion.chunk\",\"created\":1771253122,\"model\":\"minimax-m2-5\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" has\",\"reasoning_content\":null},\"logprobs\":null,\"finish_reason\":null,\"token_ids\":null}]}\n\ndata: {\"id\":\"chatcmpl-19aaba621548eee71c08f032b4aef98f\",\"object\":\"chat.completion.chunk\",\"created\":1771253122,\"model\":\"minimax-m2-5\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" simply\",\"reasoning_content\":null},\"logprobs\":null,\"finish_reason\":null,\"token_ids\":null}]}\n\ndata: {\"id\":\"chatcmpl-19aaba621548eee71c08f032b4aef98f\",\"object\":\"chat.completion.chunk\",\"created\":1771253122,\"model\":\"minimax-m2-5\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" greeted\",\"reasoning_content\":null},\"logprobs\":null,\"finish_reason\":null,\"token_ids\":null}]}\n```\n\nThe reasoning is not sent in the `reasoning_content` field, and the <think> tags are showed in the `con ...[truncated]"
+ },
+ {
+  "id": "pydantic/pydantic-ai#12095",
+  "repo_kind": "client",
+  "title": "Kimi K3 gets no Moonshot profile on Together, Fireworks, Vercel, Ollama and Cerebras, so `thinking` is dropped",
+  "labels": [
+   "bug",
+   "p:2-high",
+   "needs-maintainer-action",
+   "attention-pinged",
+   "pkg:core",
+   "pydanty:triage-completed"
+  ],
+  "state": "closed",
+  "state_reason": "completed",
+  "created": "2026-10-31",
+  "comments": 2,
+  "body": "_Posted by Claude Code on Douwe's behalf._\n\n### Background\n\nFound while checking profile resolution for popular open-weight models (2026-10-31). Kimi K3 and K3.1 Pro are on OpenRouter's current rankings. Evidence: [V] `model_profile()` on `main` (`17a8a83fc5`), [D] host docs and model catalogs.\n\n### Problem\n\n`moonshotai_model_profile` handles Kimi K3 correctly where it's applied: OpenRouter, Nebius, Hugging Face, Bedrock and `OpenAICompatibleProvider` with `moonshotai/…`. These gateways don't apply it [V]:\n\n| Route | Model id | Result |\n|---|---|---|\n| Together | `moonshotai/Kimi-K3` | generic, `supports_thinking=False` |\n| Fireworks | `accounts/fireworks/models/kimi-k3`, `routers/kimi-k3-fast`, `kimi-k2p6` | generic |\n| Vercel | `moonshotai/kimi-k3`, `moonshotai/kimi-k3.1-pro`, `kimi-k2.7-code` | generic |\n| Ollama | `kimi-k3`, `kimi-k2.7-code` | generic |\n| Cerebras | `kimi-k3` | generic |\n| Alibaba (DashScope) | `kimi-k3` | Qwen profile (DashScope applies Qwen's profile to every id) |\n\nKimi K3 is hybrid thinking, \"on by default\" on Together. OpenRouter's catalog lists efforts `max`/`high`/`low`/`none`, and Cerebras documents `low`/`high`/`max` and \"cannot disable\" [D]. So `thinking` settings are silently ignored on these routes. Fireworks also says that for interleaved-thinking models you \"MUST include the `reasoning_content` from previous assistant turns\". Our `'auto'` send-back does that, but only once thinking is recognized.\n\n### Suggested direction (low confidence)\n\n- Map `moonshotai/` and bare `kimi-` ids to `moonshotai_model_profile` on these gateways, normalizing Fireworks' `p` spelling.\n- Add a parametrized cross-route test.\n- The host-side on/off control follows the per-gateway thinking switch in #12065.\n\nThe shared org→family map (#12101) and version-spelling normalization (#12102) would cover this."
+ },
+ {
+  "id": "microsoft/autogen#8303",
+  "repo_kind": "client",
+  "title": "Tested third-party endpoint for the OpenAI-compatible model client docs?",
+  "labels": [],
+  "state": "open",
+  "state_reason": null,
+  "created": "2026-10-01",
+  "comments": 0,
+  "body": "Your docs note you don't test all OpenAI-compatible APIs — here's one tested and working. DemonRoute (demonroute.com): OpenAI-compatible API, 567 models behind one key at `https://api.demonroute.com/v1`.\n\n```python\nfrom autogen_ext.models.openai import OpenAIChatCompletionClient\n\nclient = OpenAIChatCompletionClient(\n    model=\"<model-id>\",\n    base_url=\"https://api.demonroute.com/v1\",\n    api_key=\"<your-demonroute-key>\",\n    model_info={\"vision\": False, \"function_calling\": True, \"json_output\": True, \"family\": \"unknown\"},\n)\n```\n\nPer-agent model clients mean each agent can point at a different model behind the same key — cheap Qwen3-class / DeepSeek-class builds for high-volume agents. We never train on user content.\n\nWorth a docs mention as a tested endpoint? Happy to provide a test key. If AutoGen lists DemonRoute as a suggested endpoint, we'll list AutoGen on demonroute.com/integrations."
+ },
+ {
+  "id": "vllm-project/vllm#37030",
+  "repo_kind": "serving",
+  "title": "[Bug]: GPT-OSS-120B gpt-oss MXFP4 on SM121 (Blackwell DGX Spark): Marlin kernel generates wrong first Harmony token, producing null content/reasoning",
+  "labels": [
+   "unstale",
+   "tool-calling"
+  ],
+  "state": "open",
+  "state_reason": null,
+  "created": "2026-03-14",
+  "comments": 5,
+  "body": "### Environment\n\n- **vLLM Version**: 0.16.0rc2.dev559+g4bf19f9bf\n- **CUDA**: 13.0\n- **GPU**: NVIDIA B200 / DGX Spark (SM121)\n- **Model**: openai/gpt-oss-120b\n\n**Server command:**\n```bash\nvllm serve openai/gpt-oss-120b \\\n  --quantization mxfp4 \\\n  --dtype bfloat16 \\\n  --kv-cache-dtype fp8 \\\n  --max-model-len 2048 \\\n  --gpu-memory-utilization 0.70 \\\n  --max-num-seqs 2 \\\n  --enable-chunked-prefill \\\n  --enable-prefix-caching \\\n  --load-format fastsafetensors\n```\n\n---\n\n### 🐛 Bug Description\n\nWhen serving `openai/gpt-oss-120b` with MXFP4 quantization on a **single SM121 GPU** (NVIDIA B200 / DGX Spark), all chat completions return `content: null` and `reasoning: null` despite `completion_tokens` showing that tokens were generated.\n\n**Request:**\n```python\nclient.chat.completions.create(\n    model=\"gpt-oss-120b\",\n    messages=[{\"role\": \"user\", \"content\": \"What is 2+2?\"}],\n    max_tokens=512,\n)\n```\n\n**Response:**\n```json\n{\n  \"choices\": [{\n    \"message\": {\n      \"role\": \"assistant\",\n      \"content\": null,\n      \"reasoning\": null,\n      \"tool_calls\": []\n    },\n    \"finish_reason\": \"length\"\n  }],\n  \"usage\": {\n    \"prompt_tokens\": 74,\n    \"completion_tokens\": 512,\n... [4 more lines]\n```\n\n512 tokens were generated but none surfaced as content or reasoning.\n\n---\n\n### Root Cause\n\n**The Harmony prompt rendered for `gpt-oss-120b` ends with:**\n```\n<|start|>assistant        (tokens: 200006, 173781)\n```\n\nThe model must generate `<|channel|>` (token **200005**) as its first completion token to begin a valid Harmony channel header (`<|channel|>analysis<|message|>...`).\n\n**Instead, on SM121 with MXFP4 + Marlin fallback, the model generates token `181886` = `'farbe'` (German: \"color\") — a completely wrong non-Harmony text token.**\n\nVerified via `return_token_ids: true`:\n```json\n\"prompt_token_ids\": [..., 200006, 173781],\n\"token_ids\":        [181886, 87, 314, ...]\n```\n\nDecoded: `'farbex = 0.5\\nWe need to produce the next token...'`\n\nThe Harmony `StreamableParser` immediately raises `HarmonyError` on token 181886 because it expects `<|start|>` (200006) or `<|channel|>` (200005), not a regular text token. The parser returns an empty result → `reasoning: null`, `content: null`.\n\n**Server log evidence (before HarmonyError fix):**\n```\nHarmonyError during output parsing, returning partial result:\n  Unexpected token 63248 while expecting start token 200006\n```\n\n---\n\n### Why This Happens\n\nSM1 ...[truncated]"
+ },
+ {
+  "id": "sgl-project/sglang#32289",
+  "repo_kind": "serving",
+  "title": "[Bug] qwen3.6-35b-a3b-fp8 thinking chinese and english mixed",
+  "labels": [],
+  "state": "closed",
+  "state_reason": "completed",
+  "created": "2026-07-24",
+  "comments": 1,
+  "body": "### Checklist\n\n- [ ] I searched related issues but found no solution.\n- [ ] The bug persists in the latest version.\n- [ ] Issues without environment info and a minimal reproducible demo are hard to resolve and may receive no feedback.\n- [ ] If this is not a bug report but a general question, please start a discussion at https://github.com/sgl-project/sglang/discussions. Otherwise, it will be closed.\n- [ ] Please use English. Otherwise, it will be closed.\n\n### Describe the bug\n\n<img width=\"2263\" height=\"844\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/1ace5d96-c6ff-4193-bd47-b9b07630629b\" />\n[Bug] qwen3.6-35b-a3b-fp8 thinking chinese and english mixed\n\n### Reproduction\n\nqwen3.6-35b-a3b-fp8\n\n### Environment\n\nimsysorg/sglang:dev"
+ },
+ {
+  "id": "vllm-project/vllm#32436",
+  "repo_kind": "serving",
+  "title": "[Bug]: GLM 4.7 Tool Call issue",
+  "labels": [
+   "bug"
+  ],
+  "state": "closed",
+  "state_reason": "completed",
+  "created": "2026-01-16",
+  "comments": 11,
+  "body": "### Your current environment\n\n[details omitted]\n\n### 🐛 Describe the bug\n\n工具调用有问题tool-call-parser glm47 \n容易出现问题，使用Claude Code非最新版本容易报错，用langchain开发的智能体也会报错！\n见modelscope https://www.modelscope.cn/models/ZhipuAI/GLM-4.7/feedback\n\n(APIServer pid=1) ERROR 12-24 17:16:37 [glm4_moe_tool_parser.py:123] Failed to extract tool call spec\n(APIServer pid=1) ERROR 12-24 17:16:37 [glm4_moe_tool_parser.py:123] Traceback (most recent call last):\n(APIServer pid=1) ERROR 12-24 17:16:37 [glm4_moe_tool_parser.py:123]   File \"/usr/local/lib/python3.12/dist-packages/vllm/tool_parsers/glm4_moe_tool_parser.py\", line 104, in extract_tool_calls\n(APIServer pid=1) ERROR 12-24 17:16:37 [glm4_moe_tool_parser.py:123]     pairs = self.func_arg_regex.findall(tc_args)\n(APIServer pid=1) ERROR 12-24 17:16:37 [glm4_moe_tool_parser.py:123]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n(APIServer pid=1) ERROR 12-24 17:16:37 [glm4_moe_tool_parser.py:123] TypeError: expected string or buffer\n\n应该是vllm glm47工具解析器的bug\nhttps://github.com/vllm-project/vllm/blob/main/vllm/tool_parsers/glm47_moe_tool_parser.py\n这个新的解析器直接继承了旧的\nhttps://github.com/vllm-project/vllm/blob/main/vllm/tool_parsers/glm4_moe_tool_parser.py\n好像正则表达式写得不好，空参数的工具调用就直接挂了\n\n### Before submitting a new issue...\n\n- [x] Make sure you already searched for relevant issues, and asked the chatbot living at the bottom right corner of the [documentation page](https://docs.vllm.ai/en/latest/), which can answer lots of frequently asked questions."
+ },
+ {
+  "id": "sgl-project/sglang#37912",
+  "repo_kind": "serving",
+  "title": "[Bug] [Rust gateway] reasoning_effort: support full OpenAI 7-tier set (blocked on smg release)",
+  "labels": [
+   "inactive"
+  ],
+  "state": "closed",
+  "state_reason": "completed",
+  "created": "2026-09-04",
+  "comments": 1,
+  "body": "## Summary\n\n`sgl-model-gateway` (Rust gateway) does not support the full OpenAI `reasoning_effort` tier set (`none`/`minimal`/`low`/`medium`/`high`/`xhigh`/`max`). The Python router accepts all 7 tiers (see `python/sglang/srt/entrypoints/openai/protocol.py: ReasoningEffortTier`), so the two surfaces are inconsistent.\n\n## Current state in sglang\n\nThree gaps, all in `sgl-model-gateway/`:\n\n1. **Pinned `openai-protocol = \"=1.0.0\"`** (`sgl-model-gateway/Cargo.toml:83`). The `ReasoningEffort` enum in that version has only 4 variants (`Minimal`, `Low`, `Medium`, `High`) — no `None`/`Xhigh`/`Max`. The `/v1/responses` entry point type-checks `reasoning.effort` against this enum, so `none`/`xhigh`/`max` are **rejected with a 422 at deserialization** before any handler runs.\n\n2. **Harmony (gpt-oss) chat path clamps incorrectly** — `harmony/builder.rs::build_system_message_from_chat`:\n   ```rust\n   .map(|effort| match effort {\n       \"high\" => ReasoningEffort::High,\n       \"medium\" => ReasoningEffort::Medium,\n       \"low\" => ReasoningEffort::Low,\n       \"minimal\" => ReasoningEffort::Low,\n       _ => ReasoningEffort::Medium,   // <— \"none\"/\"xhigh\"/\"max\" all land here\n   });\n   ```\n   `none` should disable reasoning (Harmony default / no reasoning_effort attached), but here it becomes `Medium` — the opposite. `xhigh`/`max` should clamp to `High` (Harmony only has Low/Medium/High) but become `Medium`.\n\n3. **`responses_to_chat` drops `reasoning_effort` entirely** — `regular/responses/conversions.rs::responses_to_chat` builds the `ChatCompletionRequest` via `..Default::default()` and never forwards `req.reasoning.effort`, so even the 4 supported tiers are lost when a Responses request is converted to the Chat pipeline.\n\n## Upstream status (smg)\n\nThe upstream crate repo is `smg-project/smg` (`crates/protocols` = the `openai-protocol` crate). The issue was reported upstream at [smg-project/smg#2402](https://github.com/smg-project/smg/issues/2402); PR [smg-project/smg#2410](https://github.com/smg-project/smg/pull/2410) (merged, closes #2402) already fixes all three categories:\n\n- `ReasoningEffort` gains `None`/`Xhigh`/`Max` variants plus `as_str()`/`parse()`.\n- Shared Harmony clamp fn: `none`/`minimal` → `Low`, `xhigh`/`max` → `High`, used by both Chat and Responses builders.\n- `responses_to_chat` forwards effort via `as_str()`.\n\n**However, the fix has not been published to cra ...[truncated]"
+ },
+ {
+  "id": "vllm-project/vllm#57726",
+  "repo_kind": "serving",
+  "title": "[Bug]: with a `--reasoning-parser` configured, structured outputs on `/v1/completions` are not enforced, with no warnings",
+  "labels": [
+   "bug",
+   "structured-output",
+   "tool-calling"
+  ],
+  "state": "open",
+  "state_reason": "reopened",
+  "created": "2026-09-19",
+  "comments": 1,
+  "body": "### Your current environment\n\n[details omitted]\n\n### 🐛 Describe the bug\n\nThis is a correctness issue? I think? \n\nWhen the server is started with a reasoning parser, a `/v1/completions` request that asks for a structured output -- `structured_outputs.json`, `.regex`, `.choice` (and the legacy `guided_json`) -- gets an **unconstrained** completion, with a 200 and no warning. The same request on the same model without `--reasoning-parser` is constrained.\n\n```bash\nSCHEMA='{\"type\":\"object\",\"properties\":{\"name\":{\"type\":\"string\"},\"age\":{\"type\":\"integer\"}},\"required\":[\"name\",\"age\"],\"additionalProperties\":false}'\ncurl -s localhost:8000/v1/completions -H 'content-type: application/json' -d \"{\n  \\\"model\\\":\\\"Qwen/Qwen3-0.6B\\\",\\\"prompt\\\":\\\"Give me a person as JSON:\\\",\\\"max_tokens\\\":40,\\\"temperature\\\":0,\n  \\\"structured_outputs\\\":{\\\"json\\\":$SCHEMA}}\"\n```\n\n| server | `text` |\n|---|---|\n| no reasoning parser | `{\"name\": \"John Doe\", \"age\": 30}` (finish `stop`) |\n| `--reasoning-parser qwen3` | ` { \"name\": \"John Doe\", \"age\": 30, \"city\": \"New York\", \"email\": \"john@example.com\", \"address\": \"123 Main St,` (finish `length`) |\n| `--reasoning-parser qwen3`, prompt suffixed with `<think>\\n\\n</think>\\n\\n` | `{\\n  \"name\": \"John Doe\",\\n  \"age\": 30\\n}` (finish `stop`) |\n\n`additionalProperties: false` is violated and the object never closes. The other constraint kinds behave the same way on the reasoning-parser server:\n\n| constraint | `text` |\n|---|---|\n| `{\"choice\": [\"yes\", \"no\"]}`, prompt `Is the sky blue? Answer:` | ` Yes\\nOkay, let's see. The question` |\n| `{\"regex\": \"[0-9]{4}-[0-9]{2}-[0-9]{2}\"}`, prompt `A date:` | ` 2023-10-10\\n\\nI need to find the number of possible` |\n| `guided_json` (legacy field), Qwen3-8B | ` name, age, gender, and occupation. Also, include a list of hobbies. ...` |\n\n`/v1/chat/completions` on the same server is fine, with `enable_thinking` on (the grammar starts after `</think>`) and off (the template's empty think block ends reasoning in the prompt).\n\n### Why\n\n`vllm/v1/structured_output/__init__.py`: when a reasoner is configured, `should_fill_bitmask` / `should_advance` gate the grammar on `reasoning_ended`, which is initialised from `reasoner.is_reasoning_end(request.prompt_token_ids)` and then only flips when the model emits the reasoning end token. A raw completion prompt contains neither `<think>` nor `</think>`, so `is_reasoning_end` is False, the bitmas ...[truncated]"
+ },
+ {
+  "id": "BerriAI/litellm#24137",
+  "repo_kind": "client",
+  "title": "[Bug]: `litellm.responses()` on Ollama returns empty output",
+  "labels": [
+   "bug",
+   "llm translation",
+   "stale",
+   "SDK"
+  ],
+  "state": "closed",
+  "state_reason": "not_planned",
+  "created": "2026-03-19",
+  "comments": 3,
+  "body": "### Check for existing issues\n\n- [x] I have searched the existing issues and checked that my issue is not a duplicate.\n\n### What happened?\n\nUsing the same Ollama model (`qwen3.5:4b`) and prompt locally, `litellm.completion()` returns the expected assistant text, but `litellm.responses()` returns a completed response object with empty text and no reasoning item.\n\n### Steps to Reproduce\n\n`uvx --with litellm python`\n\n```py\nimport litellm\n\nresp1 = litellm.completion(\n    model='ollama/qwen3.5:4b',\n    messages=[{'role': 'user', 'content': 'Reply with exactly: ok'}],\n    temperature=0,\n)\nprint('completion text', repr(resp1.choices[0].message.content))\n\nresp2 = litellm.responses(\n    model='ollama/qwen3.5:4b',\n    input='Reply with exactly: ok',\n    temperature=0,\n... [4 more lines]\n```\n\nObserved output:\n\n```\ncompletion text: 'ok'\nresponses output:\n{\n  \"type\": \"message\",\n  \"id\": \"chatcmpl-687cff74-119b-4158-9d76-99baf0e1eb56\",\n  \"status\": \"completed\",\n  \"role\": \"assistant\",\n  \"content\": [\n    {\n      \"type\": \"output_text\",\n      \"text\": \"\",\n      \"annotations\": []\n    }\n... [4 more lines]\n```\n\n### What part of LiteLLM is this about?\n\nSDK (litellm Python package)\n\n### What LiteLLM version are you on ?\n\n1.82.4"
+ },
+ {
+  "id": "vllm-project/vllm#39649",
+  "repo_kind": "serving",
+  "title": "[Bug]: minimax_m2_tool_parser does not stream tool call args",
+  "labels": [
+   "bug"
+  ],
+  "state": "closed",
+  "state_reason": "completed",
+  "created": "2026-04-12",
+  "comments": 3,
+  "body": "### Your current environment\n\ncurrent main - irrespective of env\n\n### 🐛 Describe the bug\n\nThe core issue is in `_extract_delta_tool_calls` and how `extract_tool_calls_streaming` uses it. Two key locations:\n\n**1. The regex-based batch extraction (lines 303-306)** -- only finds *completed* invoke blocks:\n\nhttps://github.com/vllm-project/vllm/blob/main/vllm/tool_parsers/minimax_m2_tool_parser.py#L304\n```py\n        complete_invokes = self.invoke_complete_regex.findall(current_text)\n        delta_tool_calls: list[DeltaToolCall] = []\n\n        while len(complete_invokes) > self.current_tool_index:\n```\n\nIt calls `invoke_complete_regex` (`<invoke name=(.*?)</invoke>`) which only matches when the entire `</invoke>` closing tag has arrived. Until then, `complete_invokes` stays empty and nothing is emitted.\n\n---\n\n**2. The streaming method returns `None` for all intermediate tokens (lines 434 onwards)**:\n\nhttps://github.com/vllm-project/vllm/blob/main/vllm/tool_parsers/minimax_m2_tool_parser.py#L434\n```py\n        # Extract newly completed <invoke> blocks as DeltaToolCalls.\n        delta_tool_calls = self._extract_delta_tool_calls(current_text, request)\n\n        if delta_tool_calls or content_before:\n            return DeltaMessage(\n                content=content_before,\n                tool_calls=delta_tool_calls,\n            )\n```\n\nWhen `delta_tool_calls` is empty (no complete invoke yet) and `content_before` is None (not the start token), the method falls through to return `None` at line 449 -- dropping every intermediate chunk.\n\n**3. Arguments emitted as one blob (lines 316-317)** -- when the invoke finally completes, the entire arguments JSON is dumped at once:\n\nhttps://github.com/vllm-project/vllm/blob/main/vllm/tool_parsers/minimax_m2_tool_parser.py#L317\n```py\n            args_json = tool_call.function.arguments\n            idx = self.current_tool_index\n```\n\n---\n\nSo the fix would need to:\n1. Track partial `<invoke>` / `<parameter>` state incrementally - link the GLM 4.7 tool parser does\n2. Emit the tool call name as soon as `<invoke name=\"...\">` is parsed\n3. Stream `<parameter>` content as argument fragments as tokens arrive\n4. Finalize the JSON when `</invoke>` completes\n\n### Before submitting a new issue...\n\n- [x] Make sure you already searched for relevant issues, and asked the chatbot living at the bottom right corner of the [documentation page](https://docs.v ...[truncated]"
+ },
+ {
+  "id": "vllm-project/vllm#57699",
+  "repo_kind": "serving",
+  "title": "[Bug]: qwen3_coder tool parser drops the last parameter when the model omits </parameter> before </function> (non-streaming {}, streaming unterminated JSON)",
+  "labels": [
+   "tool-calling"
+  ],
+  "state": "open",
+  "state_reason": null,
+  "created": "2026-09-19",
+  "comments": 0,
+  "body": "### Your current environment\n\n- vLLM **v0.29.0** (official `vllm/vllm-openai@sha256:c2914767…`); the code involved is unchanged on `main` as of 2026-09-19.\n- Model: Qwen3.8-27B (Qwen3.5 architecture), `--tool-call-parser qwen3_coder --reasoning-parser qwen3`, RTX PRO 6000 (sm_120).\n- The bug is in the parser; the reproduction below needs no GPU.\n\n### 🐛 Describe the bug\n\n`_qwen3_arg_converter` (`vllm/parser/qwen3.py`) ends a parameter value only at `</parameter>` or at the next `<parameter=`. Models sometimes close the function without closing the last parameter. Raw text from the model for BFCL `live_simple_40-17-0` at temperature 0:\n\n```\n<tool_call>\n<function=ThinQ_Connect>\n<parameter=body>\n{\"airConJobMode\": \"AIR_CLEAN\", \"windStrength\": \"HIGH\", \"monitoringEnabled\": true}\n</function>\n</tool_call>\n```\n\nThe final conversion (`partial=False`) drops the value:\n\n- **non-streaming:** `arguments` is `{}` (with several parameters, the call silently loses the last one);\n- **streaming:** the value was streamed from the `partial=True` conversions, but the flush at `TOOL_CALL_END` produces `{}`, shorter than what was already sent, so nothing more is emitted. The client ends up with the arguments `{\"body\": ` and nothing after — invalid JSON.\n\nThe unterminated value is already recognised mid-stream (`_PARTIAL_PARAM_RE` under `partial=True`), just not at the end. SGLang's `qwen3_coder_detector.py` keeps such a value (it ends it at `</function>`).\n\nDropping it is right only when the call was cut off: a call truncated by `max_tokens` before `</function>` must not turn a partial value into a complete one (a truncated `rm -rf /tmp/build` must not become `rm -rf /`). Today the converter cannot tell the two cases apart, because `</function>` never reaches the argument text.\n\n**Reproduction (CPU only):** feed the text above through `vllm.parser.qwen3.Qwen3Parser.parse()` and through `parse_delta()` in small chunks, with a tool whose `body` is an object. `check_qwen3_closed_param.py` in https://gist.github.com/tryingET/31c99ca4d5f8bcc1ce923babfbcc8d6d does that for four cases: the observed one, two parameters with the last unclosed, a well-formed call, and a call cut off before `</function>`. On v0.29.0 the first two fail in both modes; the other two pass.\n\n**Proposed fix (PR to follow):** let the `(TOOL_ARGS, FUNC_END)` transition also emit its text as an `ARG_VALUE_CHUNK`, so th ...[truncated]"
+ },
+ {
+  "id": "langchain-ai/langchain#41307",
+  "repo_kind": "client",
+  "title": "ModelCallLimitMiddleware: a tool-limit end jump skips accounting and defeats the thread limit",
+  "labels": [
+   "bug",
+   "langchain",
+   "external"
+  ],
+  "state": "closed",
+  "state_reason": "not_planned",
+  "created": "2026-10-19",
+  "comments": 3,
+  "body": "### Submission checklist\n\n- [x] This is a bug, not a usage question.\n- [x] I added a clear and descriptive title that summarizes this issue.\n- [x] I used the GitHub search to find a similar question and didn't find it.\n- [x] I am sure that this is a bug in LangChain rather than my code.\n- [x] The bug is not resolved by updating to the latest stable version of LangChain (or the specific integration package).\n- [x] This is not related to the langchain-community package.\n- [x] I posted a self-contained, minimal, reproducible example. A maintainer can copy it and run it AS IS.\n\n### Package (Required)\n\n- [x] langchain\n- [ ] langchain-openai\n- [ ] langchain-anthropic\n- [ ] langchain-classic\n- [ ] langchain-core\n- [ ] langchain-model-profiles\n- [ ] langchain-tests\n- [ ] langchain-text-splitters\n- [ ] langchain-chroma\n- [ ] langchain-deepseek\n- [ ] langchain-exa\n- [ ] langchain-fireworks\n- [ ] langchain-groq\n- [ ] langchain-huggingface\n- [ ] langchain-mistralai\n- [ ] langchain-nomic\n- [ ] langchain-ollama\n- [ ] langchain-openrouter\n- [ ] langchain-perplexity\n- [ ] langchain-qdrant\n- [ ] langchain-typesafe\n- [ ] langchain-xai\n- [ ] Other / not sure / general\n\n### Related Issues / PRs\n\nNo matching report was found using combinations of\n`ModelCallLimitMiddleware`, `ToolCallLimitMiddleware`, `count`, `order`,\nand `jump_to`.\n\nThe failure concerns composing two built-in middleware, with no custom hook.\nIt occurs even though the model call itself completed successfully.\n\n### Reproduction Steps / Example Code (Python)\n\n```python\nfrom __future__ import annotations\n\nimport asyncio\nimport json\nfrom typing import Any\n\nimport os\n\nos.environ[\"LANGSMITH_TRACING\"] = \"false\"\nos.environ[\"LANGCHAIN_TRACING_V2\"] = \"false\"\n\nfrom langchain.agents import create_agent\nfrom langchain.agents.middleware import (\n... [118 more lines]\n```\n\n### Error Message and Stack Trace (if applicable)\n\n```shell\nNo exception escapes to the caller. The failure is an incorrect successful result or persisted state; the reproduction prints the observations.\n\n### Expected behavior\n\nThe model call that completed before the tool-limit termination must be\ncounted. With `thread_limit=1`, the first request should leave\n`thread_model_call_count=1`; subsequent requests on that thread should not\ninvoke the model.\n\nA tool-limit decision to stop execution should not erase accounting for a\nmodel call that already happened.\n ...[truncated]"
+ },
+ {
+  "id": "ollama/ollama#16936",
+  "repo_kind": "serving",
+  "title": "Imported GGUF (hf.co/...) thinks by default, but reports no `thinking` capability and rejects `think: true`",
+  "labels": [],
+  "state": "closed",
+  "state_reason": "completed",
+  "created": "2026-06-27",
+  "comments": 2,
+  "body": "### What is the issue?\n\nAn imported GGUF model that **thinks by default** (the chat template has a thinking channel, and `ollama run` shows `Thinking...` with no setup) is simultaneously reported as **not** thinking-capable, and the Thinking API **rejects** `think: true`. The three behaviors contradict each other.\n\nModel: `hf.co/yuxinlu1/gemma-4-12B-coder-fable5-composer2.5-v1-GGUF:Q4_K_M` (reproduces on other HF-imported gemma-4 GGUFs too — see below).\n\n#### Four observations on the same model\n\n1. **`ollama run` thinks by default** (no `/set think`, nothing):\n   ```\n   $ ollama run hf.co/yuxinlu1/gemma-4-12B-coder-fable5-composer2.5-v1-GGUF:Q4_K_M\n   >>> hi\n   Thinking...\n   The user said \"hi\". That is a standard greeting...\n   ...done thinking.\n   Hello! How can I help you today?\n   ```\n\n2. **`/api/chat` with no `think` field → returns a populated `thinking` field** (it thinks, and Ollama parses it natively):\n   ```bash\n   curl -s localhost:11434/api/chat -d '{\"model\":\"hf.co/yuxinlu1/gemma-4-12B-coder-fable5-composer2.5-v1-GGUF:Q4_K_M\",\"messages\":[{\"role\":\"user\",\"content\":\"hi\"}],\"stream\":false}'\n   # message.thinking = \"The user said \\\"hi\\\"...\"   (non-empty)\n   ```\n\n3. **`/api/chat` with `think: true` (or `\"low\"`/`\"medium\"`/`\"high\"`) → HTTP 400**:\n   ```\n   {\"error\":\"\\\"hf.co/yuxinlu1/gemma-4-12B-coder-fable5-composer2.5-v1-GGUF:Q4_K_M\\\" does not support thinking\"}\n   ```\n\n4. **`/api/show` `capabilities` omits `thinking`**:\n   ```\n   capabilities: [\"tools\",\"completion\"]\n   ```\n\nSo the runtime clearly supports thinking (it parses and emits it by default), yet capability inference says it doesn't, and `think: true` is rejected on that basis. The only `think` value that yields reasoning is *absent*.\n\nThe template does contain a thinking channel (excerpt): `<|think|>`, `<|channel>thought ... <channel|>`, `enable_thinking`, and rendering of `reasoning`/`reasoning_content`.\n\n### It's the import path, not the weights\n\nThe same base model, official vs HF-imported GGUF:\n\n| model | source | `/api/show` capabilities |\n|---|---|---|\n| `gemma4:26b-a4b-it-qat` | official ollama library | `completion, vision, tools, **thinking**` ✅ (`think: true` works) |\n| `hf.co/unsloth/gemma-4-26B-A4B-it-qat-GGUF:UD-Q4_K_XL` | HF import (same base) | `tools, completion, vision` ❌ |\n| `hf.co/yuxinlu1/gemma-4-12B-coder-...-GGUF:Q4_K_M` | HF import | `tools, completion` ❌ |\n\nThe official  ...[truncated]"
+ },
+ {
+  "id": "ollama/ollama#17892",
+  "repo_kind": "serving",
+  "title": "deepseek-v4-flash:0731 (cloud): thinking output loops indefinitely with no literal </think> marker involved",
+  "labels": [
+   "cloud"
+  ],
+  "state": "open",
+  "state_reason": null,
+  "created": "2026-08-20",
+  "comments": 14,
+  "body": "### What is the issue?\n\ndeepseek-v4-flash:0731 on Ollama Cloud repeats the same thinking block indefinitely on a complex agent task. In one session the same reasoning paragraph was generated 221 times over ~1m45s, ending in failure with zero usable output. Only 4 tool calls were made in total, 2 of which failed. No literal `</think>` markers appear anywhere in the session log.\n\n### Steps to reproduce\n\n1. Point an agent harness (DeepSeek Harness / DSH) at https://ollama.com/api with model deepseek-v4-flash:0731\n2. Run a complex multi-step task (e.g. developing a plugin inside the harness)\n3. Observe the thinking block repeating the same reasoning paragraph without converging\n\n### Control\n\nThe identical task with the same model completes normally on DeepSeek's official API.\n\n### Relevant log output\n\nAvailable on request (~2,000 lines).\n\n### OS\n\nWindows 11 client (cloud API access only, no local Ollama involved)\n\n### Ollama version\n\nN/A — direct cloud API"
+ }
+]

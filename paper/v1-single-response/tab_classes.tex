@@ -1,0 +1,20 @@
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Class & vLLM & SGLang & mlx-lm & Ollama & All \\
+\midrule
+Marker quoted in an argument & 36 & 20 & 10 & 6 & 72 \\
+Marker quoted in the answer & 19 & 9 & 6 & 5 & 39 \\
+Truncated call returned & 25 & 1 & 5 & 1 & 32 \\
+End-of-thinking marker in data & 22 & 2 & -- & -- & 24 \\
+Argument whitespace & 3 & 8 & 5 & 2 & 18 \\
+Argument escaping & 2 & 1 & -- & 1 & 4 \\
+Argument types / schema & 6 & 4 & 1 & -- & 11 \\
+Several calls & 8 & 6 & 1 & 1 & 16 \\
+Text or reasoning near a call & 9 & 4 & 1 & -- & 14 \\
+Plain call, some groupings & 5 & 5 & -- & 1 & 11 \\
+Tool-name characters & 4 & 2 & 1 & -- & 7 \\
+Other & 14 & 2 & 3 & 1 & 20 \\
+\midrule
+Total & 153 & 64 & 33 & 18 & 268 \\
+\bottomrule
+\end{tabular}

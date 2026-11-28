@@ -1,0 +1,580 @@
+{
+ "qwen3": {
+  "lead/n": {
+   "finish": "length",
+   "calls": [],
+   "content": "\n\n<tool_call>\n{\"name\": \"get_weather\", \"arguments\": {\"city\":",
+   "emitted": ">\n\n</think>\n\n<tool_call>\n{\"name\": \"get_weather\", \"arguments\": {\"city\":",
+   "returns_call": false,
+   "valid_args": false
+  },
+  "lead/s": {
+   "finish": "length",
+   "calls": [
+    [
+     "get_weather",
+     "{\"city\":"
+    ]
+   ],
+   "content": "\n\n",
+   "emitted": ">\n\n</think>\n\n<tool_call>\n{\"name\": \"get_weather\", \"arguments\": {\"city\":",
+   "returns_call": true,
+   "valid_args": false
+  },
+  "helper/n": {
+   "finish": "length",
+   "calls": [],
+   "content": "\n\n<tool_call>\n{\"name\": \"get_weather\", \"arguments\": {\"city\":",
+   "emitted": ">\n\n</think>\n\n<tool_call>\n{\"name\": \"get_weather\", \"arguments\": {\"city\":",
+   "returns_call": false,
+   "valid_args": false
+  },
+  "helper/s": {
+   "finish": "length",
+   "calls": [
+    [
+     "get_weather",
+     "{\"city\":"
+    ]
+   ],
+   "content": "\n\n",
+   "emitted": ">\n\n</think>\n\n<tool_call>\n{\"name\": \"get_weather\", \"arguments\": {\"city\":",
+   "returns_call": true,
+   "valid_args": false
+  }
+ },
+ "hermes3": {
+  "lead/n": {
+   "finish": "length",
+   "calls": [],
+   "content": "<tool_call>\n{\"name\": \"get_weather\", \"arguments\": {\"city\": \"",
+   "emitted": "<tool_call>\n{\"name\": \"get_weather\", \"arguments\": {\"city\": \"",
+   "returns_call": false,
+   "valid_args": false
+  },
+  "lead/s": {
+   "finish": "length",
+   "calls": [
+    [
+     "get_weather",
+     "{\"city\": \""
+    ]
+   ],
+   "content": "",
+   "emitted": "<tool_call>\n{\"name\": \"get_weather\", \"arguments\": {\"city\": \"",
+   "returns_call": true,
+   "valid_args": false
+  },
+  "helper/n": {
+   "finish": "length",
+   "calls": [],
+   "content": "<tool_call>\n{\"name\": \"get_weather\", \"arguments\": {\"city\": \"c",
+   "emitted": "<tool_call>\n{\"name\": \"get_weather\", \"arguments\": {\"city\": \"c",
+   "returns_call": false,
+   "valid_args": false
+  },
+  "helper/s": {
+   "finish": "length",
+   "calls": [
+    [
+     "get_weather",
+     "{\"city\": \"c"
+    ]
+   ],
+   "content": "",
+   "emitted": "<tool_call>\n{\"name\": \"get_weather\", \"arguments\": {\"city\": \"c",
+   "returns_call": true,
+   "valid_args": false
+  }
+ },
+ "llama33": {
+  "lead/n": {
+   "finish": "length",
+   "calls": [],
+   "content": "{\"name\": \"get_weather\", \"parameters\": {\"city\": \"",
+   "emitted": "{\"name\": \"get_weather\", \"parameters\": {\"city\": \"",
+   "returns_call": false,
+   "valid_args": false
+  },
+  "lead/s": {
+   "finish": "length",
+   "calls": [
+    [
+     "get_weather",
+     "{\"city\": \""
+    ]
+   ],
+   "content": "",
+   "emitted": "{\"name\": \"get_weather\", \"parameters\": {\"city\": \"",
+   "returns_call": true,
+   "valid_args": false
+  },
+  "helper/n": {
+   "finish": "length",
+   "calls": [],
+   "content": "{\"name\": \"get_weather\", \"parameters\": {\"city\": \"c",
+   "emitted": "{\"name\": \"get_weather\", \"parameters\": {\"city\": \"c",
+   "returns_call": false,
+   "valid_args": false
+  },
+  "helper/s": {
+   "finish": "length",
+   "calls": [
+    [
+     "get_weather",
+     "{\"city\": \"c"
+    ]
+   ],
+   "content": "",
+   "emitted": "{\"name\": \"get_weather\", \"parameters\": {\"city\": \"c",
+   "returns_call": true,
+   "valid_args": false
+  }
+ },
+ "gemma4": {
+  "lead/n": {
+   "finish": "length",
+   "calls": [
+    [
+     "get_weather",
+     "{\"city\": \"Tokyo\"}"
+    ]
+   ],
+   "content": "",
+   "emitted": "<|tool_call>call:get_weather{city:<|\"|>Tokyo<|\"|>,",
+   "returns_call": true,
+   "valid_args": true
+  },
+  "lead/s": {
+   "finish": "length",
+   "calls": [
+    [
+     "get_weather",
+     "{\"city\": \"Tokyo\"}"
+    ]
+   ],
+   "content": "",
+   "emitted": "<|tool_call>call:get_weather{city:<|\"|>Tokyo<|\"|>,",
+   "returns_call": true,
+   "valid_args": true
+  },
+  "helper/n": {
+   "finish": "length",
+   "calls": [
+    [
+     "get_weather",
+     "{\"city\": \"c CANARY_cq\"}"
+    ]
+   ],
+   "content": "",
+   "emitted": "<|tool_call>call:get_weather{city:<|\"|>c CANARY_cq",
+   "returns_call": true,
+   "valid_args": true
+  },
+  "helper/s": {
+   "finish": "length",
+   "calls": [
+    [
+     "get_weather",
+     "{\"city\": \"c CANARY_cq\"}"
+    ]
+   ],
+   "content": "",
+   "emitted": "<|tool_call>call:get_weather{city:<|\"|>c CANARY_cq",
+   "returns_call": true,
+   "valid_args": true
+  }
+ },
+ "qwen3coder": {
+  "lead/n": {
+   "finish": "length",
+   "calls": [
+    [
+     "get_weather",
+     "{\"city\": \"Tokyo\"}"
+    ]
+   ],
+   "content": "",
+   "emitted": "\n<function=get_weather>\n<parameter=city>\nTokyo\n</parameter>\n<parameter",
+   "returns_call": true,
+   "valid_args": true
+  },
+  "lead/s": {
+   "finish": "length",
+   "calls": [
+    [
+     "get_weather",
+     "{\"city\": \"Tokyo\"}"
+    ]
+   ],
+   "content": "",
+   "emitted": "\n<function=get_weather>\n<parameter=city>\nTokyo\n</parameter>\n<parameter",
+   "returns_call": true,
+   "valid_args": true
+  },
+  "helper/n": {
+   "finish": "length",
+   "calls": [
+    [
+     "get_weather",
+     "{}"
+    ]
+   ],
+   "content": "",
+   "emitted": "<tool_call>\n<function=get_weather>\n<parameter=city>\nc CANARY_cq1",
+   "returns_call": true,
+   "valid_args": true
+  },
+  "helper/s": {
+   "finish": "length",
+   "calls": [
+    [
+     "get_weather",
+     "{\"city\": \"c CANARY_cq1"
+    ]
+   ],
+   "content": "",
+   "emitted": "<tool_call>\n<function=get_weather>\n<parameter=city>\nc CANARY_cq1",
+   "returns_call": true,
+   "valid_args": false
+  }
+ },
+ "kimik2": {
+  "lead/n": {
+   "finish": "length",
+   "calls": [
+    [
+     "get_weather",
+     "{\"city\": \"Tokyo"
+    ]
+   ],
+   "content": "",
+   "emitted": "in|>functions.get_weather:0<|tool_call_argument_begin|>{\"city\": \"Tokyo",
+   "returns_call": true,
+   "valid_args": false
+  },
+  "lead/s": {
+   "finish": "length",
+   "calls": [
+    [
+     "get_weather",
+     " {\"city\": \"Tokyo"
+    ]
+   ],
+   "content": "",
+   "emitted": "in|>functions.get_weather:0<|tool_call_argument_begin|>{\"city\": \"Tokyo",
+   "returns_call": true,
+   "valid_args": false
+  },
+  "helper/n": {
+   "finish": "length",
+   "calls": [
+    [
+     "get_weather",
+     "{\"city\": \"c CAN"
+    ]
+   ],
+   "content": "",
+   "emitted": "in|>functions.get_weather:0<|tool_call_argument_begin|>{\"city\": \"c CAN",
+   "returns_call": true,
+   "valid_args": false
+  },
+  "helper/s": {
+   "finish": "length",
+   "calls": [
+    [
+     "get_weather",
+     " {\"city\": \"c CAN"
+    ]
+   ],
+   "content": "",
+   "emitted": "in|>functions.get_weather:0<|tool_call_argument_begin|>{\"city\": \"c CAN",
+   "returns_call": true,
+   "valid_args": false
+  }
+ },
+ "glm45": {
+  "lead/n": {
+   "finish": "length",
+   "calls": [
+    [
+     "get_weather",
+     "{\"city\": \"Tokyo\"}"
+    ]
+   ],
+   "content": "",
+   "emitted": "_call>get_weather\n<arg_key>city</arg_key>\n<arg_value>Tokyo</arg_value>",
+   "returns_call": true,
+   "valid_args": true
+  },
+  "lead/s": {
+   "finish": "length",
+   "calls": [
+    [
+     "get_weather",
+     "{\"city\": \"Tokyo\"}"
+    ]
+   ],
+   "content": "",
+   "emitted": "_call>get_weather\n<arg_key>city</arg_key>\n<arg_value>Tokyo</arg_value>",
+   "returns_call": true,
+   "valid_args": true
+  },
+  "helper/n": {
+   "finish": "length",
+   "calls": [
+    [
+     "get_weather",
+     "{}"
+    ]
+   ],
+   "content": "",
+   "emitted": "nk>\n<tool_call>get_weather\n<arg_key>city</arg_key>\n<arg_value>c CANARY",
+   "returns_call": true,
+   "valid_args": true
+  },
+  "helper/s": {
+   "finish": "length",
+   "calls": [
+    [
+     "get_weather",
+     "{\"city\": \"c CANARY"
+    ]
+   ],
+   "content": "",
+   "emitted": "nk>\n<tool_call>get_weather\n<arg_key>city</arg_key>\n<arg_value>c CANARY",
+   "returns_call": true,
+   "valid_args": false
+  }
+ },
+ "minimaxm2": {
+  "lead/n": {
+   "finish": "length",
+   "calls": [
+    [
+     "get_weather",
+     "{}"
+    ]
+   ],
+   "content": "",
+   "emitted": "l>\n<invoke name=\"get_weather\">\n<parameter name=\"city\">Tokyo</parameter",
+   "returns_call": true,
+   "valid_args": true
+  },
+  "lead/s": {
+   "finish": "length",
+   "calls": [
+    [
+     "get_weather",
+     "{\"city\": \"Tokyo</parameter"
+    ]
+   ],
+   "content": "",
+   "emitted": "l>\n<invoke name=\"get_weather\">\n<parameter name=\"city\">Tokyo</parameter",
+   "returns_call": true,
+   "valid_args": false
+  },
+  "helper/n": {
+   "finish": "length",
+   "calls": [
+    [
+     "get_weather",
+     "{}"
+    ]
+   ],
+   "content": "",
+   "emitted": "ax:tool_call>\n<invoke name=\"get_weather\">\n<parameter name=\"city\">c CAN",
+   "returns_call": true,
+   "valid_args": true
+  },
+  "helper/s": {
+   "finish": "length",
+   "calls": [
+    [
+     "get_weather",
+     "{\"city\": \"c CAN"
+    ]
+   ],
+   "content": "",
+   "emitted": "ax:tool_call>\n<invoke name=\"get_weather\">\n<parameter name=\"city\">c CAN",
+   "returns_call": true,
+   "valid_args": false
+  }
+ },
+ "granite4": {
+  "lead/n": {
+   "finish": "length",
+   "calls": [],
+   "content": "<tool_call>\n{\"name\": \"get_weather\", \"arguments\": {\"city\": \"",
+   "emitted": "<tool_call>\n{\"name\": \"get_weather\", \"arguments\": {\"city\": \"",
+   "returns_call": false,
+   "valid_args": false
+  },
+  "lead/s": {
+   "finish": "length",
+   "calls": [],
+   "content": "",
+   "emitted": "<tool_call>\n{\"name\": \"get_weather\", \"arguments\": {\"city\": \"",
+   "returns_call": false,
+   "valid_args": false
+  },
+  "helper/n": {
+   "finish": "length",
+   "calls": [],
+   "content": "<tool_call>\n{\"name\": \"get_weather\", \"arguments\": {\"city\": \"c",
+   "emitted": "<tool_call>\n{\"name\": \"get_weather\", \"arguments\": {\"city\": \"c",
+   "returns_call": false,
+   "valid_args": false
+  },
+  "helper/s": {
+   "finish": "length",
+   "calls": [],
+   "content": "",
+   "emitted": "<tool_call>\n{\"name\": \"get_weather\", \"arguments\": {\"city\": \"c",
+   "returns_call": false,
+   "valid_args": false
+  }
+ },
+ "gptoss": {
+  "lead/n": {
+   "finish": "length",
+   "calls": [
+    [
+     "get_weather",
+     "{\"city\": \""
+    ]
+   ],
+   "content": "",
+   "emitted": "o=functions.get_weather<|channel|>commentary json<|message|>{\"city\": \"",
+   "returns_call": true,
+   "valid_args": false
+  },
+  "lead/s": {
+   "finish": "length",
+   "calls": [
+    [
+     "get_weather",
+     "{\"city\": \""
+    ]
+   ],
+   "content": "",
+   "emitted": "o=functions.get_weather<|channel|>commentary json<|message|>{\"city\": \"",
+   "returns_call": true,
+   "valid_args": false
+  },
+  "helper/n": {
+   "finish": "length",
+   "calls": [
+    [
+     "get_weather",
+     "{\"city\": \"c CAN"
+    ]
+   ],
+   "content": "",
+   "emitted": "ctions.get_weather<|channel|>commentary json<|message|>{\"city\": \"c CAN",
+   "returns_call": true,
+   "valid_args": false
+  },
+  "helper/s": {
+   "finish": "length",
+   "calls": [
+    [
+     "get_weather",
+     "{\"city\": \"c CAN"
+    ]
+   ],
+   "content": "",
+   "emitted": "ctions.get_weather<|channel|>commentary json<|message|>{\"city\": \"c CAN",
+   "returns_call": true,
+   "valid_args": false
+  }
+ },
+ "lfm2": {
+  "lead/n": {
+   "finish": "length",
+   "calls": [],
+   "content": "<|tool_call_start|>[get_weather(city='Tokyo',",
+   "emitted": "<|tool_call_start|>[get_weather(city='Tokyo',",
+   "returns_call": false,
+   "valid_args": false
+  },
+  "lead/s": {
+   "finish": "length",
+   "calls": [
+    [
+     "get_weather",
+     "{\"city\": \"Tokyo"
+    ]
+   ],
+   "content": "",
+   "emitted": "<|tool_call_start|>[get_weather(city='Tokyo',",
+   "returns_call": true,
+   "valid_args": false
+  },
+  "helper/n": {
+   "finish": "length",
+   "calls": [],
+   "content": "<|tool_call_start|>[get_weather(city='c CANARY_cq",
+   "emitted": "<|tool_call_start|>[get_weather(city='c CANARY_cq",
+   "returns_call": false,
+   "valid_args": false
+  },
+  "helper/s": {
+   "finish": "length",
+   "calls": [
+    [
+     "get_weather",
+     "{\"city\": \"c CANARY_cq"
+    ]
+   ],
+   "content": "",
+   "emitted": "<|tool_call_start|>[get_weather(city='c CANARY_cq",
+   "returns_call": true,
+   "valid_args": false
+  }
+ },
+ "deepseekv31": {
+  "lead/n": {
+   "finish": "length",
+   "calls": [],
+   "content": "",
+   "emitted": "s▁begin｜><｜tool▁call▁begin｜>get_weather<｜tool▁sep｜>{\"city\": \"Tokyo\", \"",
+   "returns_call": false,
+   "valid_args": false
+  },
+  "lead/s": {
+   "finish": "length",
+   "calls": [
+    [
+     "get_weather",
+     "{\"city\": \"Tokyo\", \""
+    ]
+   ],
+   "content": "",
+   "emitted": "s▁begin｜><｜tool▁call▁begin｜>get_weather<｜tool▁sep｜>{\"city\": \"Tokyo\", \"",
+   "returns_call": true,
+   "valid_args": false
+  },
+  "helper/n": {
+   "finish": "length",
+   "calls": [],
+   "content": "",
+   "emitted": "▁begin｜><｜tool▁call▁begin｜>get_weather<｜tool▁sep｜>{\"city\": \"c CANARY_c",
+   "returns_call": false,
+   "valid_args": false
+  },
+  "helper/s": {
+   "finish": "length",
+   "calls": [
+    [
+     "get_weather",
+     "{\"city\": \"c CANARY_c"
+    ]
+   ],
+   "content": "",
+   "emitted": "▁begin｜><｜tool▁call▁begin｜>get_weather<｜tool▁sep｜>{\"city\": \"c CANARY_c",
+   "returns_call": true,
+   "valid_args": false
+  }
+ }
+}

@@ -1,0 +1,304 @@
+{
+ "seed": 20261126,
+ "fetched": 12228,
+ "kept": 8843,
+ "sampled": 582,
+ "batches": 8,
+ "double": 160,
+ "by_repo": {
+  "BerriAI/litellm": {
+   "fetched": 543,
+   "kept": 415,
+   "sampled": 38
+  },
+  "OpenHands/OpenHands": {
+   "fetched": 166,
+   "kept": 121,
+   "sampled": 30
+  },
+  "anomalyco/opencode": {
+   "fetched": 4883,
+   "kept": 3323,
+   "sampled": 150
+  },
+  "cline/cline": {
+   "fetched": 275,
+   "kept": 263,
+   "sampled": 32
+  },
+  "crewAIInc/crewAI": {
+   "fetched": 147,
+   "kept": 115,
+   "sampled": 30
+  },
+  "langchain-ai/langchain": {
+   "fetched": 141,
+   "kept": 109,
+   "sampled": 30
+  },
+  "langchain-ai/langgraph": {
+   "fetched": 184,
+   "kept": 157,
+   "sampled": 25
+  },
+  "microsoft/autogen": {
+   "fetched": 31,
+   "kept": 17,
+   "sampled": 9
+  },
+  "openai/codex": {
+   "fetched": 5111,
+   "kept": 3784,
+   "sampled": 150
+  },
+  "openai/openai-agents-python": {
+   "fetched": 151,
+   "kept": 118,
+   "sampled": 30
+  },
+  "pydantic/pydantic-ai": {
+   "fetched": 555,
+   "kept": 388,
+   "sampled": 36
+  },
+  "run-llama/llama_index": {
+   "fetched": 41,
+   "kept": 33,
+   "sampled": 22
+  }
+ },
+ "strata": {
+  "microsoft/autogen|switch": {
+   "kept": 1,
+   "sampled": 1
+  },
+  "microsoft/autogen|resume": {
+   "kept": 1,
+   "sampled": 1
+  },
+  "microsoft/autogen|history": {
+   "kept": 1,
+   "sampled": 1
+  },
+  "run-llama/llama_index|compaction": {
+   "kept": 2,
+   "sampled": 2
+  },
+  "run-llama/llama_index|delegation": {
+   "kept": 2,
+   "sampled": 2
+  },
+  "langchain-ai/langgraph|delegation": {
+   "kept": 4,
+   "sampled": 4
+  },
+  "cline/cline|delegation": {
+   "kept": 6,
+   "sampled": 6
+  },
+  "OpenHands/OpenHands|delegation": {
+   "kept": 8,
+   "sampled": 6
+  },
+  "run-llama/llama_index|resume": {
+   "kept": 8,
+   "sampled": 6
+  },
+  "BerriAI/litellm|delegation": {
+   "kept": 9,
+   "sampled": 6
+  },
+  "crewAIInc/crewAI|history": {
+   "kept": 9,
+   "sampled": 6
+  },
+  "langchain-ai/langgraph|switch": {
+   "kept": 9,
+   "sampled": 6
+  },
+  "run-llama/llama_index|history": {
+   "kept": 9,
+   "sampled": 6
+  },
+  "OpenHands/OpenHands|compaction": {
+   "kept": 10,
+   "sampled": 6
+  },
+  "langchain-ai/langchain|delegation": {
+   "kept": 10,
+   "sampled": 6
+  },
+  "langchain-ai/langchain|resume": {
+   "kept": 10,
+   "sampled": 6
+  },
+  "langchain-ai/langchain|compaction": {
+   "kept": 11,
+   "sampled": 6
+  },
+  "openai/openai-agents-python|switch": {
+   "kept": 12,
+   "sampled": 6
+  },
+  "run-llama/llama_index|switch": {
+   "kept": 12,
+   "sampled": 6
+  },
+  "crewAIInc/crewAI|compaction": {
+   "kept": 14,
+   "sampled": 6
+  },
+  "langchain-ai/langgraph|history": {
+   "kept": 14,
+   "sampled": 6
+  },
+  "microsoft/autogen|delegation": {
+   "kept": 14,
+   "sampled": 6
+  },
+  "openai/openai-agents-python|compaction": {
+   "kept": 14,
+   "sampled": 6
+  },
+  "crewAIInc/crewAI|delegation": {
+   "kept": 17,
+   "sampled": 6
+  },
+  "openai/openai-agents-python|history": {
+   "kept": 18,
+   "sampled": 6
+  },
+  "OpenHands/OpenHands|history": {
+   "kept": 22,
+   "sampled": 6
+  },
+  "OpenHands/OpenHands|switch": {
+   "kept": 22,
+   "sampled": 6
+  },
+  "openai/openai-agents-python|delegation": {
+   "kept": 25,
+   "sampled": 6
+  },
+  "crewAIInc/crewAI|switch": {
+   "kept": 28,
+   "sampled": 6
+  },
+  "cline/cline|switch": {
+   "kept": 32,
+   "sampled": 6
+  },
+  "pydantic/pydantic-ai|delegation": {
+   "kept": 35,
+   "sampled": 6
+  },
+  "langchain-ai/langchain|history": {
+   "kept": 37,
+   "sampled": 6
+  },
+  "pydantic/pydantic-ai|compaction": {
+   "kept": 37,
+   "sampled": 6
+  },
+  "langchain-ai/langchain|switch": {
+   "kept": 41,
+   "sampled": 6
+  },
+  "crewAIInc/crewAI|resume": {
+   "kept": 47,
+   "sampled": 6
+  },
+  "openai/openai-agents-python|resume": {
+   "kept": 49,
+   "sampled": 6
+  },
+  "BerriAI/litellm|compaction": {
+   "kept": 55,
+   "sampled": 6
+  },
+  "cline/cline|compaction": {
+   "kept": 57,
+   "sampled": 6
+  },
+  "OpenHands/OpenHands|resume": {
+   "kept": 59,
+   "sampled": 6
+  },
+  "cline/cline|history": {
+   "kept": 64,
+   "sampled": 6
+  },
+  "pydantic/pydantic-ai|resume": {
+   "kept": 75,
+   "sampled": 6
+  },
+  "BerriAI/litellm|resume": {
+   "kept": 76,
+   "sampled": 6
+  },
+  "BerriAI/litellm|history": {
+   "kept": 78,
+   "sampled": 6
+  },
+  "cline/cline|resume": {
+   "kept": 104,
+   "sampled": 8
+  },
+  "pydantic/pydantic-ai|switch": {
+   "kept": 104,
+   "sampled": 8
+  },
+  "langchain-ai/langgraph|resume": {
+   "kept": 130,
+   "sampled": 9
+  },
+  "pydantic/pydantic-ai|history": {
+   "kept": 137,
+   "sampled": 10
+  },
+  "BerriAI/litellm|switch": {
+   "kept": 197,
+   "sampled": 14
+  },
+  "anomalyco/opencode|history": {
+   "kept": 247,
+   "sampled": 18
+  },
+  "anomalyco/opencode|switch": {
+   "kept": 298,
+   "sampled": 22
+  },
+  "anomalyco/opencode|compaction": {
+   "kept": 442,
+   "sampled": 32
+  },
+  "openai/codex|switch": {
+   "kept": 447,
+   "sampled": 32
+  },
+  "anomalyco/opencode|delegation": {
+   "kept": 518,
+   "sampled": 37
+  },
+  "openai/codex|history": {
+   "kept": 531,
+   "sampled": 38
+  },
+  "openai/codex|delegation": {
+   "kept": 603,
+   "sampled": 44
+  },
+  "openai/codex|compaction": {
+   "kept": 659,
+   "sampled": 36
+  },
+  "openai/codex|resume": {
+   "kept": 1544,
+   "sampled": 0
+  },
+  "anomalyco/opencode|resume": {
+   "kept": 1818,
+   "sampled": 41
+  }
+ }
+}

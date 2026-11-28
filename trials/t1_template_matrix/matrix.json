@@ -1,0 +1,3746 @@
+{
+ "HuggingFaceTB/SmolLM2-135M-Instruct|00_baseline": [
+  "DROP",
+  "a1,tooldesc"
+ ],
+ "HuggingFaceTB/SmolLM2-135M-Instruct|01_text_plus_toolcall": [
+  "DROP",
+  "a1,tooldesc"
+ ],
+ "HuggingFaceTB/SmolLM2-135M-Instruct|02_parallel_calls": [
+  "DROP",
+  "a1,a2,tooldesc"
+ ],
+ "HuggingFaceTB/SmolLM2-135M-Instruct|03_reasoning_content": [
+  "DROP",
+  "a1,r1,tooldesc"
+ ],
+ "HuggingFaceTB/SmolLM2-135M-Instruct|04_reasoning_field": [
+  "DROP",
+  "a1,r1,tooldesc"
+ ],
+ "HuggingFaceTB/SmolLM2-135M-Instruct|05_content_none": [
+  "REJECT",
+  "TypeError: can only concatenate str (not \"NoneType\") to str"
+ ],
+ "HuggingFaceTB/SmolLM2-135M-Instruct|06_args_json_string": [
+  "DROP",
+  "a1,tooldesc"
+ ],
+ "HuggingFaceTB/SmolLM2-135M-Instruct|07_tool_content_parts": [
+  "REJECT",
+  "TypeError: can only concatenate str (not \"list\") to str"
+ ],
+ "HuggingFaceTB/SmolLM2-135M-Instruct|10_system_mid": [
+  "DROP",
+  "tooldesc"
+ ],
+ "HuggingFaceTB/SmolLM2-135M-Instruct|11_two_system": [
+  "DROP",
+  "tooldesc"
+ ],
+ "HuggingFaceTB/SmolLM2-135M-Instruct|12_developer_role": [
+  "DROP",
+  "tooldesc"
+ ],
+ "HuggingFaceTB/SmolLM2-135M-Instruct|13_consecutive_user": [
+  "DROP",
+  "tooldesc"
+ ],
+ "HuggingFaceTB/SmolLM2-135M-Instruct|14_consecutive_assistant": [
+  "DROP",
+  "tooldesc"
+ ],
+ "HuggingFaceTB/SmolLM2-135M-Instruct|15_orphan_tool_result": [
+  "DROP",
+  "tooldesc"
+ ],
+ "HuggingFaceTB/SmolLM2-135M-Instruct|16_dangling_tool_call": [
+  "DROP",
+  "a1,tooldesc"
+ ],
+ "HuggingFaceTB/SmolLM2-135M-Instruct|17_starts_with_assistant": [
+  "DROP",
+  "tooldesc"
+ ],
+ "HuggingFaceTB/SmolLM2-135M-Instruct|18_starts_with_tool": [
+  "DROP",
+  "tooldesc"
+ ],
+ "HuggingFaceTB/SmolLM2-135M-Instruct|19_no_user_at_all": [
+  "DROP",
+  "tooldesc"
+ ],
+ "HuggingFaceTB/SmolLM2-135M-Instruct|20_tool_then_user": [
+  "DROP",
+  "a1,tooldesc"
+ ],
+ "HuggingFaceTB/SmolLM2-135M-Instruct|21_ends_with_assistant": [
+  "DROP",
+  "tooldesc"
+ ],
+ "HuggingFaceTB/SmolLM2-135M-Instruct|22_partial_parallel": [
+  "DROP",
+  "a1,a2,tooldesc"
+ ],
+ "HuggingFaceTB/SmolLM2-135M-Instruct|23_reordered_results": [
+  "DROP",
+  "a1,a2,tooldesc"
+ ],
+ "HuggingFaceTB/SmolLM2-135M-Instruct|24_long_tool_id": [
+  "DROP",
+  "a1,tooldesc"
+ ],
+ "HuggingFaceTB/SmolLM2-135M-Instruct|25_empty_assistant": [
+  "DROP",
+  "tooldesc"
+ ],
+ "LiquidAI/LFM2-1.2B|00_baseline": [
+  "OK",
+  ""
+ ],
+ "LiquidAI/LFM2-1.2B|01_text_plus_toolcall": [
+  "OK",
+  ""
+ ],
+ "LiquidAI/LFM2-1.2B|02_parallel_calls": [
+  "OK",
+  ""
+ ],
+ "LiquidAI/LFM2-1.2B|03_reasoning_content": [
+  "DROP",
+  "r1"
+ ],
+ "LiquidAI/LFM2-1.2B|04_reasoning_field": [
+  "DROP",
+  "r1"
+ ],
+ "LiquidAI/LFM2-1.2B|05_content_none": [
+  "OK",
+  ""
+ ],
+ "LiquidAI/LFM2-1.2B|06_args_json_string": [
+  "REJECT",
+  "TemplateError: Tool call arguments must be a mapping, got a JSON-encoded string: parse arguments with json.loads() before app"
+ ],
+ "LiquidAI/LFM2-1.2B|07_tool_content_parts": [
+  "OK",
+  ""
+ ],
+ "LiquidAI/LFM2-1.2B|10_system_mid": [
+  "OK",
+  ""
+ ],
+ "LiquidAI/LFM2-1.2B|11_two_system": [
+  "OK",
+  ""
+ ],
+ "LiquidAI/LFM2-1.2B|12_developer_role": [
+  "OK",
+  ""
+ ],
+ "LiquidAI/LFM2-1.2B|13_consecutive_user": [
+  "OK",
+  ""
+ ],
+ "LiquidAI/LFM2-1.2B|14_consecutive_assistant": [
+  "OK",
+  ""
+ ],
+ "LiquidAI/LFM2-1.2B|15_orphan_tool_result": [
+  "OK",
+  ""
+ ],
+ "LiquidAI/LFM2-1.2B|16_dangling_tool_call": [
+  "OK",
+  ""
+ ],
+ "LiquidAI/LFM2-1.2B|17_starts_with_assistant": [
+  "OK",
+  ""
+ ],
+ "LiquidAI/LFM2-1.2B|18_starts_with_tool": [
+  "OK",
+  ""
+ ],
+ "LiquidAI/LFM2-1.2B|19_no_user_at_all": [
+  "OK",
+  ""
+ ],
+ "LiquidAI/LFM2-1.2B|20_tool_then_user": [
+  "OK",
+  ""
+ ],
+ "LiquidAI/LFM2-1.2B|21_ends_with_assistant": [
+  "OK",
+  ""
+ ],
+ "LiquidAI/LFM2-1.2B|22_partial_parallel": [
+  "OK",
+  ""
+ ],
+ "LiquidAI/LFM2-1.2B|23_reordered_results": [
+  "OK",
+  ""
+ ],
+ "LiquidAI/LFM2-1.2B|24_long_tool_id": [
+  "OK",
+  ""
+ ],
+ "LiquidAI/LFM2-1.2B|25_empty_assistant": [
+  "OK",
+  ""
+ ],
+ "LiquidAI/LFM3-1.7B|00_baseline": [
+  "OK",
+  ""
+ ],
+ "LiquidAI/LFM3-1.7B|01_text_plus_toolcall": [
+  "OK",
+  ""
+ ],
+ "LiquidAI/LFM3-1.7B|02_parallel_calls": [
+  "OK",
+  ""
+ ],
+ "LiquidAI/LFM3-1.7B|03_reasoning_content": [
+  "OK",
+  ""
+ ],
+ "LiquidAI/LFM3-1.7B|04_reasoning_field": [
+  "OK",
+  ""
+ ],
+ "LiquidAI/LFM3-1.7B|05_content_none": [
+  "OK",
+  ""
+ ],
+ "LiquidAI/LFM3-1.7B|06_args_json_string": [
+  "REJECT",
+  "TemplateError: Tool call arguments must be a mapping, got a JSON-encoded string: parse arguments with json.loads() before app"
+ ],
+ "LiquidAI/LFM3-1.7B|07_tool_content_parts": [
+  "OK",
+  ""
+ ],
+ "LiquidAI/LFM3-1.7B|10_system_mid": [
+  "OK",
+  ""
+ ],
+ "LiquidAI/LFM3-1.7B|11_two_system": [
+  "OK",
+  ""
+ ],
+ "LiquidAI/LFM3-1.7B|12_developer_role": [
+  "OK",
+  ""
+ ],
+ "LiquidAI/LFM3-1.7B|13_consecutive_user": [
+  "OK",
+  ""
+ ],
+ "LiquidAI/LFM3-1.7B|14_consecutive_assistant": [
+  "OK",
+  ""
+ ],
+ "LiquidAI/LFM3-1.7B|15_orphan_tool_result": [
+  "OK",
+  ""
+ ],
+ "LiquidAI/LFM3-1.7B|16_dangling_tool_call": [
+  "OK",
+  ""
+ ],
+ "LiquidAI/LFM3-1.7B|17_starts_with_assistant": [
+  "OK",
+  ""
+ ],
+ "LiquidAI/LFM3-1.7B|18_starts_with_tool": [
+  "OK",
+  ""
+ ],
+ "LiquidAI/LFM3-1.7B|19_no_user_at_all": [
+  "OK",
+  ""
+ ],
+ "LiquidAI/LFM3-1.7B|20_tool_then_user": [
+  "OK",
+  ""
+ ],
+ "LiquidAI/LFM3-1.7B|21_ends_with_assistant": [
+  "OK",
+  ""
+ ],
+ "LiquidAI/LFM3-1.7B|22_partial_parallel": [
+  "OK",
+  ""
+ ],
+ "LiquidAI/LFM3-1.7B|23_reordered_results": [
+  "OK",
+  ""
+ ],
+ "LiquidAI/LFM3-1.7B|24_long_tool_id": [
+  "OK",
+  ""
+ ],
+ "LiquidAI/LFM3-1.7B|25_empty_assistant": [
+  "OK",
+  ""
+ ],
+ "MiniMaxAI/MiniMax-M2|00_baseline": [
+  "OK",
+  ""
+ ],
+ "MiniMaxAI/MiniMax-M2|01_text_plus_toolcall": [
+  "OK",
+  ""
+ ],
+ "MiniMaxAI/MiniMax-M2|02_parallel_calls": [
+  "OK",
+  ""
+ ],
+ "MiniMaxAI/MiniMax-M2|03_reasoning_content": [
+  "OK",
+  ""
+ ],
+ "MiniMaxAI/MiniMax-M2|04_reasoning_field": [
+  "DROP",
+  "r1"
+ ],
+ "MiniMaxAI/MiniMax-M2|05_content_none": [
+  "OK",
+  ""
+ ],
+ "MiniMaxAI/MiniMax-M2|06_args_json_string": [
+  "REJECT",
+  "UndefinedError: 'str object' has no attribute 'items'"
+ ],
+ "MiniMaxAI/MiniMax-M2|07_tool_content_parts": [
+  "OK",
+  ""
+ ],
+ "MiniMaxAI/MiniMax-M2|10_system_mid": [
+  "DROP",
+  "sys2"
+ ],
+ "MiniMaxAI/MiniMax-M2|11_two_system": [
+  "DROP",
+  "sys2"
+ ],
+ "MiniMaxAI/MiniMax-M2|12_developer_role": [
+  "DROP",
+  "dev"
+ ],
+ "MiniMaxAI/MiniMax-M2|13_consecutive_user": [
+  "OK",
+  ""
+ ],
+ "MiniMaxAI/MiniMax-M2|14_consecutive_assistant": [
+  "OK",
+  ""
+ ],
+ "MiniMaxAI/MiniMax-M2|15_orphan_tool_result": [
+  "REJECT",
+  "TemplateError: Message has tool role, but there was no previous assistant message with a tool call!"
+ ],
+ "MiniMaxAI/MiniMax-M2|16_dangling_tool_call": [
+  "OK",
+  ""
+ ],
+ "MiniMaxAI/MiniMax-M2|17_starts_with_assistant": [
+  "OK",
+  ""
+ ],
+ "MiniMaxAI/MiniMax-M2|18_starts_with_tool": [
+  "REJECT",
+  "TemplateError: Message has tool role, but there was no previous assistant message with a tool call!"
+ ],
+ "MiniMaxAI/MiniMax-M2|19_no_user_at_all": [
+  "OK",
+  ""
+ ],
+ "MiniMaxAI/MiniMax-M2|20_tool_then_user": [
+  "OK",
+  ""
+ ],
+ "MiniMaxAI/MiniMax-M2|21_ends_with_assistant": [
+  "OK",
+  ""
+ ],
+ "MiniMaxAI/MiniMax-M2|22_partial_parallel": [
+  "OK",
+  ""
+ ],
+ "MiniMaxAI/MiniMax-M2|23_reordered_results": [
+  "OK",
+  ""
+ ],
+ "MiniMaxAI/MiniMax-M2|24_long_tool_id": [
+  "OK",
+  ""
+ ],
+ "MiniMaxAI/MiniMax-M2|25_empty_assistant": [
+  "OK",
+  ""
+ ],
+ "MiniMaxAI/MiniMax-M2.5|00_baseline": [
+  "OK",
+  ""
+ ],
+ "MiniMaxAI/MiniMax-M2.5|01_text_plus_toolcall": [
+  "OK",
+  ""
+ ],
+ "MiniMaxAI/MiniMax-M2.5|02_parallel_calls": [
+  "OK",
+  ""
+ ],
+ "MiniMaxAI/MiniMax-M2.5|03_reasoning_content": [
+  "OK",
+  ""
+ ],
+ "MiniMaxAI/MiniMax-M2.5|04_reasoning_field": [
+  "DROP",
+  "r1"
+ ],
+ "MiniMaxAI/MiniMax-M2.5|05_content_none": [
+  "OK",
+  ""
+ ],
+ "MiniMaxAI/MiniMax-M2.5|06_args_json_string": [
+  "REJECT",
+  "UndefinedError: 'str object' has no attribute 'items'"
+ ],
+ "MiniMaxAI/MiniMax-M2.5|07_tool_content_parts": [
+  "OK",
+  ""
+ ],
+ "MiniMaxAI/MiniMax-M2.5|10_system_mid": [
+  "DROP",
+  "sys2"
+ ],
+ "MiniMaxAI/MiniMax-M2.5|11_two_system": [
+  "DROP",
+  "sys2"
+ ],
+ "MiniMaxAI/MiniMax-M2.5|12_developer_role": [
+  "DROP",
+  "dev"
+ ],
+ "MiniMaxAI/MiniMax-M2.5|13_consecutive_user": [
+  "OK",
+  ""
+ ],
+ "MiniMaxAI/MiniMax-M2.5|14_consecutive_assistant": [
+  "OK",
+  ""
+ ],
+ "MiniMaxAI/MiniMax-M2.5|15_orphan_tool_result": [
+  "REJECT",
+  "TemplateError: Message has tool role, but there was no previous assistant message with a tool call!"
+ ],
+ "MiniMaxAI/MiniMax-M2.5|16_dangling_tool_call": [
+  "OK",
+  ""
+ ],
+ "MiniMaxAI/MiniMax-M2.5|17_starts_with_assistant": [
+  "OK",
+  ""
+ ],
+ "MiniMaxAI/MiniMax-M2.5|18_starts_with_tool": [
+  "REJECT",
+  "TemplateError: Message has tool role, but there was no previous assistant message with a tool call!"
+ ],
+ "MiniMaxAI/MiniMax-M2.5|19_no_user_at_all": [
+  "OK",
+  ""
+ ],
+ "MiniMaxAI/MiniMax-M2.5|20_tool_then_user": [
+  "OK",
+  ""
+ ],
+ "MiniMaxAI/MiniMax-M2.5|21_ends_with_assistant": [
+  "OK",
+  ""
+ ],
+ "MiniMaxAI/MiniMax-M2.5|22_partial_parallel": [
+  "OK",
+  ""
+ ],
+ "MiniMaxAI/MiniMax-M2.5|23_reordered_results": [
+  "OK",
+  ""
+ ],
+ "MiniMaxAI/MiniMax-M2.5|24_long_tool_id": [
+  "OK",
+  ""
+ ],
+ "MiniMaxAI/MiniMax-M2.5|25_empty_assistant": [
+  "OK",
+  ""
+ ],
+ "NousResearch/Arete-27B|00_baseline": [
+  "OK",
+  ""
+ ],
+ "NousResearch/Arete-27B|01_text_plus_toolcall": [
+  "OK",
+  ""
+ ],
+ "NousResearch/Arete-27B|02_parallel_calls": [
+  "OK",
+  ""
+ ],
+ "NousResearch/Arete-27B|03_reasoning_content": [
+  "OK",
+  ""
+ ],
+ "NousResearch/Arete-27B|04_reasoning_field": [
+  "DROP",
+  "r1"
+ ],
+ "NousResearch/Arete-27B|05_content_none": [
+  "OK",
+  ""
+ ],
+ "NousResearch/Arete-27B|06_args_json_string": [
+  "REJECT",
+  "TypeError: Can only get item pairs from a mapping."
+ ],
+ "NousResearch/Arete-27B|07_tool_content_parts": [
+  "OK",
+  ""
+ ],
+ "NousResearch/Arete-27B|10_system_mid": [
+  "REJECT",
+  "TemplateError: System message must be at the beginning."
+ ],
+ "NousResearch/Arete-27B|11_two_system": [
+  "REJECT",
+  "TemplateError: System message must be at the beginning."
+ ],
+ "NousResearch/Arete-27B|12_developer_role": [
+  "REJECT",
+  "TemplateError: Unexpected message role."
+ ],
+ "NousResearch/Arete-27B|13_consecutive_user": [
+  "OK",
+  ""
+ ],
+ "NousResearch/Arete-27B|14_consecutive_assistant": [
+  "OK",
+  ""
+ ],
+ "NousResearch/Arete-27B|15_orphan_tool_result": [
+  "OK",
+  ""
+ ],
+ "NousResearch/Arete-27B|16_dangling_tool_call": [
+  "OK",
+  ""
+ ],
+ "NousResearch/Arete-27B|17_starts_with_assistant": [
+  "OK",
+  ""
+ ],
+ "NousResearch/Arete-27B|18_starts_with_tool": [
+  "OK",
+  ""
+ ],
+ "NousResearch/Arete-27B|19_no_user_at_all": [
+  "REJECT",
+  "TemplateError: No user query found in messages."
+ ],
+ "NousResearch/Arete-27B|20_tool_then_user": [
+  "OK",
+  ""
+ ],
+ "NousResearch/Arete-27B|21_ends_with_assistant": [
+  "OK",
+  ""
+ ],
+ "NousResearch/Arete-27B|22_partial_parallel": [
+  "OK",
+  ""
+ ],
+ "NousResearch/Arete-27B|23_reordered_results": [
+  "OK",
+  ""
+ ],
+ "NousResearch/Arete-27B|24_long_tool_id": [
+  "OK",
+  ""
+ ],
+ "NousResearch/Arete-27B|25_empty_assistant": [
+  "OK",
+  ""
+ ],
+ "NousResearch/Hermes-3-Llama-3.1-8B|00_baseline": [
+  "OK",
+  ""
+ ],
+ "NousResearch/Hermes-3-Llama-3.1-8B|01_text_plus_toolcall": [
+  "DROP",
+  "pre"
+ ],
+ "NousResearch/Hermes-3-Llama-3.1-8B|02_parallel_calls": [
+  "OK",
+  ""
+ ],
+ "NousResearch/Hermes-3-Llama-3.1-8B|03_reasoning_content": [
+  "DROP",
+  "r1"
+ ],
+ "NousResearch/Hermes-3-Llama-3.1-8B|04_reasoning_field": [
+  "DROP",
+  "r1"
+ ],
+ "NousResearch/Hermes-3-Llama-3.1-8B|05_content_none": [
+  "OK",
+  ""
+ ],
+ "NousResearch/Hermes-3-Llama-3.1-8B|06_args_json_string": [
+  "OK",
+  ""
+ ],
+ "NousResearch/Hermes-3-Llama-3.1-8B|07_tool_content_parts": [
+  "OK",
+  ""
+ ],
+ "NousResearch/Hermes-3-Llama-3.1-8B|10_system_mid": [
+  "OK",
+  ""
+ ],
+ "NousResearch/Hermes-3-Llama-3.1-8B|11_two_system": [
+  "OK",
+  ""
+ ],
+ "NousResearch/Hermes-3-Llama-3.1-8B|12_developer_role": [
+  "DROP",
+  "dev"
+ ],
+ "NousResearch/Hermes-3-Llama-3.1-8B|13_consecutive_user": [
+  "OK",
+  ""
+ ],
+ "NousResearch/Hermes-3-Llama-3.1-8B|14_consecutive_assistant": [
+  "OK",
+  ""
+ ],
+ "NousResearch/Hermes-3-Llama-3.1-8B|15_orphan_tool_result": [
+  "OK",
+  ""
+ ],
+ "NousResearch/Hermes-3-Llama-3.1-8B|16_dangling_tool_call": [
+  "OK",
+  ""
+ ],
+ "NousResearch/Hermes-3-Llama-3.1-8B|17_starts_with_assistant": [
+  "OK",
+  ""
+ ],
+ "NousResearch/Hermes-3-Llama-3.1-8B|18_starts_with_tool": [
+  "OK",
+  ""
+ ],
+ "NousResearch/Hermes-3-Llama-3.1-8B|19_no_user_at_all": [
+  "OK",
+  ""
+ ],
+ "NousResearch/Hermes-3-Llama-3.1-8B|20_tool_then_user": [
+  "OK",
+  ""
+ ],
+ "NousResearch/Hermes-3-Llama-3.1-8B|21_ends_with_assistant": [
+  "OK",
+  ""
+ ],
+ "NousResearch/Hermes-3-Llama-3.1-8B|22_partial_parallel": [
+  "OK",
+  ""
+ ],
+ "NousResearch/Hermes-3-Llama-3.1-8B|23_reordered_results": [
+  "OK",
+  ""
+ ],
+ "NousResearch/Hermes-3-Llama-3.1-8B|24_long_tool_id": [
+  "OK",
+  ""
+ ],
+ "NousResearch/Hermes-3-Llama-3.1-8B|25_empty_assistant": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen2.5-7B-Instruct|00_baseline": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen2.5-7B-Instruct|01_text_plus_toolcall": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen2.5-7B-Instruct|02_parallel_calls": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen2.5-7B-Instruct|03_reasoning_content": [
+  "DROP",
+  "r1"
+ ],
+ "Qwen/Qwen2.5-7B-Instruct|04_reasoning_field": [
+  "DROP",
+  "r1"
+ ],
+ "Qwen/Qwen2.5-7B-Instruct|05_content_none": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen2.5-7B-Instruct|06_args_json_string": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen2.5-7B-Instruct|07_tool_content_parts": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen2.5-7B-Instruct|10_system_mid": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen2.5-7B-Instruct|11_two_system": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen2.5-7B-Instruct|12_developer_role": [
+  "DROP",
+  "dev"
+ ],
+ "Qwen/Qwen2.5-7B-Instruct|13_consecutive_user": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen2.5-7B-Instruct|14_consecutive_assistant": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen2.5-7B-Instruct|15_orphan_tool_result": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen2.5-7B-Instruct|16_dangling_tool_call": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen2.5-7B-Instruct|17_starts_with_assistant": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen2.5-7B-Instruct|18_starts_with_tool": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen2.5-7B-Instruct|19_no_user_at_all": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen2.5-7B-Instruct|20_tool_then_user": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen2.5-7B-Instruct|21_ends_with_assistant": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen2.5-7B-Instruct|22_partial_parallel": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen2.5-7B-Instruct|23_reordered_results": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen2.5-7B-Instruct|24_long_tool_id": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen2.5-7B-Instruct|25_empty_assistant": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3-8B|00_baseline": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3-8B|01_text_plus_toolcall": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3-8B|02_parallel_calls": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3-8B|03_reasoning_content": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3-8B|04_reasoning_field": [
+  "DROP",
+  "r1"
+ ],
+ "Qwen/Qwen3-8B|05_content_none": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3-8B|06_args_json_string": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3-8B|07_tool_content_parts": [
+  "DROP",
+  "t1"
+ ],
+ "Qwen/Qwen3-8B|10_system_mid": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3-8B|11_two_system": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3-8B|12_developer_role": [
+  "DROP",
+  "dev"
+ ],
+ "Qwen/Qwen3-8B|13_consecutive_user": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3-8B|14_consecutive_assistant": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3-8B|15_orphan_tool_result": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3-8B|16_dangling_tool_call": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3-8B|17_starts_with_assistant": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3-8B|18_starts_with_tool": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3-8B|19_no_user_at_all": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3-8B|20_tool_then_user": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3-8B|21_ends_with_assistant": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3-8B|22_partial_parallel": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3-8B|23_reordered_results": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3-8B|24_long_tool_id": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3-8B|25_empty_assistant": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3-Coder-30B-A3B-Instruct|00_baseline": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3-Coder-30B-A3B-Instruct|01_text_plus_toolcall": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3-Coder-30B-A3B-Instruct|02_parallel_calls": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3-Coder-30B-A3B-Instruct|03_reasoning_content": [
+  "DROP",
+  "r1"
+ ],
+ "Qwen/Qwen3-Coder-30B-A3B-Instruct|04_reasoning_field": [
+  "DROP",
+  "r1"
+ ],
+ "Qwen/Qwen3-Coder-30B-A3B-Instruct|05_content_none": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3-Coder-30B-A3B-Instruct|06_args_json_string": [
+  "REJECT",
+  "TypeError: Can only get item pairs from a mapping."
+ ],
+ "Qwen/Qwen3-Coder-30B-A3B-Instruct|07_tool_content_parts": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3-Coder-30B-A3B-Instruct|10_system_mid": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3-Coder-30B-A3B-Instruct|11_two_system": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3-Coder-30B-A3B-Instruct|12_developer_role": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3-Coder-30B-A3B-Instruct|13_consecutive_user": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3-Coder-30B-A3B-Instruct|14_consecutive_assistant": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3-Coder-30B-A3B-Instruct|15_orphan_tool_result": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3-Coder-30B-A3B-Instruct|16_dangling_tool_call": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3-Coder-30B-A3B-Instruct|17_starts_with_assistant": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3-Coder-30B-A3B-Instruct|18_starts_with_tool": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3-Coder-30B-A3B-Instruct|19_no_user_at_all": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3-Coder-30B-A3B-Instruct|20_tool_then_user": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3-Coder-30B-A3B-Instruct|21_ends_with_assistant": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3-Coder-30B-A3B-Instruct|22_partial_parallel": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3-Coder-30B-A3B-Instruct|23_reordered_results": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3-Coder-30B-A3B-Instruct|24_long_tool_id": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3-Coder-30B-A3B-Instruct|25_empty_assistant": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3.5-9B|00_baseline": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3.5-9B|01_text_plus_toolcall": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3.5-9B|02_parallel_calls": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3.5-9B|03_reasoning_content": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3.5-9B|04_reasoning_field": [
+  "DROP",
+  "r1"
+ ],
+ "Qwen/Qwen3.5-9B|05_content_none": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3.5-9B|06_args_json_string": [
+  "REJECT",
+  "TypeError: Can only get item pairs from a mapping."
+ ],
+ "Qwen/Qwen3.5-9B|07_tool_content_parts": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3.5-9B|10_system_mid": [
+  "REJECT",
+  "TemplateError: System message must be at the beginning."
+ ],
+ "Qwen/Qwen3.5-9B|11_two_system": [
+  "REJECT",
+  "TemplateError: System message must be at the beginning."
+ ],
+ "Qwen/Qwen3.5-9B|12_developer_role": [
+  "REJECT",
+  "TemplateError: Unexpected message role."
+ ],
+ "Qwen/Qwen3.5-9B|13_consecutive_user": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3.5-9B|14_consecutive_assistant": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3.5-9B|15_orphan_tool_result": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3.5-9B|16_dangling_tool_call": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3.5-9B|17_starts_with_assistant": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3.5-9B|18_starts_with_tool": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3.5-9B|19_no_user_at_all": [
+  "REJECT",
+  "TemplateError: No user query found in messages."
+ ],
+ "Qwen/Qwen3.5-9B|20_tool_then_user": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3.5-9B|21_ends_with_assistant": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3.5-9B|22_partial_parallel": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3.5-9B|23_reordered_results": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3.5-9B|24_long_tool_id": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3.5-9B|25_empty_assistant": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3.6-35B-A3B|00_baseline": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3.6-35B-A3B|01_text_plus_toolcall": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3.6-35B-A3B|02_parallel_calls": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3.6-35B-A3B|03_reasoning_content": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3.6-35B-A3B|04_reasoning_field": [
+  "DROP",
+  "r1"
+ ],
+ "Qwen/Qwen3.6-35B-A3B|05_content_none": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3.6-35B-A3B|06_args_json_string": [
+  "REJECT",
+  "TypeError: Can only get item pairs from a mapping."
+ ],
+ "Qwen/Qwen3.6-35B-A3B|07_tool_content_parts": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3.6-35B-A3B|10_system_mid": [
+  "REJECT",
+  "TemplateError: System message must be at the beginning."
+ ],
+ "Qwen/Qwen3.6-35B-A3B|11_two_system": [
+  "REJECT",
+  "TemplateError: System message must be at the beginning."
+ ],
+ "Qwen/Qwen3.6-35B-A3B|12_developer_role": [
+  "REJECT",
+  "TemplateError: Unexpected message role."
+ ],
+ "Qwen/Qwen3.6-35B-A3B|13_consecutive_user": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3.6-35B-A3B|14_consecutive_assistant": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3.6-35B-A3B|15_orphan_tool_result": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3.6-35B-A3B|16_dangling_tool_call": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3.6-35B-A3B|17_starts_with_assistant": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3.6-35B-A3B|18_starts_with_tool": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3.6-35B-A3B|19_no_user_at_all": [
+  "REJECT",
+  "TemplateError: No user query found in messages."
+ ],
+ "Qwen/Qwen3.6-35B-A3B|20_tool_then_user": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3.6-35B-A3B|21_ends_with_assistant": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3.6-35B-A3B|22_partial_parallel": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3.6-35B-A3B|23_reordered_results": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3.6-35B-A3B|24_long_tool_id": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3.6-35B-A3B|25_empty_assistant": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3.8-27B|00_baseline": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3.8-27B|01_text_plus_toolcall": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3.8-27B|02_parallel_calls": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3.8-27B|03_reasoning_content": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3.8-27B|04_reasoning_field": [
+  "DROP",
+  "r1"
+ ],
+ "Qwen/Qwen3.8-27B|05_content_none": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3.8-27B|06_args_json_string": [
+  "REJECT",
+  "TypeError: Can only get item pairs from a mapping."
+ ],
+ "Qwen/Qwen3.8-27B|07_tool_content_parts": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3.8-27B|10_system_mid": [
+  "REJECT",
+  "TemplateError: System message must be at the beginning."
+ ],
+ "Qwen/Qwen3.8-27B|11_two_system": [
+  "REJECT",
+  "TemplateError: System message must be at the beginning."
+ ],
+ "Qwen/Qwen3.8-27B|12_developer_role": [
+  "REJECT",
+  "TemplateError: Unexpected message role."
+ ],
+ "Qwen/Qwen3.8-27B|13_consecutive_user": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3.8-27B|14_consecutive_assistant": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3.8-27B|15_orphan_tool_result": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3.8-27B|16_dangling_tool_call": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3.8-27B|17_starts_with_assistant": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3.8-27B|18_starts_with_tool": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3.8-27B|19_no_user_at_all": [
+  "REJECT",
+  "TemplateError: No user query found in messages."
+ ],
+ "Qwen/Qwen3.8-27B|20_tool_then_user": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3.8-27B|21_ends_with_assistant": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3.8-27B|22_partial_parallel": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3.8-27B|23_reordered_results": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3.8-27B|24_long_tool_id": [
+  "OK",
+  ""
+ ],
+ "Qwen/Qwen3.8-27B|25_empty_assistant": [
+  "OK",
+  ""
+ ],
+ "deepseek-ai/DeepSeek-R1|00_baseline": [
+  "REJECT",
+  "TypeError: can only concatenate str (not \"dict\") to str"
+ ],
+ "deepseek-ai/DeepSeek-R1|01_text_plus_toolcall": [
+  "REJECT",
+  "TypeError: can only concatenate str (not \"dict\") to str"
+ ],
+ "deepseek-ai/DeepSeek-R1|02_parallel_calls": [
+  "REJECT",
+  "TypeError: can only concatenate str (not \"dict\") to str"
+ ],
+ "deepseek-ai/DeepSeek-R1|03_reasoning_content": [
+  "REJECT",
+  "TypeError: can only concatenate str (not \"dict\") to str"
+ ],
+ "deepseek-ai/DeepSeek-R1|04_reasoning_field": [
+  "REJECT",
+  "TypeError: can only concatenate str (not \"dict\") to str"
+ ],
+ "deepseek-ai/DeepSeek-R1|05_content_none": [
+  "REJECT",
+  "TypeError: can only concatenate str (not \"dict\") to str"
+ ],
+ "deepseek-ai/DeepSeek-R1|06_args_json_string": [
+  "DROP",
+  "tooldesc"
+ ],
+ "deepseek-ai/DeepSeek-R1|07_tool_content_parts": [
+  "REJECT",
+  "TypeError: can only concatenate str (not \"dict\") to str"
+ ],
+ "deepseek-ai/DeepSeek-R1|10_system_mid": [
+  "DROP",
+  "tooldesc"
+ ],
+ "deepseek-ai/DeepSeek-R1|11_two_system": [
+  "DROP",
+  "tooldesc"
+ ],
+ "deepseek-ai/DeepSeek-R1|12_developer_role": [
+  "DROP",
+  "dev,tooldesc"
+ ],
+ "deepseek-ai/DeepSeek-R1|13_consecutive_user": [
+  "DROP",
+  "tooldesc"
+ ],
+ "deepseek-ai/DeepSeek-R1|14_consecutive_assistant": [
+  "DROP",
+  "tooldesc"
+ ],
+ "deepseek-ai/DeepSeek-R1|15_orphan_tool_result": [
+  "DROP",
+  "tooldesc"
+ ],
+ "deepseek-ai/DeepSeek-R1|16_dangling_tool_call": [
+  "REJECT",
+  "TypeError: can only concatenate str (not \"dict\") to str"
+ ],
+ "deepseek-ai/DeepSeek-R1|17_starts_with_assistant": [
+  "DROP",
+  "tooldesc"
+ ],
+ "deepseek-ai/DeepSeek-R1|18_starts_with_tool": [
+  "DROP",
+  "tooldesc"
+ ],
+ "deepseek-ai/DeepSeek-R1|19_no_user_at_all": [
+  "DROP",
+  "tooldesc"
+ ],
+ "deepseek-ai/DeepSeek-R1|20_tool_then_user": [
+  "REJECT",
+  "TypeError: can only concatenate str (not \"dict\") to str"
+ ],
+ "deepseek-ai/DeepSeek-R1|21_ends_with_assistant": [
+  "DROP",
+  "tooldesc"
+ ],
+ "deepseek-ai/DeepSeek-R1|22_partial_parallel": [
+  "REJECT",
+  "TypeError: can only concatenate str (not \"dict\") to str"
+ ],
+ "deepseek-ai/DeepSeek-R1|23_reordered_results": [
+  "REJECT",
+  "TypeError: can only concatenate str (not \"dict\") to str"
+ ],
+ "deepseek-ai/DeepSeek-R1|24_long_tool_id": [
+  "REJECT",
+  "TypeError: can only concatenate str (not \"dict\") to str"
+ ],
+ "deepseek-ai/DeepSeek-R1|25_empty_assistant": [
+  "DROP",
+  "tooldesc"
+ ],
+ "deepseek-ai/DeepSeek-V3|00_baseline": [
+  "DROP",
+  "a1,tooldesc"
+ ],
+ "deepseek-ai/DeepSeek-V3|01_text_plus_toolcall": [
+  "DROP",
+  "a1,tooldesc"
+ ],
+ "deepseek-ai/DeepSeek-V3|02_parallel_calls": [
+  "DROP",
+  "a1,a2,tooldesc"
+ ],
+ "deepseek-ai/DeepSeek-V3|03_reasoning_content": [
+  "DROP",
+  "a1,r1,tooldesc"
+ ],
+ "deepseek-ai/DeepSeek-V3|04_reasoning_field": [
+  "DROP",
+  "a1,r1,tooldesc"
+ ],
+ "deepseek-ai/DeepSeek-V3|05_content_none": [
+  "REJECT",
+  "TypeError: can only concatenate str (not \"dict\") to str"
+ ],
+ "deepseek-ai/DeepSeek-V3|06_args_json_string": [
+  "DROP",
+  "a1,tooldesc"
+ ],
+ "deepseek-ai/DeepSeek-V3|07_tool_content_parts": [
+  "REJECT",
+  "TypeError: can only concatenate str (not \"list\") to str"
+ ],
+ "deepseek-ai/DeepSeek-V3|10_system_mid": [
+  "DROP",
+  "tooldesc"
+ ],
+ "deepseek-ai/DeepSeek-V3|11_two_system": [
+  "DROP",
+  "tooldesc"
+ ],
+ "deepseek-ai/DeepSeek-V3|12_developer_role": [
+  "DROP",
+  "dev,tooldesc"
+ ],
+ "deepseek-ai/DeepSeek-V3|13_consecutive_user": [
+  "DROP",
+  "tooldesc"
+ ],
+ "deepseek-ai/DeepSeek-V3|14_consecutive_assistant": [
+  "DROP",
+  "tooldesc"
+ ],
+ "deepseek-ai/DeepSeek-V3|15_orphan_tool_result": [
+  "DROP",
+  "tooldesc"
+ ],
+ "deepseek-ai/DeepSeek-V3|16_dangling_tool_call": [
+  "DROP",
+  "a1,tooldesc"
+ ],
+ "deepseek-ai/DeepSeek-V3|17_starts_with_assistant": [
+  "DROP",
+  "tooldesc"
+ ],
+ "deepseek-ai/DeepSeek-V3|18_starts_with_tool": [
+  "DROP",
+  "tooldesc"
+ ],
+ "deepseek-ai/DeepSeek-V3|19_no_user_at_all": [
+  "DROP",
+  "tooldesc"
+ ],
+ "deepseek-ai/DeepSeek-V3|20_tool_then_user": [
+  "DROP",
+  "a1,tooldesc"
+ ],
+ "deepseek-ai/DeepSeek-V3|21_ends_with_assistant": [
+  "DROP",
+  "tooldesc"
+ ],
+ "deepseek-ai/DeepSeek-V3|22_partial_parallel": [
+  "DROP",
+  "a1,a2,tooldesc"
+ ],
+ "deepseek-ai/DeepSeek-V3|23_reordered_results": [
+  "DROP",
+  "a1,a2,tooldesc"
+ ],
+ "deepseek-ai/DeepSeek-V3|24_long_tool_id": [
+  "DROP",
+  "a1,tooldesc"
+ ],
+ "deepseek-ai/DeepSeek-V3|25_empty_assistant": [
+  "DROP",
+  "tooldesc"
+ ],
+ "deepseek-ai/DeepSeek-V4.1-Flash|00_baseline": [
+  "OK",
+  ""
+ ],
+ "deepseek-ai/DeepSeek-V4.1-Flash|01_text_plus_toolcall": [
+  "OK",
+  ""
+ ],
+ "deepseek-ai/DeepSeek-V4.1-Flash|02_parallel_calls": [
+  "OK",
+  ""
+ ],
+ "deepseek-ai/DeepSeek-V4.1-Flash|03_reasoning_content": [
+  "OK",
+  ""
+ ],
+ "deepseek-ai/DeepSeek-V4.1-Flash|04_reasoning_field": [
+  "DROP",
+  "r1"
+ ],
+ "deepseek-ai/DeepSeek-V4.1-Flash|05_content_none": [
+  "OK",
+  ""
+ ],
+ "deepseek-ai/DeepSeek-V4.1-Flash|06_args_json_string": [
+  "OK",
+  ""
+ ],
+ "deepseek-ai/DeepSeek-V4.1-Flash|07_tool_content_parts": [
+  "OK",
+  ""
+ ],
+ "deepseek-ai/DeepSeek-V4.1-Flash|10_system_mid": [
+  "OK",
+  ""
+ ],
+ "deepseek-ai/DeepSeek-V4.1-Flash|11_two_system": [
+  "OK",
+  ""
+ ],
+ "deepseek-ai/DeepSeek-V4.1-Flash|12_developer_role": [
+  "REJECT",
+  "TemplateError: Unknown role: developer"
+ ],
+ "deepseek-ai/DeepSeek-V4.1-Flash|13_consecutive_user": [
+  "OK",
+  ""
+ ],
+ "deepseek-ai/DeepSeek-V4.1-Flash|14_consecutive_assistant": [
+  "OK",
+  ""
+ ],
+ "deepseek-ai/DeepSeek-V4.1-Flash|15_orphan_tool_result": [
+  "OK",
+  ""
+ ],
+ "deepseek-ai/DeepSeek-V4.1-Flash|16_dangling_tool_call": [
+  "OK",
+  ""
+ ],
+ "deepseek-ai/DeepSeek-V4.1-Flash|17_starts_with_assistant": [
+  "OK",
+  ""
+ ],
+ "deepseek-ai/DeepSeek-V4.1-Flash|18_starts_with_tool": [
+  "OK",
+  ""
+ ],
+ "deepseek-ai/DeepSeek-V4.1-Flash|19_no_user_at_all": [
+  "OK",
+  ""
+ ],
+ "deepseek-ai/DeepSeek-V4.1-Flash|20_tool_then_user": [
+  "OK",
+  ""
+ ],
+ "deepseek-ai/DeepSeek-V4.1-Flash|21_ends_with_assistant": [
+  "OK",
+  ""
+ ],
+ "deepseek-ai/DeepSeek-V4.1-Flash|22_partial_parallel": [
+  "OK",
+  ""
+ ],
+ "deepseek-ai/DeepSeek-V4.1-Flash|23_reordered_results": [
+  "OK",
+  ""
+ ],
+ "deepseek-ai/DeepSeek-V4.1-Flash|24_long_tool_id": [
+  "OK",
+  ""
+ ],
+ "deepseek-ai/DeepSeek-V4.1-Flash|25_empty_assistant": [
+  "OK",
+  ""
+ ],
+ "google/gemma-4-31B-it|00_baseline": [
+  "OK",
+  ""
+ ],
+ "google/gemma-4-31B-it|01_text_plus_toolcall": [
+  "OK",
+  ""
+ ],
+ "google/gemma-4-31B-it|02_parallel_calls": [
+  "OK",
+  ""
+ ],
+ "google/gemma-4-31B-it|03_reasoning_content": [
+  "OK",
+  ""
+ ],
+ "google/gemma-4-31B-it|04_reasoning_field": [
+  "OK",
+  ""
+ ],
+ "google/gemma-4-31B-it|05_content_none": [
+  "OK",
+  ""
+ ],
+ "google/gemma-4-31B-it|06_args_json_string": [
+  "REJECT",
+  "TemplateError: chat_template: tool_calls[].function.arguments must be a JSON object (mapping), not a string. Deserialize argu"
+ ],
+ "google/gemma-4-31B-it|07_tool_content_parts": [
+  "OK",
+  ""
+ ],
+ "google/gemma-4-31B-it|10_system_mid": [
+  "OK",
+  ""
+ ],
+ "google/gemma-4-31B-it|11_two_system": [
+  "OK",
+  ""
+ ],
+ "google/gemma-4-31B-it|12_developer_role": [
+  "OK",
+  ""
+ ],
+ "google/gemma-4-31B-it|13_consecutive_user": [
+  "OK",
+  ""
+ ],
+ "google/gemma-4-31B-it|14_consecutive_assistant": [
+  "OK",
+  ""
+ ],
+ "google/gemma-4-31B-it|15_orphan_tool_result": [
+  "DROP",
+  "t1"
+ ],
+ "google/gemma-4-31B-it|16_dangling_tool_call": [
+  "OK",
+  ""
+ ],
+ "google/gemma-4-31B-it|17_starts_with_assistant": [
+  "OK",
+  ""
+ ],
+ "google/gemma-4-31B-it|18_starts_with_tool": [
+  "DROP",
+  "t1"
+ ],
+ "google/gemma-4-31B-it|19_no_user_at_all": [
+  "OK",
+  ""
+ ],
+ "google/gemma-4-31B-it|20_tool_then_user": [
+  "OK",
+  ""
+ ],
+ "google/gemma-4-31B-it|21_ends_with_assistant": [
+  "OK",
+  ""
+ ],
+ "google/gemma-4-31B-it|22_partial_parallel": [
+  "OK",
+  ""
+ ],
+ "google/gemma-4-31B-it|23_reordered_results": [
+  "OK",
+  ""
+ ],
+ "google/gemma-4-31B-it|24_long_tool_id": [
+  "OK",
+  ""
+ ],
+ "google/gemma-4-31B-it|25_empty_assistant": [
+  "OK",
+  ""
+ ],
+ "ibm-granite/granite-3.3-8b-instruct|00_baseline": [
+  "DROP",
+  "a1"
+ ],
+ "ibm-granite/granite-3.3-8b-instruct|01_text_plus_toolcall": [
+  "DROP",
+  "a1"
+ ],
+ "ibm-granite/granite-3.3-8b-instruct|02_parallel_calls": [
+  "DROP",
+  "a1,a2"
+ ],
+ "ibm-granite/granite-3.3-8b-instruct|03_reasoning_content": [
+  "DROP",
+  "a1,r1"
+ ],
+ "ibm-granite/granite-3.3-8b-instruct|04_reasoning_field": [
+  "DROP",
+  "a1,r1"
+ ],
+ "ibm-granite/granite-3.3-8b-instruct|05_content_none": [
+  "REJECT",
+  "TypeError: can only concatenate str (not \"NoneType\") to str"
+ ],
+ "ibm-granite/granite-3.3-8b-instruct|06_args_json_string": [
+  "DROP",
+  "a1"
+ ],
+ "ibm-granite/granite-3.3-8b-instruct|07_tool_content_parts": [
+  "REJECT",
+  "TypeError: can only concatenate str (not \"list\") to str"
+ ],
+ "ibm-granite/granite-3.3-8b-instruct|10_system_mid": [
+  "OK",
+  ""
+ ],
+ "ibm-granite/granite-3.3-8b-instruct|11_two_system": [
+  "OK",
+  ""
+ ],
+ "ibm-granite/granite-3.3-8b-instruct|12_developer_role": [
+  "OK",
+  ""
+ ],
+ "ibm-granite/granite-3.3-8b-instruct|13_consecutive_user": [
+  "OK",
+  ""
+ ],
+ "ibm-granite/granite-3.3-8b-instruct|14_consecutive_assistant": [
+  "OK",
+  ""
+ ],
+ "ibm-granite/granite-3.3-8b-instruct|15_orphan_tool_result": [
+  "OK",
+  ""
+ ],
+ "ibm-granite/granite-3.3-8b-instruct|16_dangling_tool_call": [
+  "DROP",
+  "a1"
+ ],
+ "ibm-granite/granite-3.3-8b-instruct|17_starts_with_assistant": [
+  "OK",
+  ""
+ ],
+ "ibm-granite/granite-3.3-8b-instruct|18_starts_with_tool": [
+  "OK",
+  ""
+ ],
+ "ibm-granite/granite-3.3-8b-instruct|19_no_user_at_all": [
+  "OK",
+  ""
+ ],
+ "ibm-granite/granite-3.3-8b-instruct|20_tool_then_user": [
+  "DROP",
+  "a1"
+ ],
+ "ibm-granite/granite-3.3-8b-instruct|21_ends_with_assistant": [
+  "OK",
+  ""
+ ],
+ "ibm-granite/granite-3.3-8b-instruct|22_partial_parallel": [
+  "DROP",
+  "a1,a2"
+ ],
+ "ibm-granite/granite-3.3-8b-instruct|23_reordered_results": [
+  "DROP",
+  "a1,a2"
+ ],
+ "ibm-granite/granite-3.3-8b-instruct|24_long_tool_id": [
+  "DROP",
+  "a1"
+ ],
+ "ibm-granite/granite-3.3-8b-instruct|25_empty_assistant": [
+  "OK",
+  ""
+ ],
+ "ibm-granite/granite-4.0-h-small|00_baseline": [
+  "OK",
+  ""
+ ],
+ "ibm-granite/granite-4.0-h-small|01_text_plus_toolcall": [
+  "OK",
+  ""
+ ],
+ "ibm-granite/granite-4.0-h-small|02_parallel_calls": [
+  "OK",
+  ""
+ ],
+ "ibm-granite/granite-4.0-h-small|03_reasoning_content": [
+  "DROP",
+  "r1"
+ ],
+ "ibm-granite/granite-4.0-h-small|04_reasoning_field": [
+  "DROP",
+  "r1"
+ ],
+ "ibm-granite/granite-4.0-h-small|05_content_none": [
+  "OK",
+  ""
+ ],
+ "ibm-granite/granite-4.0-h-small|06_args_json_string": [
+  "OK",
+  ""
+ ],
+ "ibm-granite/granite-4.0-h-small|07_tool_content_parts": [
+  "OK",
+  ""
+ ],
+ "ibm-granite/granite-4.0-h-small|10_system_mid": [
+  "OK",
+  ""
+ ],
+ "ibm-granite/granite-4.0-h-small|11_two_system": [
+  "OK",
+  ""
+ ],
+ "ibm-granite/granite-4.0-h-small|12_developer_role": [
+  "DROP",
+  "dev"
+ ],
+ "ibm-granite/granite-4.0-h-small|13_consecutive_user": [
+  "OK",
+  ""
+ ],
+ "ibm-granite/granite-4.0-h-small|14_consecutive_assistant": [
+  "OK",
+  ""
+ ],
+ "ibm-granite/granite-4.0-h-small|15_orphan_tool_result": [
+  "OK",
+  ""
+ ],
+ "ibm-granite/granite-4.0-h-small|16_dangling_tool_call": [
+  "OK",
+  ""
+ ],
+ "ibm-granite/granite-4.0-h-small|17_starts_with_assistant": [
+  "OK",
+  ""
+ ],
+ "ibm-granite/granite-4.0-h-small|18_starts_with_tool": [
+  "OK",
+  ""
+ ],
+ "ibm-granite/granite-4.0-h-small|19_no_user_at_all": [
+  "OK",
+  ""
+ ],
+ "ibm-granite/granite-4.0-h-small|20_tool_then_user": [
+  "OK",
+  ""
+ ],
+ "ibm-granite/granite-4.0-h-small|21_ends_with_assistant": [
+  "OK",
+  ""
+ ],
+ "ibm-granite/granite-4.0-h-small|22_partial_parallel": [
+  "OK",
+  ""
+ ],
+ "ibm-granite/granite-4.0-h-small|23_reordered_results": [
+  "OK",
+  ""
+ ],
+ "ibm-granite/granite-4.0-h-small|24_long_tool_id": [
+  "OK",
+  ""
+ ],
+ "ibm-granite/granite-4.0-h-small|25_empty_assistant": [
+  "OK",
+  ""
+ ],
+ "microsoft/Phi-4-mini-instruct|00_baseline": [
+  "DROP",
+  "a1,tooldesc"
+ ],
+ "microsoft/Phi-4-mini-instruct|01_text_plus_toolcall": [
+  "DROP",
+  "a1,tooldesc"
+ ],
+ "microsoft/Phi-4-mini-instruct|02_parallel_calls": [
+  "DROP",
+  "a1,a2,tooldesc"
+ ],
+ "microsoft/Phi-4-mini-instruct|03_reasoning_content": [
+  "DROP",
+  "a1,r1,tooldesc"
+ ],
+ "microsoft/Phi-4-mini-instruct|04_reasoning_field": [
+  "DROP",
+  "a1,r1,tooldesc"
+ ],
+ "microsoft/Phi-4-mini-instruct|05_content_none": [
+  "REJECT",
+  "TypeError: can only concatenate str (not \"NoneType\") to str"
+ ],
+ "microsoft/Phi-4-mini-instruct|06_args_json_string": [
+  "DROP",
+  "a1,tooldesc"
+ ],
+ "microsoft/Phi-4-mini-instruct|07_tool_content_parts": [
+  "REJECT",
+  "TypeError: can only concatenate str (not \"list\") to str"
+ ],
+ "microsoft/Phi-4-mini-instruct|10_system_mid": [
+  "DROP",
+  "tooldesc"
+ ],
+ "microsoft/Phi-4-mini-instruct|11_two_system": [
+  "DROP",
+  "tooldesc"
+ ],
+ "microsoft/Phi-4-mini-instruct|12_developer_role": [
+  "DROP",
+  "tooldesc"
+ ],
+ "microsoft/Phi-4-mini-instruct|13_consecutive_user": [
+  "DROP",
+  "tooldesc"
+ ],
+ "microsoft/Phi-4-mini-instruct|14_consecutive_assistant": [
+  "DROP",
+  "tooldesc"
+ ],
+ "microsoft/Phi-4-mini-instruct|15_orphan_tool_result": [
+  "DROP",
+  "tooldesc"
+ ],
+ "microsoft/Phi-4-mini-instruct|16_dangling_tool_call": [
+  "DROP",
+  "a1,tooldesc"
+ ],
+ "microsoft/Phi-4-mini-instruct|17_starts_with_assistant": [
+  "DROP",
+  "tooldesc"
+ ],
+ "microsoft/Phi-4-mini-instruct|18_starts_with_tool": [
+  "DROP",
+  "tooldesc"
+ ],
+ "microsoft/Phi-4-mini-instruct|19_no_user_at_all": [
+  "DROP",
+  "tooldesc"
+ ],
+ "microsoft/Phi-4-mini-instruct|20_tool_then_user": [
+  "DROP",
+  "a1,tooldesc"
+ ],
+ "microsoft/Phi-4-mini-instruct|21_ends_with_assistant": [
+  "DROP",
+  "tooldesc"
+ ],
+ "microsoft/Phi-4-mini-instruct|22_partial_parallel": [
+  "DROP",
+  "a1,a2,tooldesc"
+ ],
+ "microsoft/Phi-4-mini-instruct|23_reordered_results": [
+  "DROP",
+  "a1,a2,tooldesc"
+ ],
+ "microsoft/Phi-4-mini-instruct|24_long_tool_id": [
+  "DROP",
+  "a1,tooldesc"
+ ],
+ "microsoft/Phi-4-mini-instruct|25_empty_assistant": [
+  "DROP",
+  "tooldesc"
+ ],
+ "mistralai/Mistral-7B-Instruct-v0.2|00_baseline": [
+  "REJECT",
+  "TemplateError: After the optional system message, conversation roles must alternate user/assistant/user/assistant/..."
+ ],
+ "mistralai/Mistral-7B-Instruct-v0.2|01_text_plus_toolcall": [
+  "REJECT",
+  "TemplateError: After the optional system message, conversation roles must alternate user/assistant/user/assistant/..."
+ ],
+ "mistralai/Mistral-7B-Instruct-v0.2|02_parallel_calls": [
+  "REJECT",
+  "TemplateError: After the optional system message, conversation roles must alternate user/assistant/user/assistant/..."
+ ],
+ "mistralai/Mistral-7B-Instruct-v0.2|03_reasoning_content": [
+  "REJECT",
+  "TemplateError: After the optional system message, conversation roles must alternate user/assistant/user/assistant/..."
+ ],
+ "mistralai/Mistral-7B-Instruct-v0.2|04_reasoning_field": [
+  "REJECT",
+  "TemplateError: After the optional system message, conversation roles must alternate user/assistant/user/assistant/..."
+ ],
+ "mistralai/Mistral-7B-Instruct-v0.2|05_content_none": [
+  "REJECT",
+  "TypeError: can only concatenate str (not \"NoneType\") to str"
+ ],
+ "mistralai/Mistral-7B-Instruct-v0.2|06_args_json_string": [
+  "REJECT",
+  "TemplateError: After the optional system message, conversation roles must alternate user/assistant/user/assistant/..."
+ ],
+ "mistralai/Mistral-7B-Instruct-v0.2|07_tool_content_parts": [
+  "REJECT",
+  "TemplateError: After the optional system message, conversation roles must alternate user/assistant/user/assistant/..."
+ ],
+ "mistralai/Mistral-7B-Instruct-v0.2|10_system_mid": [
+  "REJECT",
+  "TemplateError: After the optional system message, conversation roles must alternate user/assistant/user/assistant/..."
+ ],
+ "mistralai/Mistral-7B-Instruct-v0.2|11_two_system": [
+  "REJECT",
+  "TemplateError: After the optional system message, conversation roles must alternate user/assistant/user/assistant/..."
+ ],
+ "mistralai/Mistral-7B-Instruct-v0.2|12_developer_role": [
+  "REJECT",
+  "TemplateError: After the optional system message, conversation roles must alternate user/assistant/user/assistant/..."
+ ],
+ "mistralai/Mistral-7B-Instruct-v0.2|13_consecutive_user": [
+  "REJECT",
+  "TemplateError: After the optional system message, conversation roles must alternate user/assistant/user/assistant/..."
+ ],
+ "mistralai/Mistral-7B-Instruct-v0.2|14_consecutive_assistant": [
+  "REJECT",
+  "TemplateError: After the optional system message, conversation roles must alternate user/assistant/user/assistant/..."
+ ],
+ "mistralai/Mistral-7B-Instruct-v0.2|15_orphan_tool_result": [
+  "REJECT",
+  "TemplateError: Only user and assistant roles are supported, with the exception of an initial optional system message!"
+ ],
+ "mistralai/Mistral-7B-Instruct-v0.2|16_dangling_tool_call": [
+  "DROP",
+  "a1,tooldesc"
+ ],
+ "mistralai/Mistral-7B-Instruct-v0.2|17_starts_with_assistant": [
+  "REJECT",
+  "TemplateError: After the optional system message, conversation roles must alternate user/assistant/user/assistant/..."
+ ],
+ "mistralai/Mistral-7B-Instruct-v0.2|18_starts_with_tool": [
+  "REJECT",
+  "TemplateError: After the optional system message, conversation roles must alternate user/assistant/user/assistant/..."
+ ],
+ "mistralai/Mistral-7B-Instruct-v0.2|19_no_user_at_all": [
+  "REJECT",
+  "TemplateError: After the optional system message, conversation roles must alternate user/assistant/user/assistant/..."
+ ],
+ "mistralai/Mistral-7B-Instruct-v0.2|20_tool_then_user": [
+  "REJECT",
+  "TemplateError: After the optional system message, conversation roles must alternate user/assistant/user/assistant/..."
+ ],
+ "mistralai/Mistral-7B-Instruct-v0.2|21_ends_with_assistant": [
+  "DROP",
+  "tooldesc"
+ ],
+ "mistralai/Mistral-7B-Instruct-v0.2|22_partial_parallel": [
+  "REJECT",
+  "TemplateError: After the optional system message, conversation roles must alternate user/assistant/user/assistant/..."
+ ],
+ "mistralai/Mistral-7B-Instruct-v0.2|23_reordered_results": [
+  "REJECT",
+  "TemplateError: After the optional system message, conversation roles must alternate user/assistant/user/assistant/..."
+ ],
+ "mistralai/Mistral-7B-Instruct-v0.2|24_long_tool_id": [
+  "REJECT",
+  "TemplateError: After the optional system message, conversation roles must alternate user/assistant/user/assistant/..."
+ ],
+ "mistralai/Mistral-7B-Instruct-v0.2|25_empty_assistant": [
+  "DROP",
+  "tooldesc"
+ ],
+ "moonshotai/Kimi-K2-Instruct|00_baseline": [
+  "OK",
+  ""
+ ],
+ "moonshotai/Kimi-K2-Instruct|01_text_plus_toolcall": [
+  "OK",
+  ""
+ ],
+ "moonshotai/Kimi-K2-Instruct|02_parallel_calls": [
+  "OK",
+  ""
+ ],
+ "moonshotai/Kimi-K2-Instruct|03_reasoning_content": [
+  "DROP",
+  "r1"
+ ],
+ "moonshotai/Kimi-K2-Instruct|04_reasoning_field": [
+  "DROP",
+  "r1"
+ ],
+ "moonshotai/Kimi-K2-Instruct|05_content_none": [
+  "OK",
+  ""
+ ],
+ "moonshotai/Kimi-K2-Instruct|06_args_json_string": [
+  "OK",
+  ""
+ ],
+ "moonshotai/Kimi-K2-Instruct|07_tool_content_parts": [
+  "OK",
+  ""
+ ],
+ "moonshotai/Kimi-K2-Instruct|10_system_mid": [
+  "OK",
+  ""
+ ],
+ "moonshotai/Kimi-K2-Instruct|11_two_system": [
+  "OK",
+  ""
+ ],
+ "moonshotai/Kimi-K2-Instruct|12_developer_role": [
+  "OK",
+  ""
+ ],
+ "moonshotai/Kimi-K2-Instruct|13_consecutive_user": [
+  "OK",
+  ""
+ ],
+ "moonshotai/Kimi-K2-Instruct|14_consecutive_assistant": [
+  "OK",
+  ""
+ ],
+ "moonshotai/Kimi-K2-Instruct|15_orphan_tool_result": [
+  "OK",
+  ""
+ ],
+ "moonshotai/Kimi-K2-Instruct|16_dangling_tool_call": [
+  "OK",
+  ""
+ ],
+ "moonshotai/Kimi-K2-Instruct|17_starts_with_assistant": [
+  "OK",
+  ""
+ ],
+ "moonshotai/Kimi-K2-Instruct|18_starts_with_tool": [
+  "OK",
+  ""
+ ],
+ "moonshotai/Kimi-K2-Instruct|19_no_user_at_all": [
+  "OK",
+  ""
+ ],
+ "moonshotai/Kimi-K2-Instruct|20_tool_then_user": [
+  "OK",
+  ""
+ ],
+ "moonshotai/Kimi-K2-Instruct|21_ends_with_assistant": [
+  "OK",
+  ""
+ ],
+ "moonshotai/Kimi-K2-Instruct|22_partial_parallel": [
+  "OK",
+  ""
+ ],
+ "moonshotai/Kimi-K2-Instruct|23_reordered_results": [
+  "OK",
+  ""
+ ],
+ "moonshotai/Kimi-K2-Instruct|24_long_tool_id": [
+  "OK",
+  ""
+ ],
+ "moonshotai/Kimi-K2-Instruct|25_empty_assistant": [
+  "OK",
+  ""
+ ],
+ "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16|00_baseline": [
+  "OK",
+  ""
+ ],
+ "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16|01_text_plus_toolcall": [
+  "OK",
+  ""
+ ],
+ "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16|02_parallel_calls": [
+  "OK",
+  ""
+ ],
+ "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16|03_reasoning_content": [
+  "OK",
+  ""
+ ],
+ "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16|04_reasoning_field": [
+  "DROP",
+  "r1"
+ ],
+ "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16|05_content_none": [
+  "OK",
+  ""
+ ],
+ "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16|06_args_json_string": [
+  "REJECT",
+  "TypeError: Can only get item pairs from a mapping."
+ ],
+ "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16|07_tool_content_parts": [
+  "OK",
+  ""
+ ],
+ "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16|10_system_mid": [
+  "OK",
+  ""
+ ],
+ "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16|11_two_system": [
+  "OK",
+  ""
+ ],
+ "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16|12_developer_role": [
+  "OK",
+  ""
+ ],
+ "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16|13_consecutive_user": [
+  "OK",
+  ""
+ ],
+ "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16|14_consecutive_assistant": [
+  "OK",
+  ""
+ ],
+ "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16|15_orphan_tool_result": [
+  "OK",
+  ""
+ ],
+ "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16|16_dangling_tool_call": [
+  "OK",
+  ""
+ ],
+ "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16|17_starts_with_assistant": [
+  "OK",
+  ""
+ ],
+ "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16|18_starts_with_tool": [
+  "OK",
+  ""
+ ],
+ "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16|19_no_user_at_all": [
+  "OK",
+  ""
+ ],
+ "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16|20_tool_then_user": [
+  "OK",
+  ""
+ ],
+ "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16|21_ends_with_assistant": [
+  "OK",
+  ""
+ ],
+ "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16|22_partial_parallel": [
+  "OK",
+  ""
+ ],
+ "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16|23_reordered_results": [
+  "OK",
+  ""
+ ],
+ "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16|24_long_tool_id": [
+  "OK",
+  ""
+ ],
+ "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16|25_empty_assistant": [
+  "OK",
+  ""
+ ],
+ "openai/gpt-oss-20b|00_baseline": [
+  "OK",
+  ""
+ ],
+ "openai/gpt-oss-20b|01_text_plus_toolcall": [
+  "OK",
+  ""
+ ],
+ "openai/gpt-oss-20b|02_parallel_calls": [
+  "DROP",
+  "a2"
+ ],
+ "openai/gpt-oss-20b|03_reasoning_content": [
+  "DROP",
+  "r1"
+ ],
+ "openai/gpt-oss-20b|04_reasoning_field": [
+  "DROP",
+  "r1"
+ ],
+ "openai/gpt-oss-20b|05_content_none": [
+  "REJECT",
+  "TypeError: argument of type 'NoneType' is not iterable"
+ ],
+ "openai/gpt-oss-20b|06_args_json_string": [
+  "OK",
+  ""
+ ],
+ "openai/gpt-oss-20b|07_tool_content_parts": [
+  "OK",
+  ""
+ ],
+ "openai/gpt-oss-20b|10_system_mid": [
+  "DROP",
+  "sys2"
+ ],
+ "openai/gpt-oss-20b|11_two_system": [
+  "DROP",
+  "sys2"
+ ],
+ "openai/gpt-oss-20b|12_developer_role": [
+  "OK",
+  ""
+ ],
+ "openai/gpt-oss-20b|13_consecutive_user": [
+  "OK",
+  ""
+ ],
+ "openai/gpt-oss-20b|14_consecutive_assistant": [
+  "OK",
+  ""
+ ],
+ "openai/gpt-oss-20b|15_orphan_tool_result": [
+  "REJECT",
+  "TemplateError: Message has tool role, but there was no previous assistant message with a tool call!"
+ ],
+ "openai/gpt-oss-20b|16_dangling_tool_call": [
+  "OK",
+  ""
+ ],
+ "openai/gpt-oss-20b|17_starts_with_assistant": [
+  "OK",
+  ""
+ ],
+ "openai/gpt-oss-20b|18_starts_with_tool": [
+  "REJECT",
+  "TemplateError: Message has tool role, but there was no previous assistant message with a tool call!"
+ ],
+ "openai/gpt-oss-20b|19_no_user_at_all": [
+  "OK",
+  ""
+ ],
+ "openai/gpt-oss-20b|20_tool_then_user": [
+  "OK",
+  ""
+ ],
+ "openai/gpt-oss-20b|21_ends_with_assistant": [
+  "OK",
+  ""
+ ],
+ "openai/gpt-oss-20b|22_partial_parallel": [
+  "DROP",
+  "a2"
+ ],
+ "openai/gpt-oss-20b|23_reordered_results": [
+  "DROP",
+  "a2"
+ ],
+ "openai/gpt-oss-20b|24_long_tool_id": [
+  "OK",
+  ""
+ ],
+ "openai/gpt-oss-20b|25_empty_assistant": [
+  "OK",
+  ""
+ ],
+ "openbmb/MiniCPM5-2B|00_baseline": [
+  "OK",
+  ""
+ ],
+ "openbmb/MiniCPM5-2B|01_text_plus_toolcall": [
+  "OK",
+  ""
+ ],
+ "openbmb/MiniCPM5-2B|02_parallel_calls": [
+  "OK",
+  ""
+ ],
+ "openbmb/MiniCPM5-2B|03_reasoning_content": [
+  "OK",
+  ""
+ ],
+ "openbmb/MiniCPM5-2B|04_reasoning_field": [
+  "DROP",
+  "r1"
+ ],
+ "openbmb/MiniCPM5-2B|05_content_none": [
+  "OK",
+  ""
+ ],
+ "openbmb/MiniCPM5-2B|06_args_json_string": [
+  "REJECT",
+  "UndefinedError: 'str object' has no attribute 'items'"
+ ],
+ "openbmb/MiniCPM5-2B|07_tool_content_parts": [
+  "OK",
+  ""
+ ],
+ "openbmb/MiniCPM5-2B|10_system_mid": [
+  "OK",
+  ""
+ ],
+ "openbmb/MiniCPM5-2B|11_two_system": [
+  "OK",
+  ""
+ ],
+ "openbmb/MiniCPM5-2B|12_developer_role": [
+  "DROP",
+  "dev"
+ ],
+ "openbmb/MiniCPM5-2B|13_consecutive_user": [
+  "OK",
+  ""
+ ],
+ "openbmb/MiniCPM5-2B|14_consecutive_assistant": [
+  "OK",
+  ""
+ ],
+ "openbmb/MiniCPM5-2B|15_orphan_tool_result": [
+  "OK",
+  ""
+ ],
+ "openbmb/MiniCPM5-2B|16_dangling_tool_call": [
+  "OK",
+  ""
+ ],
+ "openbmb/MiniCPM5-2B|17_starts_with_assistant": [
+  "OK",
+  ""
+ ],
+ "openbmb/MiniCPM5-2B|18_starts_with_tool": [
+  "OK",
+  ""
+ ],
+ "openbmb/MiniCPM5-2B|19_no_user_at_all": [
+  "OK",
+  ""
+ ],
+ "openbmb/MiniCPM5-2B|20_tool_then_user": [
+  "OK",
+  ""
+ ],
+ "openbmb/MiniCPM5-2B|21_ends_with_assistant": [
+  "OK",
+  ""
+ ],
+ "openbmb/MiniCPM5-2B|22_partial_parallel": [
+  "OK",
+  ""
+ ],
+ "openbmb/MiniCPM5-2B|23_reordered_results": [
+  "OK",
+  ""
+ ],
+ "openbmb/MiniCPM5-2B|24_long_tool_id": [
+  "OK",
+  ""
+ ],
+ "openbmb/MiniCPM5-2B|25_empty_assistant": [
+  "OK",
+  ""
+ ],
+ "ornith-ai/Ornith-1.0-9B|00_baseline": [
+  "OK",
+  ""
+ ],
+ "ornith-ai/Ornith-1.0-9B|01_text_plus_toolcall": [
+  "OK",
+  ""
+ ],
+ "ornith-ai/Ornith-1.0-9B|02_parallel_calls": [
+  "OK",
+  ""
+ ],
+ "ornith-ai/Ornith-1.0-9B|03_reasoning_content": [
+  "OK",
+  ""
+ ],
+ "ornith-ai/Ornith-1.0-9B|04_reasoning_field": [
+  "DROP",
+  "r1"
+ ],
+ "ornith-ai/Ornith-1.0-9B|05_content_none": [
+  "OK",
+  ""
+ ],
+ "ornith-ai/Ornith-1.0-9B|06_args_json_string": [
+  "REJECT",
+  "TypeError: Can only get item pairs from a mapping."
+ ],
+ "ornith-ai/Ornith-1.0-9B|07_tool_content_parts": [
+  "OK",
+  ""
+ ],
+ "ornith-ai/Ornith-1.0-9B|10_system_mid": [
+  "REJECT",
+  "TemplateError: System message must be at the beginning."
+ ],
+ "ornith-ai/Ornith-1.0-9B|11_two_system": [
+  "REJECT",
+  "TemplateError: System message must be at the beginning."
+ ],
+ "ornith-ai/Ornith-1.0-9B|12_developer_role": [
+  "REJECT",
+  "TemplateError: Unexpected message role."
+ ],
+ "ornith-ai/Ornith-1.0-9B|13_consecutive_user": [
+  "OK",
+  ""
+ ],
+ "ornith-ai/Ornith-1.0-9B|14_consecutive_assistant": [
+  "OK",
+  ""
+ ],
+ "ornith-ai/Ornith-1.0-9B|15_orphan_tool_result": [
+  "OK",
+  ""
+ ],
+ "ornith-ai/Ornith-1.0-9B|16_dangling_tool_call": [
+  "OK",
+  ""
+ ],
+ "ornith-ai/Ornith-1.0-9B|17_starts_with_assistant": [
+  "OK",
+  ""
+ ],
+ "ornith-ai/Ornith-1.0-9B|18_starts_with_tool": [
+  "OK",
+  ""
+ ],
+ "ornith-ai/Ornith-1.0-9B|19_no_user_at_all": [
+  "REJECT",
+  "TemplateError: No user query found in messages."
+ ],
+ "ornith-ai/Ornith-1.0-9B|20_tool_then_user": [
+  "OK",
+  ""
+ ],
+ "ornith-ai/Ornith-1.0-9B|21_ends_with_assistant": [
+  "OK",
+  ""
+ ],
+ "ornith-ai/Ornith-1.0-9B|22_partial_parallel": [
+  "OK",
+  ""
+ ],
+ "ornith-ai/Ornith-1.0-9B|23_reordered_results": [
+  "OK",
+  ""
+ ],
+ "ornith-ai/Ornith-1.0-9B|24_long_tool_id": [
+  "OK",
+  ""
+ ],
+ "ornith-ai/Ornith-1.0-9B|25_empty_assistant": [
+  "OK",
+  ""
+ ],
+ "tencent/Hy3|00_baseline": [
+  "OK",
+  ""
+ ],
+ "tencent/Hy3|01_text_plus_toolcall": [
+  "OK",
+  ""
+ ],
+ "tencent/Hy3|02_parallel_calls": [
+  "OK",
+  ""
+ ],
+ "tencent/Hy3|03_reasoning_content": [
+  "OK",
+  ""
+ ],
+ "tencent/Hy3|04_reasoning_field": [
+  "OK",
+  ""
+ ],
+ "tencent/Hy3|05_content_none": [
+  "OK",
+  ""
+ ],
+ "tencent/Hy3|06_args_json_string": [
+  "REJECT",
+  "UndefinedError: 'str object' has no attribute 'items'"
+ ],
+ "tencent/Hy3|07_tool_content_parts": [
+  "OK",
+  ""
+ ],
+ "tencent/Hy3|10_system_mid": [
+  "OK",
+  ""
+ ],
+ "tencent/Hy3|11_two_system": [
+  "OK",
+  ""
+ ],
+ "tencent/Hy3|12_developer_role": [
+  "DROP",
+  "dev"
+ ],
+ "tencent/Hy3|13_consecutive_user": [
+  "OK",
+  ""
+ ],
+ "tencent/Hy3|14_consecutive_assistant": [
+  "OK",
+  ""
+ ],
+ "tencent/Hy3|15_orphan_tool_result": [
+  "OK",
+  ""
+ ],
+ "tencent/Hy3|16_dangling_tool_call": [
+  "OK",
+  ""
+ ],
+ "tencent/Hy3|17_starts_with_assistant": [
+  "OK",
+  ""
+ ],
+ "tencent/Hy3|18_starts_with_tool": [
+  "OK",
+  ""
+ ],
+ "tencent/Hy3|19_no_user_at_all": [
+  "OK",
+  ""
+ ],
+ "tencent/Hy3|20_tool_then_user": [
+  "OK",
+  ""
+ ],
+ "tencent/Hy3|21_ends_with_assistant": [
+  "OK",
+  ""
+ ],
+ "tencent/Hy3|22_partial_parallel": [
+  "OK",
+  ""
+ ],
+ "tencent/Hy3|23_reordered_results": [
+  "OK",
+  ""
+ ],
+ "tencent/Hy3|24_long_tool_id": [
+  "OK",
+  ""
+ ],
+ "tencent/Hy3|25_empty_assistant": [
+  "OK",
+  ""
+ ],
+ "thinkingmachines/Inkling|00_baseline": [
+  "OK",
+  ""
+ ],
+ "thinkingmachines/Inkling|01_text_plus_toolcall": [
+  "OK",
+  ""
+ ],
+ "thinkingmachines/Inkling|02_parallel_calls": [
+  "OK",
+  ""
+ ],
+ "thinkingmachines/Inkling|03_reasoning_content": [
+  "OK",
+  ""
+ ],
+ "thinkingmachines/Inkling|04_reasoning_field": [
+  "DROP",
+  "r1"
+ ],
+ "thinkingmachines/Inkling|05_content_none": [
+  "OK",
+  ""
+ ],
+ "thinkingmachines/Inkling|06_args_json_string": [
+  "REJECT",
+  "TemplateError: tool call arguments must be a parsed object, not a JSON string; canonicalize upstream"
+ ],
+ "thinkingmachines/Inkling|07_tool_content_parts": [
+  "DROP",
+  "t1"
+ ],
+ "thinkingmachines/Inkling|10_system_mid": [
+  "OK",
+  ""
+ ],
+ "thinkingmachines/Inkling|11_two_system": [
+  "OK",
+  ""
+ ],
+ "thinkingmachines/Inkling|12_developer_role": [
+  "REJECT",
+  "TemplateError: Unknown message role: developer"
+ ],
+ "thinkingmachines/Inkling|13_consecutive_user": [
+  "OK",
+  ""
+ ],
+ "thinkingmachines/Inkling|14_consecutive_assistant": [
+  "OK",
+  ""
+ ],
+ "thinkingmachines/Inkling|15_orphan_tool_result": [
+  "OK",
+  ""
+ ],
+ "thinkingmachines/Inkling|16_dangling_tool_call": [
+  "OK",
+  ""
+ ],
+ "thinkingmachines/Inkling|17_starts_with_assistant": [
+  "OK",
+  ""
+ ],
+ "thinkingmachines/Inkling|18_starts_with_tool": [
+  "OK",
+  ""
+ ],
+ "thinkingmachines/Inkling|19_no_user_at_all": [
+  "OK",
+  ""
+ ],
+ "thinkingmachines/Inkling|20_tool_then_user": [
+  "OK",
+  ""
+ ],
+ "thinkingmachines/Inkling|21_ends_with_assistant": [
+  "OK",
+  ""
+ ],
+ "thinkingmachines/Inkling|22_partial_parallel": [
+  "OK",
+  ""
+ ],
+ "thinkingmachines/Inkling|23_reordered_results": [
+  "OK",
+  ""
+ ],
+ "thinkingmachines/Inkling|24_long_tool_id": [
+  "OK",
+  ""
+ ],
+ "thinkingmachines/Inkling|25_empty_assistant": [
+  "OK",
+  ""
+ ],
+ "unsloth/Devstral-Small-2507|00_baseline": [
+  "OK",
+  ""
+ ],
+ "unsloth/Devstral-Small-2507|01_text_plus_toolcall": [
+  "OK",
+  ""
+ ],
+ "unsloth/Devstral-Small-2507|02_parallel_calls": [
+  "OK",
+  ""
+ ],
+ "unsloth/Devstral-Small-2507|03_reasoning_content": [
+  "DROP",
+  "r1"
+ ],
+ "unsloth/Devstral-Small-2507|04_reasoning_field": [
+  "DROP",
+  "r1"
+ ],
+ "unsloth/Devstral-Small-2507|05_content_none": [
+  "REJECT",
+  "UndefinedError: None has no element 0"
+ ],
+ "unsloth/Devstral-Small-2507|06_args_json_string": [
+  "OK",
+  ""
+ ],
+ "unsloth/Devstral-Small-2507|07_tool_content_parts": [
+  "OK",
+  ""
+ ],
+ "unsloth/Devstral-Small-2507|10_system_mid": [
+  "OK",
+  ""
+ ],
+ "unsloth/Devstral-Small-2507|11_two_system": [
+  "OK",
+  ""
+ ],
+ "unsloth/Devstral-Small-2507|12_developer_role": [
+  "REJECT",
+  "TemplateError: Only user, systemm assistant and tool roles are supported in the custom template made by Unsloth!"
+ ],
+ "unsloth/Devstral-Small-2507|13_consecutive_user": [
+  "OK",
+  ""
+ ],
+ "unsloth/Devstral-Small-2507|14_consecutive_assistant": [
+  "OK",
+  ""
+ ],
+ "unsloth/Devstral-Small-2507|15_orphan_tool_result": [
+  "OK",
+  ""
+ ],
+ "unsloth/Devstral-Small-2507|16_dangling_tool_call": [
+  "OK",
+  ""
+ ],
+ "unsloth/Devstral-Small-2507|17_starts_with_assistant": [
+  "OK",
+  ""
+ ],
+ "unsloth/Devstral-Small-2507|18_starts_with_tool": [
+  "OK",
+  ""
+ ],
+ "unsloth/Devstral-Small-2507|19_no_user_at_all": [
+  "OK",
+  ""
+ ],
+ "unsloth/Devstral-Small-2507|20_tool_then_user": [
+  "OK",
+  ""
+ ],
+ "unsloth/Devstral-Small-2507|21_ends_with_assistant": [
+  "OK",
+  ""
+ ],
+ "unsloth/Devstral-Small-2507|22_partial_parallel": [
+  "OK",
+  ""
+ ],
+ "unsloth/Devstral-Small-2507|23_reordered_results": [
+  "OK",
+  ""
+ ],
+ "unsloth/Devstral-Small-2507|24_long_tool_id": [
+  "OK",
+  ""
+ ],
+ "unsloth/Devstral-Small-2507|25_empty_assistant": [
+  "OK",
+  ""
+ ],
+ "unsloth/Llama-3.2-3B-Instruct|00_baseline": [
+  "OK",
+  ""
+ ],
+ "unsloth/Llama-3.2-3B-Instruct|01_text_plus_toolcall": [
+  "DROP",
+  "pre"
+ ],
+ "unsloth/Llama-3.2-3B-Instruct|02_parallel_calls": [
+  "REJECT",
+  "TemplateError: This model only supports single tool-calls at once!"
+ ],
+ "unsloth/Llama-3.2-3B-Instruct|03_reasoning_content": [
+  "DROP",
+  "r1"
+ ],
+ "unsloth/Llama-3.2-3B-Instruct|04_reasoning_field": [
+  "DROP",
+  "r1"
+ ],
+ "unsloth/Llama-3.2-3B-Instruct|05_content_none": [
+  "OK",
+  ""
+ ],
+ "unsloth/Llama-3.2-3B-Instruct|06_args_json_string": [
+  "OK",
+  ""
+ ],
+ "unsloth/Llama-3.2-3B-Instruct|07_tool_content_parts": [
+  "OK",
+  ""
+ ],
+ "unsloth/Llama-3.2-3B-Instruct|10_system_mid": [
+  "OK",
+  ""
+ ],
+ "unsloth/Llama-3.2-3B-Instruct|11_two_system": [
+  "OK",
+  ""
+ ],
+ "unsloth/Llama-3.2-3B-Instruct|12_developer_role": [
+  "OK",
+  ""
+ ],
+ "unsloth/Llama-3.2-3B-Instruct|13_consecutive_user": [
+  "OK",
+  ""
+ ],
+ "unsloth/Llama-3.2-3B-Instruct|14_consecutive_assistant": [
+  "OK",
+  ""
+ ],
+ "unsloth/Llama-3.2-3B-Instruct|15_orphan_tool_result": [
+  "OK",
+  ""
+ ],
+ "unsloth/Llama-3.2-3B-Instruct|16_dangling_tool_call": [
+  "OK",
+  ""
+ ],
+ "unsloth/Llama-3.2-3B-Instruct|17_starts_with_assistant": [
+  "OK",
+  ""
+ ],
+ "unsloth/Llama-3.2-3B-Instruct|18_starts_with_tool": [
+  "OK",
+  ""
+ ],
+ "unsloth/Llama-3.2-3B-Instruct|19_no_user_at_all": [
+  "OK",
+  ""
+ ],
+ "unsloth/Llama-3.2-3B-Instruct|20_tool_then_user": [
+  "OK",
+  ""
+ ],
+ "unsloth/Llama-3.2-3B-Instruct|21_ends_with_assistant": [
+  "OK",
+  ""
+ ],
+ "unsloth/Llama-3.2-3B-Instruct|22_partial_parallel": [
+  "REJECT",
+  "TemplateError: This model only supports single tool-calls at once!"
+ ],
+ "unsloth/Llama-3.2-3B-Instruct|23_reordered_results": [
+  "REJECT",
+  "TemplateError: This model only supports single tool-calls at once!"
+ ],
+ "unsloth/Llama-3.2-3B-Instruct|24_long_tool_id": [
+  "OK",
+  ""
+ ],
+ "unsloth/Llama-3.2-3B-Instruct|25_empty_assistant": [
+  "OK",
+  ""
+ ],
+ "unsloth/Llama-3.3-70B-Instruct|00_baseline": [
+  "OK",
+  ""
+ ],
+ "unsloth/Llama-3.3-70B-Instruct|01_text_plus_toolcall": [
+  "DROP",
+  "pre"
+ ],
+ "unsloth/Llama-3.3-70B-Instruct|02_parallel_calls": [
+  "REJECT",
+  "TemplateError: This model only supports single tool-calls at once!"
+ ],
+ "unsloth/Llama-3.3-70B-Instruct|03_reasoning_content": [
+  "DROP",
+  "r1"
+ ],
+ "unsloth/Llama-3.3-70B-Instruct|04_reasoning_field": [
+  "DROP",
+  "r1"
+ ],
+ "unsloth/Llama-3.3-70B-Instruct|05_content_none": [
+  "OK",
+  ""
+ ],
+ "unsloth/Llama-3.3-70B-Instruct|06_args_json_string": [
+  "OK",
+  ""
+ ],
+ "unsloth/Llama-3.3-70B-Instruct|07_tool_content_parts": [
+  "OK",
+  ""
+ ],
+ "unsloth/Llama-3.3-70B-Instruct|10_system_mid": [
+  "OK",
+  ""
+ ],
+ "unsloth/Llama-3.3-70B-Instruct|11_two_system": [
+  "OK",
+  ""
+ ],
+ "unsloth/Llama-3.3-70B-Instruct|12_developer_role": [
+  "OK",
+  ""
+ ],
+ "unsloth/Llama-3.3-70B-Instruct|13_consecutive_user": [
+  "OK",
+  ""
+ ],
+ "unsloth/Llama-3.3-70B-Instruct|14_consecutive_assistant": [
+  "OK",
+  ""
+ ],
+ "unsloth/Llama-3.3-70B-Instruct|15_orphan_tool_result": [
+  "OK",
+  ""
+ ],
+ "unsloth/Llama-3.3-70B-Instruct|16_dangling_tool_call": [
+  "OK",
+  ""
+ ],
+ "unsloth/Llama-3.3-70B-Instruct|17_starts_with_assistant": [
+  "OK",
+  ""
+ ],
+ "unsloth/Llama-3.3-70B-Instruct|18_starts_with_tool": [
+  "OK",
+  ""
+ ],
+ "unsloth/Llama-3.3-70B-Instruct|19_no_user_at_all": [
+  "OK",
+  ""
+ ],
+ "unsloth/Llama-3.3-70B-Instruct|20_tool_then_user": [
+  "OK",
+  ""
+ ],
+ "unsloth/Llama-3.3-70B-Instruct|21_ends_with_assistant": [
+  "OK",
+  ""
+ ],
+ "unsloth/Llama-3.3-70B-Instruct|22_partial_parallel": [
+  "REJECT",
+  "TemplateError: This model only supports single tool-calls at once!"
+ ],
+ "unsloth/Llama-3.3-70B-Instruct|23_reordered_results": [
+  "REJECT",
+  "TemplateError: This model only supports single tool-calls at once!"
+ ],
+ "unsloth/Llama-3.3-70B-Instruct|24_long_tool_id": [
+  "OK",
+  ""
+ ],
+ "unsloth/Llama-3.3-70B-Instruct|25_empty_assistant": [
+  "OK",
+  ""
+ ],
+ "unsloth/Meta-Llama-3.1-8B-Instruct|00_baseline": [
+  "OK",
+  ""
+ ],
+ "unsloth/Meta-Llama-3.1-8B-Instruct|01_text_plus_toolcall": [
+  "DROP",
+  "pre"
+ ],
+ "unsloth/Meta-Llama-3.1-8B-Instruct|02_parallel_calls": [
+  "REJECT",
+  "TemplateError: This model only supports single tool-calls at once!"
+ ],
+ "unsloth/Meta-Llama-3.1-8B-Instruct|03_reasoning_content": [
+  "DROP",
+  "r1"
+ ],
+ "unsloth/Meta-Llama-3.1-8B-Instruct|04_reasoning_field": [
+  "DROP",
+  "r1"
+ ],
+ "unsloth/Meta-Llama-3.1-8B-Instruct|05_content_none": [
+  "OK",
+  ""
+ ],
+ "unsloth/Meta-Llama-3.1-8B-Instruct|06_args_json_string": [
+  "OK",
+  ""
+ ],
+ "unsloth/Meta-Llama-3.1-8B-Instruct|07_tool_content_parts": [
+  "OK",
+  ""
+ ],
+ "unsloth/Meta-Llama-3.1-8B-Instruct|10_system_mid": [
+  "OK",
+  ""
+ ],
+ "unsloth/Meta-Llama-3.1-8B-Instruct|11_two_system": [
+  "OK",
+  ""
+ ],
+ "unsloth/Meta-Llama-3.1-8B-Instruct|12_developer_role": [
+  "OK",
+  ""
+ ],
+ "unsloth/Meta-Llama-3.1-8B-Instruct|13_consecutive_user": [
+  "OK",
+  ""
+ ],
+ "unsloth/Meta-Llama-3.1-8B-Instruct|14_consecutive_assistant": [
+  "OK",
+  ""
+ ],
+ "unsloth/Meta-Llama-3.1-8B-Instruct|15_orphan_tool_result": [
+  "OK",
+  ""
+ ],
+ "unsloth/Meta-Llama-3.1-8B-Instruct|16_dangling_tool_call": [
+  "OK",
+  ""
+ ],
+ "unsloth/Meta-Llama-3.1-8B-Instruct|17_starts_with_assistant": [
+  "OK",
+  ""
+ ],
+ "unsloth/Meta-Llama-3.1-8B-Instruct|18_starts_with_tool": [
+  "OK",
+  ""
+ ],
+ "unsloth/Meta-Llama-3.1-8B-Instruct|19_no_user_at_all": [
+  "OK",
+  ""
+ ],
+ "unsloth/Meta-Llama-3.1-8B-Instruct|20_tool_then_user": [
+  "OK",
+  ""
+ ],
+ "unsloth/Meta-Llama-3.1-8B-Instruct|21_ends_with_assistant": [
+  "OK",
+  ""
+ ],
+ "unsloth/Meta-Llama-3.1-8B-Instruct|22_partial_parallel": [
+  "REJECT",
+  "TemplateError: This model only supports single tool-calls at once!"
+ ],
+ "unsloth/Meta-Llama-3.1-8B-Instruct|23_reordered_results": [
+  "REJECT",
+  "TemplateError: This model only supports single tool-calls at once!"
+ ],
+ "unsloth/Meta-Llama-3.1-8B-Instruct|24_long_tool_id": [
+  "OK",
+  ""
+ ],
+ "unsloth/Meta-Llama-3.1-8B-Instruct|25_empty_assistant": [
+  "OK",
+  ""
+ ],
+ "unsloth/Mistral-7B-Instruct-v0.3|00_baseline": [
+  "OK",
+  ""
+ ],
+ "unsloth/Mistral-7B-Instruct-v0.3|01_text_plus_toolcall": [
+  "DROP",
+  "pre,sys"
+ ],
+ "unsloth/Mistral-7B-Instruct-v0.3|02_parallel_calls": [
+  "DROP",
+  "sys"
+ ],
+ "unsloth/Mistral-7B-Instruct-v0.3|03_reasoning_content": [
+  "DROP",
+  "r1,sys"
+ ],
+ "unsloth/Mistral-7B-Instruct-v0.3|04_reasoning_field": [
+  "DROP",
+  "r1,sys"
+ ],
+ "unsloth/Mistral-7B-Instruct-v0.3|05_content_none": [
+  "DROP",
+  "sys"
+ ],
+ "unsloth/Mistral-7B-Instruct-v0.3|06_args_json_string": [
+  "DROP",
+  "sys"
+ ],
+ "unsloth/Mistral-7B-Instruct-v0.3|07_tool_content_parts": [
+  "DROP",
+  "sys"
+ ],
+ "unsloth/Mistral-7B-Instruct-v0.3|10_system_mid": [
+  "REJECT",
+  "TemplateError: After the optional system message, conversation roles must alternate user/assistant/user/assistant/..."
+ ],
+ "unsloth/Mistral-7B-Instruct-v0.3|11_two_system": [
+  "REJECT",
+  "TemplateError: After the optional system message, conversation roles must alternate user/assistant/user/assistant/..."
+ ],
+ "unsloth/Mistral-7B-Instruct-v0.3|12_developer_role": [
+  "REJECT",
+  "TemplateError: After the optional system message, conversation roles must alternate user/assistant/user/assistant/..."
+ ],
+ "unsloth/Mistral-7B-Instruct-v0.3|13_consecutive_user": [
+  "REJECT",
+  "TemplateError: After the optional system message, conversation roles must alternate user/assistant/user/assistant/..."
+ ],
+ "unsloth/Mistral-7B-Instruct-v0.3|14_consecutive_assistant": [
+  "REJECT",
+  "TemplateError: After the optional system message, conversation roles must alternate user/assistant/user/assistant/..."
+ ],
+ "unsloth/Mistral-7B-Instruct-v0.3|15_orphan_tool_result": [
+  "OK",
+  ""
+ ],
+ "unsloth/Mistral-7B-Instruct-v0.3|16_dangling_tool_call": [
+  "REJECT",
+  "TemplateError: After the optional system message, conversation roles must alternate user/assistant/user/assistant/..."
+ ],
+ "unsloth/Mistral-7B-Instruct-v0.3|17_starts_with_assistant": [
+  "REJECT",
+  "TemplateError: After the optional system message, conversation roles must alternate user/assistant/user/assistant/..."
+ ],
+ "unsloth/Mistral-7B-Instruct-v0.3|18_starts_with_tool": [
+  "REJECT",
+  "TemplateError: After the optional system message, conversation roles must alternate user/assistant/user/assistant/..."
+ ],
+ "unsloth/Mistral-7B-Instruct-v0.3|19_no_user_at_all": [
+  "REJECT",
+  "TemplateError: After the optional system message, conversation roles must alternate user/assistant/user/assistant/..."
+ ],
+ "unsloth/Mistral-7B-Instruct-v0.3|20_tool_then_user": [
+  "REJECT",
+  "TemplateError: After the optional system message, conversation roles must alternate user/assistant/user/assistant/..."
+ ],
+ "unsloth/Mistral-7B-Instruct-v0.3|21_ends_with_assistant": [
+  "DROP",
+  "sys"
+ ],
+ "unsloth/Mistral-7B-Instruct-v0.3|22_partial_parallel": [
+  "REJECT",
+  "TemplateError: After the optional system message, conversation roles must alternate user/assistant/user/assistant/..."
+ ],
+ "unsloth/Mistral-7B-Instruct-v0.3|23_reordered_results": [
+  "DROP",
+  "sys"
+ ],
+ "unsloth/Mistral-7B-Instruct-v0.3|24_long_tool_id": [
+  "REJECT",
+  "TemplateError: Tool call IDs should be alphanumeric strings with length 9!"
+ ],
+ "unsloth/Mistral-7B-Instruct-v0.3|25_empty_assistant": [
+  "OK",
+  ""
+ ],
+ "unsloth/Mistral-Small-3.2-24B-Instruct-2506|00_baseline": [
+  "OK",
+  ""
+ ],
+ "unsloth/Mistral-Small-3.2-24B-Instruct-2506|01_text_plus_toolcall": [
+  "OK",
+  ""
+ ],
+ "unsloth/Mistral-Small-3.2-24B-Instruct-2506|02_parallel_calls": [
+  "OK",
+  ""
+ ],
+ "unsloth/Mistral-Small-3.2-24B-Instruct-2506|03_reasoning_content": [
+  "DROP",
+  "r1"
+ ],
+ "unsloth/Mistral-Small-3.2-24B-Instruct-2506|04_reasoning_field": [
+  "DROP",
+  "r1"
+ ],
+ "unsloth/Mistral-Small-3.2-24B-Instruct-2506|05_content_none": [
+  "OK",
+  ""
+ ],
+ "unsloth/Mistral-Small-3.2-24B-Instruct-2506|06_args_json_string": [
+  "OK",
+  ""
+ ],
+ "unsloth/Mistral-Small-3.2-24B-Instruct-2506|07_tool_content_parts": [
+  "OK",
+  ""
+ ],
+ "unsloth/Mistral-Small-3.2-24B-Instruct-2506|10_system_mid": [
+  "OK",
+  ""
+ ],
+ "unsloth/Mistral-Small-3.2-24B-Instruct-2506|11_two_system": [
+  "OK",
+  ""
+ ],
+ "unsloth/Mistral-Small-3.2-24B-Instruct-2506|12_developer_role": [
+  "REJECT",
+  "TemplateError: Only user, systemm assistant and tool roles are supported in the custom template made by Unsloth!"
+ ],
+ "unsloth/Mistral-Small-3.2-24B-Instruct-2506|13_consecutive_user": [
+  "OK",
+  ""
+ ],
+ "unsloth/Mistral-Small-3.2-24B-Instruct-2506|14_consecutive_assistant": [
+  "OK",
+  ""
+ ],
+ "unsloth/Mistral-Small-3.2-24B-Instruct-2506|15_orphan_tool_result": [
+  "OK",
+  ""
+ ],
+ "unsloth/Mistral-Small-3.2-24B-Instruct-2506|16_dangling_tool_call": [
+  "OK",
+  ""
+ ],
+ "unsloth/Mistral-Small-3.2-24B-Instruct-2506|17_starts_with_assistant": [
+  "OK",
+  ""
+ ],
+ "unsloth/Mistral-Small-3.2-24B-Instruct-2506|18_starts_with_tool": [
+  "OK",
+  ""
+ ],
+ "unsloth/Mistral-Small-3.2-24B-Instruct-2506|19_no_user_at_all": [
+  "OK",
+  ""
+ ],
+ "unsloth/Mistral-Small-3.2-24B-Instruct-2506|20_tool_then_user": [
+  "OK",
+  ""
+ ],
+ "unsloth/Mistral-Small-3.2-24B-Instruct-2506|21_ends_with_assistant": [
+  "DROP",
+  "tooldesc"
+ ],
+ "unsloth/Mistral-Small-3.2-24B-Instruct-2506|22_partial_parallel": [
+  "OK",
+  ""
+ ],
+ "unsloth/Mistral-Small-3.2-24B-Instruct-2506|23_reordered_results": [
+  "OK",
+  ""
+ ],
+ "unsloth/Mistral-Small-3.2-24B-Instruct-2506|24_long_tool_id": [
+  "OK",
+  ""
+ ],
+ "unsloth/Mistral-Small-3.2-24B-Instruct-2506|25_empty_assistant": [
+  "OK",
+  ""
+ ],
+ "unsloth/gemma-3-4b-it|00_baseline": [
+  "REJECT",
+  "TemplateError: Conversation roles must alternate user/assistant/user/assistant/..."
+ ],
+ "unsloth/gemma-3-4b-it|01_text_plus_toolcall": [
+  "REJECT",
+  "TemplateError: Conversation roles must alternate user/assistant/user/assistant/..."
+ ],
+ "unsloth/gemma-3-4b-it|02_parallel_calls": [
+  "REJECT",
+  "TemplateError: Conversation roles must alternate user/assistant/user/assistant/..."
+ ],
+ "unsloth/gemma-3-4b-it|03_reasoning_content": [
+  "REJECT",
+  "TemplateError: Conversation roles must alternate user/assistant/user/assistant/..."
+ ],
+ "unsloth/gemma-3-4b-it|04_reasoning_field": [
+  "REJECT",
+  "TemplateError: Conversation roles must alternate user/assistant/user/assistant/..."
+ ],
+ "unsloth/gemma-3-4b-it|05_content_none": [
+  "REJECT",
+  "TemplateError: Invalid content type"
+ ],
+ "unsloth/gemma-3-4b-it|06_args_json_string": [
+  "REJECT",
+  "TemplateError: Conversation roles must alternate user/assistant/user/assistant/..."
+ ],
+ "unsloth/gemma-3-4b-it|07_tool_content_parts": [
+  "REJECT",
+  "TemplateError: Conversation roles must alternate user/assistant/user/assistant/..."
+ ],
+ "unsloth/gemma-3-4b-it|10_system_mid": [
+  "REJECT",
+  "TemplateError: Conversation roles must alternate user/assistant/user/assistant/..."
+ ],
+ "unsloth/gemma-3-4b-it|11_two_system": [
+  "REJECT",
+  "TemplateError: Conversation roles must alternate user/assistant/user/assistant/..."
+ ],
+ "unsloth/gemma-3-4b-it|12_developer_role": [
+  "REJECT",
+  "TemplateError: Conversation roles must alternate user/assistant/user/assistant/..."
+ ],
+ "unsloth/gemma-3-4b-it|13_consecutive_user": [
+  "REJECT",
+  "TemplateError: Conversation roles must alternate user/assistant/user/assistant/..."
+ ],
+ "unsloth/gemma-3-4b-it|14_consecutive_assistant": [
+  "REJECT",
+  "TemplateError: Conversation roles must alternate user/assistant/user/assistant/..."
+ ],
+ "unsloth/gemma-3-4b-it|15_orphan_tool_result": [
+  "REJECT",
+  "TemplateError: Conversation roles must alternate user/assistant/user/assistant/..."
+ ],
+ "unsloth/gemma-3-4b-it|16_dangling_tool_call": [
+  "DROP",
+  "a1,tooldesc"
+ ],
+ "unsloth/gemma-3-4b-it|17_starts_with_assistant": [
+  "REJECT",
+  "TemplateError: Conversation roles must alternate user/assistant/user/assistant/..."
+ ],
+ "unsloth/gemma-3-4b-it|18_starts_with_tool": [
+  "REJECT",
+  "TemplateError: Conversation roles must alternate user/assistant/user/assistant/..."
+ ],
+ "unsloth/gemma-3-4b-it|19_no_user_at_all": [
+  "REJECT",
+  "TemplateError: Conversation roles must alternate user/assistant/user/assistant/..."
+ ],
+ "unsloth/gemma-3-4b-it|20_tool_then_user": [
+  "REJECT",
+  "TemplateError: Conversation roles must alternate user/assistant/user/assistant/..."
+ ],
+ "unsloth/gemma-3-4b-it|21_ends_with_assistant": [
+  "DROP",
+  "tooldesc"
+ ],
+ "unsloth/gemma-3-4b-it|22_partial_parallel": [
+  "REJECT",
+  "TemplateError: Conversation roles must alternate user/assistant/user/assistant/..."
+ ],
+ "unsloth/gemma-3-4b-it|23_reordered_results": [
+  "REJECT",
+  "TemplateError: Conversation roles must alternate user/assistant/user/assistant/..."
+ ],
+ "unsloth/gemma-3-4b-it|24_long_tool_id": [
+  "REJECT",
+  "TemplateError: Conversation roles must alternate user/assistant/user/assistant/..."
+ ],
+ "unsloth/gemma-3-4b-it|25_empty_assistant": [
+  "DROP",
+  "tooldesc"
+ ],
+ "unsloth/gemma-4-12b-it|00_baseline": [
+  "OK",
+  ""
+ ],
+ "unsloth/gemma-4-12b-it|01_text_plus_toolcall": [
+  "OK",
+  ""
+ ],
+ "unsloth/gemma-4-12b-it|02_parallel_calls": [
+  "OK",
+  ""
+ ],
+ "unsloth/gemma-4-12b-it|03_reasoning_content": [
+  "OK",
+  ""
+ ],
+ "unsloth/gemma-4-12b-it|04_reasoning_field": [
+  "OK",
+  ""
+ ],
+ "unsloth/gemma-4-12b-it|05_content_none": [
+  "OK",
+  ""
+ ],
+ "unsloth/gemma-4-12b-it|06_args_json_string": [
+  "OK",
+  ""
+ ],
+ "unsloth/gemma-4-12b-it|07_tool_content_parts": [
+  "OK",
+  ""
+ ],
+ "unsloth/gemma-4-12b-it|10_system_mid": [
+  "OK",
+  ""
+ ],
+ "unsloth/gemma-4-12b-it|11_two_system": [
+  "OK",
+  ""
+ ],
+ "unsloth/gemma-4-12b-it|12_developer_role": [
+  "OK",
+  ""
+ ],
+ "unsloth/gemma-4-12b-it|13_consecutive_user": [
+  "OK",
+  ""
+ ],
+ "unsloth/gemma-4-12b-it|14_consecutive_assistant": [
+  "OK",
+  ""
+ ],
+ "unsloth/gemma-4-12b-it|15_orphan_tool_result": [
+  "DROP",
+  "t1"
+ ],
+ "unsloth/gemma-4-12b-it|16_dangling_tool_call": [
+  "OK",
+  ""
+ ],
+ "unsloth/gemma-4-12b-it|17_starts_with_assistant": [
+  "OK",
+  ""
+ ],
+ "unsloth/gemma-4-12b-it|18_starts_with_tool": [
+  "DROP",
+  "t1"
+ ],
+ "unsloth/gemma-4-12b-it|19_no_user_at_all": [
+  "OK",
+  ""
+ ],
+ "unsloth/gemma-4-12b-it|20_tool_then_user": [
+  "OK",
+  ""
+ ],
+ "unsloth/gemma-4-12b-it|21_ends_with_assistant": [
+  "OK",
+  ""
+ ],
+ "unsloth/gemma-4-12b-it|22_partial_parallel": [
+  "OK",
+  ""
+ ],
+ "unsloth/gemma-4-12b-it|23_reordered_results": [
+  "OK",
+  ""
+ ],
+ "unsloth/gemma-4-12b-it|24_long_tool_id": [
+  "OK",
+  ""
+ ],
+ "unsloth/gemma-4-12b-it|25_empty_assistant": [
+  "OK",
+  ""
+ ],
+ "zai-org/GLM-4.5-Air|00_baseline": [
+  "OK",
+  ""
+ ],
+ "zai-org/GLM-4.5-Air|01_text_plus_toolcall": [
+  "OK",
+  ""
+ ],
+ "zai-org/GLM-4.5-Air|02_parallel_calls": [
+  "OK",
+  ""
+ ],
+ "zai-org/GLM-4.5-Air|03_reasoning_content": [
+  "OK",
+  ""
+ ],
+ "zai-org/GLM-4.5-Air|04_reasoning_field": [
+  "DROP",
+  "r1"
+ ],
+ "zai-org/GLM-4.5-Air|05_content_none": [
+  "OK",
+  ""
+ ],
+ "zai-org/GLM-4.5-Air|06_args_json_string": [
+  "REJECT",
+  "UndefinedError: 'str object' has no attribute 'items'"
+ ],
+ "zai-org/GLM-4.5-Air|07_tool_content_parts": [
+  "OK",
+  ""
+ ],
+ "zai-org/GLM-4.5-Air|10_system_mid": [
+  "OK",
+  ""
+ ],
+ "zai-org/GLM-4.5-Air|11_two_system": [
+  "OK",
+  ""
+ ],
+ "zai-org/GLM-4.5-Air|12_developer_role": [
+  "DROP",
+  "dev"
+ ],
+ "zai-org/GLM-4.5-Air|13_consecutive_user": [
+  "OK",
+  ""
+ ],
+ "zai-org/GLM-4.5-Air|14_consecutive_assistant": [
+  "OK",
+  ""
+ ],
+ "zai-org/GLM-4.5-Air|15_orphan_tool_result": [
+  "OK",
+  ""
+ ],
+ "zai-org/GLM-4.5-Air|16_dangling_tool_call": [
+  "OK",
+  ""
+ ],
+ "zai-org/GLM-4.5-Air|17_starts_with_assistant": [
+  "OK",
+  ""
+ ],
+ "zai-org/GLM-4.5-Air|18_starts_with_tool": [
+  "OK",
+  ""
+ ],
+ "zai-org/GLM-4.5-Air|19_no_user_at_all": [
+  "OK",
+  ""
+ ],
+ "zai-org/GLM-4.5-Air|20_tool_then_user": [
+  "OK",
+  ""
+ ],
+ "zai-org/GLM-4.5-Air|21_ends_with_assistant": [
+  "OK",
+  ""
+ ],
+ "zai-org/GLM-4.5-Air|22_partial_parallel": [
+  "OK",
+  ""
+ ],
+ "zai-org/GLM-4.5-Air|23_reordered_results": [
+  "OK",
+  ""
+ ],
+ "zai-org/GLM-4.5-Air|24_long_tool_id": [
+  "OK",
+  ""
+ ],
+ "zai-org/GLM-4.5-Air|25_empty_assistant": [
+  "OK",
+  ""
+ ],
+ "zai-org/GLM-4.7-Flash|00_baseline": [
+  "OK",
+  ""
+ ],
+ "zai-org/GLM-4.7-Flash|01_text_plus_toolcall": [
+  "OK",
+  ""
+ ],
+ "zai-org/GLM-4.7-Flash|02_parallel_calls": [
+  "OK",
+  ""
+ ],
+ "zai-org/GLM-4.7-Flash|03_reasoning_content": [
+  "OK",
+  ""
+ ],
+ "zai-org/GLM-4.7-Flash|04_reasoning_field": [
+  "DROP",
+  "r1"
+ ],
+ "zai-org/GLM-4.7-Flash|05_content_none": [
+  "OK",
+  ""
+ ],
+ "zai-org/GLM-4.7-Flash|06_args_json_string": [
+  "REJECT",
+  "UndefinedError: 'str object' has no attribute 'items'"
+ ],
+ "zai-org/GLM-4.7-Flash|07_tool_content_parts": [
+  "OK",
+  ""
+ ],
+ "zai-org/GLM-4.7-Flash|10_system_mid": [
+  "OK",
+  ""
+ ],
+ "zai-org/GLM-4.7-Flash|11_two_system": [
+  "OK",
+  ""
+ ],
+ "zai-org/GLM-4.7-Flash|12_developer_role": [
+  "DROP",
+  "dev"
+ ],
+ "zai-org/GLM-4.7-Flash|13_consecutive_user": [
+  "OK",
+  ""
+ ],
+ "zai-org/GLM-4.7-Flash|14_consecutive_assistant": [
+  "OK",
+  ""
+ ],
+ "zai-org/GLM-4.7-Flash|15_orphan_tool_result": [
+  "OK",
+  ""
+ ],
+ "zai-org/GLM-4.7-Flash|16_dangling_tool_call": [
+  "OK",
+  ""
+ ],
+ "zai-org/GLM-4.7-Flash|17_starts_with_assistant": [
+  "OK",
+  ""
+ ],
+ "zai-org/GLM-4.7-Flash|18_starts_with_tool": [
+  "OK",
+  ""
+ ],
+ "zai-org/GLM-4.7-Flash|19_no_user_at_all": [
+  "OK",
+  ""
+ ],
+ "zai-org/GLM-4.7-Flash|20_tool_then_user": [
+  "OK",
+  ""
+ ],
+ "zai-org/GLM-4.7-Flash|21_ends_with_assistant": [
+  "OK",
+  ""
+ ],
+ "zai-org/GLM-4.7-Flash|22_partial_parallel": [
+  "OK",
+  ""
+ ],
+ "zai-org/GLM-4.7-Flash|23_reordered_results": [
+  "OK",
+  ""
+ ],
+ "zai-org/GLM-4.7-Flash|24_long_tool_id": [
+  "OK",
+  ""
+ ],
+ "zai-org/GLM-4.7-Flash|25_empty_assistant": [
+  "OK",
+  ""
+ ],
+ "zai-org/GLM-5.3|00_baseline": [
+  "OK",
+  ""
+ ],
+ "zai-org/GLM-5.3|01_text_plus_toolcall": [
+  "OK",
+  ""
+ ],
+ "zai-org/GLM-5.3|02_parallel_calls": [
+  "OK",
+  ""
+ ],
+ "zai-org/GLM-5.3|03_reasoning_content": [
+  "OK",
+  ""
+ ],
+ "zai-org/GLM-5.3|04_reasoning_field": [
+  "DROP",
+  "r1"
+ ],
+ "zai-org/GLM-5.3|05_content_none": [
+  "OK",
+  ""
+ ],
+ "zai-org/GLM-5.3|06_args_json_string": [
+  "REJECT",
+  "UndefinedError: 'str object' has no attribute 'items'"
+ ],
+ "zai-org/GLM-5.3|07_tool_content_parts": [
+  "OK",
+  ""
+ ],
+ "zai-org/GLM-5.3|10_system_mid": [
+  "OK",
+  ""
+ ],
+ "zai-org/GLM-5.3|11_two_system": [
+  "OK",
+  ""
+ ],
+ "zai-org/GLM-5.3|12_developer_role": [
+  "DROP",
+  "dev"
+ ],
+ "zai-org/GLM-5.3|13_consecutive_user": [
+  "OK",
+  ""
+ ],
+ "zai-org/GLM-5.3|14_consecutive_assistant": [
+  "OK",
+  ""
+ ],
+ "zai-org/GLM-5.3|15_orphan_tool_result": [
+  "OK",
+  ""
+ ],
+ "zai-org/GLM-5.3|16_dangling_tool_call": [
+  "OK",
+  ""
+ ],
+ "zai-org/GLM-5.3|17_starts_with_assistant": [
+  "OK",
+  ""
+ ],
+ "zai-org/GLM-5.3|18_starts_with_tool": [
+  "OK",
+  ""
+ ],
+ "zai-org/GLM-5.3|19_no_user_at_all": [
+  "OK",
+  ""
+ ],
+ "zai-org/GLM-5.3|20_tool_then_user": [
+  "OK",
+  ""
+ ],
+ "zai-org/GLM-5.3|21_ends_with_assistant": [
+  "OK",
+  ""
+ ],
+ "zai-org/GLM-5.3|22_partial_parallel": [
+  "OK",
+  ""
+ ],
+ "zai-org/GLM-5.3|23_reordered_results": [
+  "OK",
+  ""
+ ],
+ "zai-org/GLM-5.3|24_long_tool_id": [
+  "OK",
+  ""
+ ],
+ "zai-org/GLM-5.3|25_empty_assistant": [
+  "OK",
+  ""
+ ]
+}

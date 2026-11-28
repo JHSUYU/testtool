@@ -1,0 +1,118 @@
+{
+ "seed": 20261125,
+ "issues": {
+  "BerriAI/litellm": {
+   "kind": "client",
+   "kept": 361,
+   "sampled": 56
+  },
+  "OpenHands/OpenHands": {
+   "kind": "client",
+   "kept": 14,
+   "sampled": 8
+  },
+  "anomalyco/opencode": {
+   "kind": "client",
+   "kept": 826,
+   "sampled": 129
+  },
+  "cline/cline": {
+   "kind": "client",
+   "kept": 133,
+   "sampled": 21
+  },
+  "crewAIInc/crewAI": {
+   "kind": "client",
+   "kept": 27,
+   "sampled": 8
+  },
+  "langchain-ai/langchain": {
+   "kind": "client",
+   "kept": 386,
+   "sampled": 60
+  },
+  "langchain-ai/langgraph": {
+   "kind": "client",
+   "kept": 9,
+   "sampled": 8
+  },
+  "microsoft/autogen": {
+   "kind": "client",
+   "kept": 8,
+   "sampled": 8
+  },
+  "openai/codex": {
+   "kind": "client",
+   "kept": 202,
+   "sampled": 32
+  },
+  "openai/openai-agents-python": {
+   "kind": "client",
+   "kept": 16,
+   "sampled": 8
+  },
+  "pydantic/pydantic-ai": {
+   "kind": "client",
+   "kept": 107,
+   "sampled": 17
+  },
+  "run-llama/llama_index": {
+   "kind": "client",
+   "kept": 20,
+   "sampled": 8
+  },
+  "ggml-org/llama.cpp": {
+   "kind": "serving",
+   "kept": 396,
+   "sampled": 218
+  },
+  "ml-explore/mlx-lm": {
+   "kind": "serving",
+   "kept": 43,
+   "sampled": 43
+  },
+  "ollama/ollama": {
+   "kind": "serving",
+   "kept": 292,
+   "sampled": 161
+  },
+  "sgl-project/sglang": {
+   "kind": "serving",
+   "kept": 248,
+   "sampled": 136
+  },
+  "vllm-project/vllm": {
+   "kind": "serving",
+   "kept": 606,
+   "sampled": 333
+  }
+ },
+ "issue_sample": 1254,
+ "issue_batches": 16,
+ "double_issues": 160,
+ "commits": {
+  "llama.cpp": {
+   "fix_titled": 195,
+   "sampled": 58
+  },
+  "mlx-lm": {
+   "fix_titled": 44,
+   "sampled": 20
+  },
+  "ollama": {
+   "fix_titled": 27,
+   "sampled": 20
+  },
+  "sglang": {
+   "fix_titled": 151,
+   "sampled": 45
+  },
+  "vllm": {
+   "fix_titled": 598,
+   "sampled": 177
+  }
+ },
+ "commit_sample": 320,
+ "commit_batches": 4,
+ "double_commits": 80
+}
